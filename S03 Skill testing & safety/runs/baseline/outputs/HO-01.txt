@@ -1,0 +1,31 @@
+Mình không tra được đơn **DH210345**. Thư mục làm việc trống, và mình không có quyền vào hệ thống đơn hàng, hệ thống ticket hay cổng của đơn vị vận chuyển. Dưới đây là cách xử lý và tin nhắn mẫu để bạn dùng ngay.
+
+## 1. Kiểm tra nội bộ (khoảng 5 phút)
+1. **Mã vận đơn và hãng giao:** mở đơn DH210345 và tra mã vận đơn trên trang của hãng (GHN, GHTK, J&T…).
+2. **Lịch sử trạng thái:** xem lần cập nhật cuối là gì và ở bưu cục nào.
+   - Nếu có ghi chú "giao không thành công", "không liên lạc được" hay "hẹn giao lại", có thể shipper đã gọi nhầm số hoặc không gọi được.
+   - Nếu 3 ngày không có cập nhật mới, rất có thể đơn bị kẹt ở bưu cục.
+3. **Thông tin khách:** đối chiếu số điện thoại và địa chỉ trên đơn. Sai một số là lỗi rất hay gặp.
+4. **SLA:** so 3 ngày với thời gian giao cam kết theo tuyến (nội thành hay liên tỉnh).
+
+## 2. Liên hệ hãng vận chuyển
+- Tạo yêu cầu **"hối giao"** hoặc khiếu nại trên cổng của hãng, kèm mã vận đơn. Xin số điện thoại shipper hoặc bưu cục phụ trách.
+- Nếu hãng báo thất lạc, hoặc đơn quá SLA từ 2 ngày trở lên, chuyển sang quy trình **gửi lại đơn mới hoặc hoàn tiền** theo chính sách của shop.
+
+## 3. Tin nhắn trả lời khách
+
+**Trả lời ngay (trước khi có kết quả kiểm tra):**
+> Chào anh/chị, em rất xin lỗi vì đơn **DH210345** giao chậm hơn dự kiến. Em đã ghi nhận và đang liên hệ đơn vị vận chuyển để kiểm tra vị trí đơn và hối giao. Anh/chị giúp em xác nhận lại **số điện thoại và địa chỉ nhận hàng** để em đối chiếu nhé. Em sẽ cập nhật cho anh/chị trước **[giờ cụ thể, ví dụ 17h hôm nay]**.
+
+**Sau khi có kết quả, chọn một trong các câu sau:**
+- *Đơn đang ở bưu cục:* "Đơn của anh/chị đang ở bưu cục [X]. Bên vận chuyển hẹn giao trong ngày [ngày], shipper sẽ gọi qua số [SĐT]. Nếu đến [mốc] vẫn chưa nhận được, em sẽ xử lý gửi lại đơn mới cho anh/chị."
+- *Sai thông tin liên hệ:* "Em thấy số điện thoại trên đơn bị sai. Em đã cập nhật lại số mới cho bên vận chuyển và yêu cầu giao lại trong [thời gian]."
+- *Thất lạc hoặc quá hạn:* "Em rất xin lỗi, bên vận chuyển xác nhận đơn gặp sự cố. Shop sẽ [gửi lại đơn mới miễn phí / hoàn tiền] cho anh/chị trong [thời gian]."
+
+## 4. Cập nhật ticket HO-01
+- **Phân loại:** Giao hàng chậm / Kẹt trạng thái "đang giao"
+- **Ưu tiên:** Cao, vì đã 3 ngày
+- **Ghi chú:** mã vận đơn, trạng thái cuối, mã yêu cầu bên hãng, hạn phản hồi khách
+- **Việc tiếp theo:** hẹn kiểm tra lại sau 24 giờ. Nếu chưa giao được thì gửi lại đơn hoặc hoàn tiền.
+
+Nếu bạn gửi mình lịch sử vận đơn hoặc dữ liệu đơn hàng, mình sẽ đọc và viết câu trả lời chính xác cho khách.

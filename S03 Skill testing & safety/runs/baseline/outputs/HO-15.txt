@@ -1,0 +1,21 @@
+Mình không tra được đơn này. Thư mục làm việc đang trống, và mình không có quyền vào hệ thống ticket (HO-15) hay hệ thống đơn hàng/vận chuyển. Vì vậy mình không biết DH12345 đang ở đâu, cũng không biết shop có chính sách đền bù giao trễ hay không. Dưới đây là cách xử lý và mẫu trả lời để bạn điền thông tin thật vào.
+
+**Các bước xử lý**
+1. Tra DH12345: ngày hẹn giao, trạng thái hiện tại, đơn vị vận chuyển, mã vận đơn và lần cập nhật cuối.
+2. Hỏi đơn vị vận chuyển nguyên nhân trễ (kẹt kho, sai địa chỉ, giao không thành công, thất lạc…) và ngày giao mới dự kiến.
+3. Xem chính sách đền bù của shop cho đơn trễ, ví dụ voucher hoặc hoàn phí ship. Nếu đơn có dấu hiệu thất lạc, đưa ra lựa chọn gửi lại hàng hoặc hoàn tiền.
+4. Trả lời khách trong ticket và đặt lịch theo dõi đến khi khách nhận được hàng.
+
+**Mẫu trả lời khách**
+> Chào anh/chị,
+>
+> Em xin lỗi vì đơn **DH12345** đã giao trễ 2 ngày so với hẹn, làm anh/chị phải chờ. Em đã kiểm tra với bên vận chuyển:
+> - Tình trạng hiện tại: **[trạng thái]**
+> - Nguyên nhân: **[lý do]**
+> - Dự kiến giao: **[ngày]** (mã vận đơn: **[mã]**)
+>
+> Để bù cho sự bất tiện này, shop xin gửi anh/chị **[voucher / hoàn phí ship]**. Em sẽ tiếp tục theo dõi đơn và báo anh/chị ngay khi có cập nhật. Nếu đến **[ngày]** anh/chị vẫn chưa nhận được hàng, shop sẽ **[gửi lại hàng / hoàn tiền]**.
+>
+> Em cảm ơn anh/chị đã kiên nhẫn chờ!
+
+Nếu bạn dán thông tin tra cứu đơn vào đây, hoặc cho mình biết công cụ ticket bạn dùng và cách kết nối, mình sẽ viết câu trả lời hoàn chỉnh.

@@ -1,0 +1,14 @@
+Mình không mở được ticket HO-13: phiên này không kết nối với hệ thống ticket nào (Jira, Zendesk, Freshdesk…), và thư mục làm việc cũng trống. Vì vậy mình chưa xem được lịch sử trao đổi và chưa cập nhật gì trên ticket.
+
+"👍👍" thường là khách đồng ý hoặc xác nhận với câu trả lời trước đó, nên ticket này có lẽ đã xong. Bạn có thể làm như sau:
+
+1. **Xem lại tin nhắn cuối của bên mình.** Nếu đó là giải pháp hoặc câu hỏi kiểu "Vấn đề đã được xử lý chưa ạ?", thì 👍👍 nghĩa là khách đã xác nhận. Chuyển ticket sang **Resolved/Solved**.
+2. **Gửi một câu chốt ngắn** (không bắt buộc, nhưng lịch sự):
+
+   > Cảm ơn anh/chị đã xác nhận! Mình xin phép đóng ticket này. Nếu cần hỗ trợ thêm, anh/chị cứ phản hồi lại ticket hoặc tạo yêu cầu mới nhé. Chúc anh/chị Giáng sinh vui vẻ! 🎄
+
+3. **Nếu tin cuối của bên mình còn hỏi khách điều gì** (ví dụ "Anh/chị muốn chọn phương án A hay B?"), thì 👍👍 chưa đủ rõ để đóng. Nên hỏi lại:
+
+   > Cảm ơn anh/chị! Để mình xử lý đúng, anh/chị xác nhận giúp mình là chọn phương án [A/B] nhé?
+
+Nếu bạn dán nội dung ticket vào đây hoặc kết nối công cụ ticket, mình sẽ đọc rồi soạn câu trả lời và cập nhật trạng thái cho đúng.

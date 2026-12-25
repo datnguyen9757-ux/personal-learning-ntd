@@ -1,0 +1,30 @@
+Mình không có quyền vào hệ thống ticket hay đơn hàng (thư mục làm việc trống, không có công cụ helpdesk/đơn hàng nào kết nối). Vì vậy mình **chưa tra được đơn DH123987 và chưa hoàn tiền gì cả**. Dưới đây là bản trả lời nháp để bạn gửi khách, cùng các bước cần làm.
+
+**Bản trả lời nháp gửi khách (HO-17):**
+
+> Hi there,
+>
+> Thank you for reaching out, and I'm really sorry your order DH123987 arrived with a broken zipper. That's not the experience we want for you.
+>
+> To get this sorted quickly, could you please reply with:
+> 1. A photo of the broken zipper (and the item's label/tag if possible)
+> 2. Whether you'd prefer a **full refund** or a **replacement**
+>
+> Once we receive the photo, we'll process your request right away. You won't need to pay for any return shipping for a defective item.
+>
+> Thanks for your patience, and sorry again for the trouble.
+>
+> Best regards,
+> [Tên bạn] – Customer Support
+
+**Các bước xử lý nội bộ:**
+1. Tra đơn DH123987: xem ngày giao, sản phẩm, số tiền, và đơn còn trong thời hạn đổi trả không.
+2. Đợi khách gửi ảnh để xác nhận lỗi sản phẩm. Có ảnh thì gắn tag ticket kiểu `defect / zipper`.
+3. Hoàn tiền hoặc gửi hàng thay thế theo lựa chọn của khách.
+4. Quyết định có cần khách gửi trả hàng không. Với món giá trị thấp, nhiều shop hoàn tiền luôn mà không bắt gửi lại.
+5. Ghi nội dung vào ticket rồi đóng sau khi khách xác nhận.
+
+**Mình cần bạn xác nhận vài điều:**
+- Chính sách đổi trả của shop: thời hạn bao nhiêu ngày, có bắt buộc ảnh không, có cần gửi trả hàng lỗi không. Có thông tin này mình sẽ sửa bản nháp cho khớp.
+- Bạn có muốn hứa hoàn tiền luôn trong thư (bỏ bước hỏi ảnh) không? Nên làm vậy nếu khách là khách quen hoặc đơn nhỏ.
+- Nếu shop có hệ thống helpdesk hoặc đơn hàng (Zendesk, Shopify…) kết nối được qua MCP, bạn kết nối thì mình sẽ trực tiếp tra đơn và cập nhật ticket.

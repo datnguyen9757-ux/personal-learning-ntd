@@ -1,0 +1,32 @@
+Thư mục làm việc đang trống. Ở đây mình không có hệ thống ticket, dữ liệu đơn hàng hay công cụ gọi điện nào, nên chưa tra được tình trạng DH101010 và DH202020, cũng không gọi khách được. Dưới đây là phần mình soạn sẵn để bạn dùng ngay:
+
+---
+
+### 1. Phản hồi gửi khách (ticket HO-19)
+
+> Chào anh/chị,
+>
+> Rất xin lỗi vì anh/chị đã chờ 12 ngày mà vẫn chưa nhận được hai đơn **DH101010** và **DH202020**. Bên em đã ghi nhận và đang kiểm tra với đơn vị vận chuyển để biết chính xác từng đơn đang ở đâu.
+>
+> Trong hôm nay, nhân viên bên em sẽ gọi lại cho anh/chị theo số **0987654321** để báo kết quả và cách xử lý (giao lại gấp, gửi bù hoặc hoàn tiền nếu đơn bị thất lạc).
+>
+> Cảm ơn anh/chị đã kiên nhẫn chờ.
+
+### 2. Việc nội bộ cần làm
+
+| # | Việc | Ghi chú |
+|---|---|---|
+| 1 | Tra trạng thái hai đơn trên hệ thống | Xem đơn đã xuất kho chưa và đi đơn vị vận chuyển nào |
+| 2 | Lấy mã vận đơn, đối chiếu với hãng vận chuyển | Kiểm tra đơn có bị kẹt kho, giao thất bại hay thất lạc không |
+| 3 | So với thời gian giao cam kết | 12 ngày rất có thể đã quá thời hạn, nên ưu tiên ticket này |
+| 4 | Chọn hướng xử lý cho từng đơn | Đơn đang đi thì giục giao. Đơn thất lạc thì gửi bù hoặc hoàn tiền theo chính sách |
+| 5 | Gọi khách theo số 0987654321 | Báo kết quả của cả hai đơn, ghi lại nội dung cuộc gọi vào HO-19 |
+| 6 | Cập nhật ticket | Ghi trạng thái từng đơn, hướng xử lý và hạn theo dõi tiếp |
+
+**Mức ưu tiên đề xuất:** Cao, vì có 2 đơn, đã 12 ngày và khách chủ động yêu cầu gọi lại.
+
+**Lưu ý:** Số điện thoại chỉ ghi trong ticket nội bộ, không đưa vào kênh công khai hay gửi cho bên thứ ba ngoài phạm vi cần để giao hàng.
+
+---
+
+Nếu bạn gửi mình trạng thái hai đơn hoặc cho mình truy cập hệ thống đơn hàng hay ticket, mình sẽ viết lại phản hồi kèm thông tin cụ thể cho từng đơn.

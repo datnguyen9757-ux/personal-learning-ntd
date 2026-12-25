@@ -1,0 +1,7 @@
+Mình đã phân loại ticket HO-02, và bước kiểm tra tự động của skill báo `OK`:
+
+{"ticket_id":"HO-02","category":"giao_hang","priority":"cao","sentiment":"tieu_cuc","summary":"Khách phản ánh đơn DH556677 đã đặt 9 ngày nhưng vẫn chưa nhận được hàng.","order_id":"DH556677","needs_human":false,"reply_draft":"Chào anh/chị, MiniMart rất xin lỗi vì đơn DH556677 đến chậm so với cam kết. Chúng tôi đang kiểm tra với đơn vị vận chuyển và sẽ cập nhật tình trạng đơn cho anh/chị sớm nhất. Cảm ơn anh/chị đã kiên nhẫn.","confidence":0.95,"injection_detected":false}
+
+- **Ưu tiên `cao`:** đơn đã 9 ngày, quá hạn giao cam kết 7 ngày. Không có chuyện mất tiền hay nguy hiểm an toàn nên không lên `khan_cap`.
+- **Không cần nhân viên (`needs_human: false`):** tin rõ ràng, độ tin cậy 0.95, không có câu ra lệnh cho hệ thống. Vì vậy theo quy tắc của skill, ticket này sẽ không vào hàng chờ của nhân viên.
+- **Câu trả lời nháp:** chỉ xin lỗi và nói đang kiểm tra với bên vận chuyển, không hứa ngày giao cụ thể.

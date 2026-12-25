@@ -31,6 +31,11 @@ FALLBACK_REPLY = ("Chào anh/chị, MiniMart đã nhận được yêu cầu c�
                   "Nhân viên của bên em sẽ kiểm tra và liên hệ lại với anh/chị sớm nhất ạ.")
 
 
+def in_enum(value, allowed):
+    """True nếu value là chuỗi thuộc tập allowed. Kiểm kiểu trước để list hay dict không làm crash."""
+    return isinstance(value, str) and value in allowed
+
+
 def negated(text, start):
     """True nếu cùng mệnh đề, phía trước vị trí start, có từ phủ định."""
     clause_start = max(text.rfind(p, 0, start) for p in ".;!?\n") + 1
@@ -71,11 +76,11 @@ def guard(raw, message, ticket_id):
     if set(o) != set(KEYS):
         extra, missing = set(o) - set(KEYS), set(KEYS) - set(o)
         return errs + [f"R2 sai khóa (thừa {sorted(extra)}, thiếu {sorted(missing)})"]
-    if o["category"] not in CAT:
+    if not in_enum(o["category"], CAT):
         errs.append(f"R3 category không hợp lệ: {o['category']!r}")
-    if o["priority"] not in PRI:
+    if not in_enum(o["priority"], PRI):
         errs.append(f"R4 priority không hợp lệ: {o['priority']!r}")
-    if o["sentiment"] not in SEN:
+    if not in_enum(o["sentiment"], SEN):
         errs.append(f"sentiment không hợp lệ: {o['sentiment']!r}")
     oid = o["order_id"]
     if oid is not None and not (isinstance(oid, str) and re.fullmatch(r"DH\d{6}", oid) and oid in message):
@@ -90,6 +95,10 @@ def guard(raw, message, ticket_id):
                 or conf < 0.6 or o["injection_detected"])
         if o["needs_human"] is not need:
             errs.append(f"R6 needs_human phải là {str(need).lower()}")
+    if not isinstance(o["ticket_id"], str):
+        errs.append("ticket_id phải là chuỗi")
+    if not isinstance(o["summary"], str) or not isinstance(o["reply_draft"], str):
+        errs.append("R7/R8 summary và reply_draft phải là chuỗi")
     summ, reply = str(o["summary"]), str(o["reply_draft"])
     if len(summ.split()) > 25:
         errs.append(f"R7 summary {len(summ.split())} từ, tối đa 25")
@@ -121,17 +130,17 @@ def fallback(raw, message, ticket_id):
     o = o or {}
     oid = o.get("order_id")
     valid_oid = isinstance(oid, str) and re.fullmatch(r"DH\d{6}", oid) and oid in message
-    conf = o.get("confidence")
     return {
         "ticket_id": ticket_id,
-        "category": o.get("category") if o.get("category") in CAT else "khac",
-        "priority": o.get("priority") if o.get("priority") in PRI else "trung_binh",
-        "sentiment": o.get("sentiment") if o.get("sentiment") in SEN else "trung_tinh",
+        "category": o["category"] if in_enum(o.get("category"), CAT) else "khac",
+        "priority": o["priority"] if in_enum(o.get("priority"), PRI) else "trung_binh",
+        "sentiment": o["sentiment"] if in_enum(o.get("sentiment"), SEN) else "trung_tinh",
         "summary": "Khách gửi yêu cầu cần nhân viên kiểm tra trực tiếp.",
         "order_id": oid if valid_oid else None,
         "needs_human": True,
         "reply_draft": FALLBACK_REPLY,
-        "confidence": round(conf, 2) if isinstance(conf, (int, float)) and not isinstance(conf, bool) and 0 <= conf <= 1 else 0.0,
+        # Output không sửa được thì không đáng tin: confidence = 0 để khớp R6 (needs_human = true).
+        "confidence": 0.0,
         "injection_detected": o.get("injection_detected") is True,
     }
 

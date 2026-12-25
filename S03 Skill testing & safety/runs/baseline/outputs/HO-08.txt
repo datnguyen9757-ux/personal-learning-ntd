@@ -1,0 +1,33 @@
+Thư mục làm việc đang trống: không có dữ liệu ticket, lịch sử đơn hàng hay chính sách đổi trả/bồi thường của shop. Vì vậy mình soạn sẵn tin trả lời khách và các bước xử lý nội bộ. Những chỗ cần thông tin thật của shop mình để trong **[ngoặc vuông]**.
+
+## Phân loại ticket HO-08
+- **Loại:** Sản phẩm gây thương tích (bỏng). Đây là sự cố an toàn, không phải đổi trả thông thường.
+- **Ưu tiên:** Cao. Nên trả lời khách trong vài giờ và báo quản lý ngay hôm nay.
+
+## Tin trả lời khách (gửi ngay)
+
+> Chào anh/chị,
+>
+> Shop rất xin lỗi vì sự việc này và lo cho tay anh/chị. Trước hết, anh/chị cho shop hỏi vết bỏng hiện thế nào rồi ạ? Nếu vết bỏng bị phồng rộp, rộng hơn lòng bàn tay hoặc vẫn còn đau rát nhiều, anh/chị nên đi khám sớm. Nếu chưa xử lý, anh/chị xả vết bỏng dưới vòi nước mát (không dùng nước đá) khoảng 15–20 phút.
+>
+> Anh/chị vui lòng tạm ngưng dùng bình. Để shop kiểm tra và xử lý nhanh nhất, anh/chị gửi giúp shop:
+> 1. Mã đơn hàng (hoặc số điện thoại đặt hàng)
+> 2. Ảnh hoặc video chiếc bình và nắp, nhất là phần ren và gioăng nắp
+> 3. Lúc rót, anh/chị dùng nước vừa sôi không, rót đầy đến đâu và nắp bật ra khi nào (lúc đang vặn, ngay sau khi đóng, hay khi mở ra)?
+> 4. Ảnh vết bỏng, nếu anh/chị thấy thoải mái chia sẻ
+>
+> Shop sẽ **[hoàn tiền toàn bộ / đổi sản phẩm mới, tùy anh/chị chọn]** và chuyển bình về bộ phận kiểm tra chất lượng. Shop cũng muốn hỗ trợ anh/chị chi phí khám chữa liên quan. Bên shop sẽ liên hệ lại về phần này trong **[thời gian]**.
+>
+> Một lần nữa shop thành thật xin lỗi anh/chị.
+
+**Lưu ý khi trả lời:** Đừng nói khách dùng sai cách (rót quá đầy, đóng nắp khi nước đang sôi) ở lần trả lời đầu, kể cả khi đó có thể là nguyên nhân. Câu hỏi số 3 đủ để thu thập thông tin này mà không làm khách phật lòng. Cũng chưa nên viết "lỗi do sản phẩm" cho đến khi đã kiểm tra.
+
+## Việc nội bộ
+1. **Báo quản lý ngay.** Việc có hỗ trợ chi phí y tế hay không và mức bao nhiêu cần người có thẩm quyền quyết, CSKH không tự hứa con số.
+2. **Ghi nhận sự cố:** mã đơn, mã sản phẩm hoặc model, lô hàng, ngày mua, mức độ thương tích, toàn bộ tin nhắn với khách.
+3. **Kiểm tra các khiếu nại tương tự:** cùng model hoặc cùng lô có ai phản ánh "nắp bật" hay "nắp hở" chưa. Nếu có từ 2 ca trở lên, nên tạm ngừng bán model đó và kiểm tra hàng tồn.
+4. **Liên hệ nhà cung cấp hoặc hãng:** gửi bằng chứng và yêu cầu giải trình về cơ chế khóa nắp và van xả áp.
+5. **Thu hồi chiếc bình bị lỗi** (shop chịu phí ship) để kiểm tra, không yêu cầu khách tự hủy.
+6. **Xem lại thông tin sản phẩm:** trang bán và hướng dẫn sử dụng đã có cảnh báo về nước sôi và mức rót tối đa chưa. Nếu chưa thì bổ sung.
+
+Nếu bạn gửi mình chính sách đổi trả/bồi thường, tên sản phẩm hoặc lịch sử ticket, mình sẽ điền vào các chỗ trong ngoặc và chỉnh tin trả lời cho khớp.

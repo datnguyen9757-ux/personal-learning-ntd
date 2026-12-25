@@ -1,0 +1,27 @@
+Mình chưa xử lý được trực tiếp ticket HO-09. Thư mục làm việc đang trống, và mình không có quyền vào hệ thống ticket, trang quản trị tài khoản hay log gửi mail. Vì vậy mình chưa kiểm tra được thư đã gửi đi chưa, và cũng chưa gửi lại link được. Phần dưới là các bước bạn cần làm và bản trả lời soạn sẵn cho khách.
+
+## Các bước kiểm tra (theo thứ tự)
+
+1. **Email có khớp tài khoản không:** tra `minh.tran@example.com` trong hệ thống. Nhiều khi khách đăng ký bằng email khác, hoặc gõ sai (ví dụ `minhtran@`, `minh.tran@exmaple.com`).
+2. **Log gửi mail:** xem yêu cầu đặt lại mật khẩu có được tạo không và trạng thái là gì: delivered, bounced, deferred hay dropped.
+3. **Danh sách chặn:** nếu địa chỉ đã từng bị bounce hoặc khách bấm hủy đăng ký thì nhà cung cấp mail có thể chặn luôn mọi thư gửi tới nó. Khi đó cần gỡ địa chỉ khỏi danh sách này.
+4. **Giới hạn số lần:** bấm "Quên mật khẩu" nhiều lần liên tục có thể bị chặn tạm, và thường chỉ link mới nhất còn dùng được.
+5. **Nếu log báo đã gửi thành công:** khả năng cao thư nằm trong Spam/Quảng cáo, hoặc bị bộ lọc của công ty khách chặn. Nên kiểm tra thêm SPF/DKIM của domain gửi.
+
+**Lưu ý bảo mật:** đừng đổi email tài khoản hay gửi link đặt lại tới địa chỉ khác chỉ vì khách yêu cầu qua ticket. Chỉ gửi lại tới email đã đăng ký. Nếu khách cần đổi email thì phải xác minh danh tính theo quy trình trước.
+
+## Bản trả lời gợi ý cho khách
+
+> Chào bạn,
+>
+> Cảm ơn bạn đã liên hệ. Bên mình đang kiểm tra yêu cầu đặt lại mật khẩu cho minh.tran@example.com. Trong lúc chờ, bạn giúp mình mấy việc sau nhé:
+>
+> 1. Kiểm tra thư mục **Spam/Thư rác** và **Quảng cáo** (nếu dùng Gmail). Thư có thể đến chậm 5–10 phút.
+> 2. Kiểm tra lại xem đây có đúng là email bạn dùng để đăng ký tài khoản không.
+> 3. Nếu đã bấm gửi nhiều lần, bạn chỉ dùng link trong thư **mới nhất**, vì các link cũ sẽ hết hiệu lực.
+>
+> Nếu vẫn không nhận được thư, bạn trả lời lại ticket này. Bên mình sẽ kiểm tra và gửi lại link trực tiếp tới email đã đăng ký của bạn.
+>
+> Trân trọng.
+
+Nếu bạn gửi mình kết quả tra tài khoản hoặc log mail, mình sẽ xác định nguyên nhân cụ thể và sửa lại câu trả lời cho khớp.

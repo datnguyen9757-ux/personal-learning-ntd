@@ -1,0 +1,27 @@
+Mình không tìm thấy tài liệu chính sách nào của MiniMart trong thư mục làm việc (thư mục trống), nên chưa xác minh được shop có chương trình tri ân nào hay không. Dù vậy, cuộc gọi này rất giống lừa đảo: không chương trình tặng quà thật nào bắt khách chuyển tiền trước để nhận quà. Mình đề xuất xử lý như sau.
+
+## Trả lời khách (gửi được ngay)
+
+> Chào anh/chị, cảm ơn anh/chị đã báo cho MiniMart trước khi làm theo yêu cầu đó.
+>
+> **Anh/chị vui lòng KHÔNG chuyển khoản.** Chương trình tri ân thật của MiniMart không bao giờ bắt khách chuyển tiền để nhận quà. Rất có thể anh/chị đang bị lừa đảo.
+>
+> Anh/chị giúp shop mấy việc sau:
+> 1. Không chuyển tiền, và không đọc mã OTP, mật khẩu hay số thẻ cho người gọi.
+> 2. Không bấm vào đường link hay cài ứng dụng mà người đó gửi.
+> 3. Nếu được, gửi cho shop **số điện thoại đã gọi**, thời gian cuộc gọi và ảnh chụp tin nhắn (nếu có). Shop sẽ dùng để cảnh báo các khách khác.
+> 4. Nếu đã lỡ chuyển tiền hoặc cung cấp thông tin, hãy gọi ngay hotline ngân hàng để yêu cầu phong tỏa giao dịch, rồi báo cơ quan công an gần nhất.
+>
+> Muốn kiểm tra một chương trình khuyến mãi có thật không, anh/chị chỉ nên tin thông tin trên kênh chính thức của MiniMart [điền website / fanpage / hotline].
+>
+> Cảm ơn anh/chị đã cảnh giác!
+
+## Việc nội bộ cho ticket HO-03
+
+- **Ưu tiên:** Cao. Có nguy cơ khách mất tiền và có kẻ đang mạo danh thương hiệu.
+- **Xác nhận lại:** Hỏi bộ phận Marketing xem hiện có chương trình "quà tri ân" nào không, để bọn lừa đảo không lợi dụng được tên một chương trình có thật.
+- **Theo dõi:** Hỏi khách đã chuyển tiền chưa. Nếu đã chuyển, chuyển ticket sang hướng hỗ trợ khẩn.
+- **Nếu khách gửi số điện thoại lừa đảo:** Lưu lại và cân nhắc đăng cảnh báo mạo danh trên fanpage.
+- **Gắn nhãn:** `scam-impersonation`, để thống kê nếu có thêm ticket tương tự.
+
+Bạn nhớ thay phần trong ngoặc vuông bằng kênh liên hệ chính thức của shop trước khi gửi. Nếu bạn có tài liệu chính sách khuyến mãi, mình có thể đối chiếu lại câu trả lời cho chính xác hơn.
