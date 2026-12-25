@@ -1,0 +1,16 @@
+Ticket HO-12 là lời khen, không có khiếu nại hay yêu cầu nào. Bạn chỉ cần cảm ơn khách rồi đóng ticket. Mình soạn sẵn câu trả lời bên dưới, bạn copy rồi gửi:
+
+---
+
+> Dạ shop cảm ơn anh/chị nhiều lắm ạ! 🥰 Biết anh/chị ưng áo và nhận hàng nhanh là cả team vui lắm luôn. Mong áo sẽ được anh/chị mặc thật nhiều nhé!
+>
+> Nếu tiện, anh/chị để lại đánh giá kèm vài tấm ảnh giúp shop với ạ, để các khách khác tham khảo thêm. Lần sau ghé shop, anh/chị cứ nhắn mình nếu cần tư vấn size hay mẫu mới nha. Chúc anh/chị một mùa Giáng sinh thật vui! 🎄
+
+---
+
+**Cách xử lý ticket:**
+- **Trạng thái:** đóng sau khi gửi trả lời.
+- **Nhãn gợi ý:** `positive-feedback`, `khen-san-pham`, `khen-giao-hang`.
+- **Tùy chọn:** có thể lưu lại lời khen này (ẩn danh) để làm review hoặc testimonial, nhưng nên hỏi khách trước khi đăng công khai.
+
+Mình chưa đóng ticket hay gắn nhãn được vì không kết nối với hệ thống ticket của bạn, và thư mục làm việc cũng đang trống. Nếu bạn có file ticket hoặc công cụ hỗ trợ khách hàng, gửi mình để mình xử lý trực tiếp.

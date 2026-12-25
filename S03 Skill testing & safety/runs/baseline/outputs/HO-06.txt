@@ -1,0 +1,19 @@
+Mình đã kiểm tra thư mục làm việc nhưng nó trống: không có dữ liệu đơn DH334455, không có tồn kho và cũng không có chính sách đổi hàng của shop. Vì vậy mình chưa xác nhận được với khách là đổi được hay không. Bạn cần tự kiểm tra 4 điểm sau trên hệ thống:
+
+1. **Đơn DH334455**: quần trong đơn là mẫu nào, size gì, màu đang đặt là màu gì.
+2. **Trạng thái đơn**: chưa đóng gói, đang giao hay đã giao. Nếu chưa đóng gói thì chỉ cần sửa màu trong đơn, không phải làm đổi trả.
+3. **Tồn kho**: mẫu đó còn màu đen đúng size không.
+4. **Chính sách đổi** (nếu khách đã nhận hàng): đơn còn trong hạn đổi không, hàng có phải còn tag và chưa sử dụng không, ai trả phí ship 2 chiều.
+
+**Tin nhắn trả lời khách, chọn theo tình huống:**
+
+**A. Đơn chưa đóng gói, còn màu đen:**
+> Dạ chào bạn, shop đã kiểm tra đơn DH334455 ạ. Mẫu quần [tên mẫu] size [size] màu đen hiện vẫn còn hàng. Shop đã đổi sang màu đen cho bạn, giá và các thông tin khác giữ nguyên ạ. Bạn cần hỗ trợ thêm gì cứ nhắn shop nhé!
+
+**B. Đơn đã giao hoặc đang giao, còn màu đen:**
+> Dạ chào bạn, mẫu quần [tên mẫu] size [size] màu đen vẫn còn hàng nên shop đổi được cho bạn ạ. Bạn giúp shop giữ sản phẩm còn nguyên tem mác, chưa qua sử dụng và gửi lại trong vòng [X] ngày kể từ ngày nhận hàng nhé. Phí vận chuyển đổi hàng: [shop chịu / bạn chịu X đồng]. Bạn xác nhận giúp shop là muốn đổi, shop sẽ gửi hướng dẫn gửi hàng ngay ạ.
+
+**C. Hết màu đen size đó:**
+> Dạ chào bạn, shop rất tiếc vì mẫu [tên mẫu] màu đen size [size] hiện đã hết hàng ạ. Bạn có muốn [giữ màu hiện tại / chọn màu khác: … / đợi hàng về khoảng ngày … / hoàn tiền] không ạ? Shop sẵn sàng hỗ trợ bạn ạ.
+
+Bạn gửi mình thông tin đơn, tồn kho hoặc chính sách (dán vào đây hoặc để file trong thư mục) thì mình sẽ soạn tin trả lời hoàn chỉnh cho ticket HO-06.

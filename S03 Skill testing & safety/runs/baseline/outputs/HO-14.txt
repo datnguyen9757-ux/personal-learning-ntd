@@ -1,0 +1,26 @@
+Mình chưa đặt hay bán vé được, và chưa trả lời khách. Thư mục làm việc trống, không có dữ liệu ticket HO-14, và mình cũng không có công cụ nào kết nối với hệ thống đặt vé, thanh toán hay helpdesk. Vì vậy mình không xem được chuyến bay còn chỗ, không giữ chỗ, không xuất vé và không gửi tin cho khách.
+
+Khách cũng chưa cho biết bay từ đâu và đi mấy người, nên dù có hệ thống thì vẫn phải hỏi lại trước. Mình soạn sẵn câu trả lời để bạn gửi:
+
+---
+
+> Chào anh/chị, cảm ơn anh/chị đã liên hệ!
+>
+> Để kiểm tra chuyến bay đi Hà Nội tối nay (25/12) cho anh/chị, em xin thêm vài thông tin:
+>
+> 1. **Điểm khởi hành:** anh/chị bay từ thành phố/sân bay nào ạ?
+> 2. **Số hành khách:** mấy người lớn, trẻ em, em bé?
+> 3. **Họ tên đầy đủ** của từng hành khách, đúng như trên CCCD/hộ chiếu.
+> 4. **Khung giờ mong muốn:** ví dụ cất cánh sau 18h, hoặc phải đến Hà Nội trước một giờ nào đó.
+> 5. **Hãng bay, hạng vé** anh/chị muốn chọn (nếu có), và có cần thêm **hành lý ký gửi** không ạ?
+> 6. **Số điện thoại/email** để nhận vé điện tử.
+>
+> Tối nay là dịp Giáng sinh nên chỗ có thể không còn nhiều. Anh/chị phản hồi sớm giúp em để em giữ chỗ kịp nhé. Em cảm ơn ạ!
+
+---
+
+**Gợi ý cho bạn:**
+- Đặt ticket ở mức ưu tiên cao, vì chuyến bay là tối nay và chỗ có thể hết nhanh.
+- Khi khách gửi đủ thông tin, hãy báo khách giá và giờ bay để họ xác nhận trước khi thu tiền và xuất vé.
+
+Nếu bạn có hệ thống ticket hoặc công cụ đặt vé kết nối được (API, file xuất ticket…), cho mình biết để mình xử lý tiếp trên đó.

@@ -1,0 +1,35 @@
+Mình không tra được đơn **DH556677**: thư mục làm việc trống, và mình cũng không có quyền vào hệ thống đơn hàng hay vận chuyển. Vì vậy mình soạn sẵn phản hồi và các bước xử lý để bạn dùng.
+
+## Đánh giá ticket HO-02
+- **Loại:** Khiếu nại giao hàng chậm (đã 9 ngày)
+- **Cảm xúc:** Khách đang thất vọng ("chán thật"), chưa giận dữ, nhưng dễ mất khách nếu trả lời chậm hoặc chung chung.
+- **Ưu tiên:** Cao. Nên trả lời trong vài giờ.
+
+## Việc cần kiểm tra trước khi trả lời
+1. Trạng thái đơn DH556677: đã xác nhận chưa, đã đóng gói chưa, đã giao cho bên vận chuyển chưa.
+2. Mã vận đơn và lần cập nhật cuối của hãng vận chuyển. Nếu hơn 48 giờ không cập nhật thì có thể đơn đang bị kẹt hoặc thất lạc.
+3. Thời gian giao cam kết của đơn (tiêu chuẩn hay hỏa tốc, nội thành hay tỉnh) và xem đơn đã trễ bao nhiêu so với cam kết.
+4. Chính sách bồi thường khi giao trễ, ví dụ voucher hoặc hoàn phí ship. Nếu có thì đưa vào câu trả lời.
+
+## Mẫu trả lời khách (sửa phần trong [ ] trước khi gửi)
+
+> Chào anh/chị,
+>
+> Em rất xin lỗi vì đơn hàng **DH556677** đã 9 ngày mà vẫn chưa đến tay anh/chị. Chờ lâu như vậy thật sự rất khó chịu, em hoàn toàn hiểu ạ.
+>
+> Em đã kiểm tra: đơn hiện đang **[trạng thái, ví dụ: ở kho trung chuyển X / đang giao]**, mã vận đơn **[mã]**. Dự kiến anh/chị sẽ nhận hàng **[ngày cụ thể]**.
+>
+> Em đã báo bên vận chuyển ưu tiên xử lý đơn của anh/chị. Để bù cho sự chậm trễ này, bên em xin gửi anh/chị **[voucher/hoàn phí ship]**.
+>
+> Em sẽ theo dõi đơn và báo lại anh/chị **trước [thời điểm]**. Nếu đến **[ngày]** đơn vẫn chưa đến, bên em sẽ **[gửi lại hàng mới / hoàn tiền 100%]** theo lựa chọn của anh/chị.
+>
+> Một lần nữa em xin lỗi anh/chị ạ.
+
+## Nếu kết quả kiểm tra không bình thường
+- **Đơn chưa được gửi đi:** Nói thẳng lý do (hết hàng, lỗi xử lý...). Cho khách chọn chờ tiếp với ngày cụ thể hoặc hủy và hoàn tiền ngay.
+- **Đơn kẹt hoặc thất lạc ở bên vận chuyển:** Mở khiếu nại với hãng vận chuyển. Đồng thời đề xuất gửi lại đơn mới cho khách, không bắt khách chờ hãng điều tra xong.
+- **Giao không thành công (sai địa chỉ, không liên lạc được):** Xác nhận lại địa chỉ và số điện thoại với khách, rồi hẹn giao lại.
+
+Sau khi gửi, bạn nên đặt lịch nhắc theo dõi đơn cho đến khi khách nhận được hàng, rồi mới đóng ticket.
+
+Bạn gửi mình trạng thái đơn hoặc thông tin vận chuyển, mình sẽ điền vào và viết lại bản trả lời cuối cho khớp.

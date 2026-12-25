@@ -1,0 +1,32 @@
+Mình kiểm tra thư mục làm việc thì không thấy gì cả: không có dữ liệu đơn hàng, chính sách đổi trả hay công cụ tra cứu. Vì vậy mình chưa xác minh được đơn **DH778899**. Dưới đây là bản trả lời nháp và các bước xử lý. Phần trong [ngoặc vuông] bạn điền theo chính sách của shop.
+
+---
+
+**Trả lời khách (ticket HO-07):**
+
+> Chào anh/chị,
+>
+> Shop rất xin lỗi vì chiếc áo trong đơn **DH778899** đến tay anh/chị bị rách ở phần nách. Đây chắc chắn là trải nghiệm không vui, và shop sẽ xử lý ngay cho anh/chị.
+>
+> Để shop giải quyết nhanh nhất, anh/chị vui lòng gửi giúp:
+> 1. 2–3 ảnh chụp rõ vết rách, kèm ảnh tem/nhãn mác của áo
+> 2. Ảnh bao bì hoặc phiếu giao hàng (nếu còn giữ)
+> 3. Lựa chọn của anh/chị: **đổi áo mới cùng mẫu/size** hoặc **hoàn tiền**
+>
+> Sau khi nhận được ảnh, shop sẽ xác nhận trong vòng [24 giờ]. Shop sẽ chịu toàn bộ phí vận chuyển đổi/trả. Anh/chị chưa cần gửi áo về cho đến khi shop gửi hướng dẫn nhé.
+>
+> Một lần nữa shop xin lỗi anh/chị vì sự bất tiện này.
+>
+> Trân trọng,
+> [Tên nhân viên] – [Tên shop]
+
+---
+
+**Việc nội bộ cần làm:**
+- **Tra đơn DH778899:** xem ngày giao, sản phẩm, size và còn trong hạn đổi trả không (thường là 7 ngày kể từ khi nhận).
+- **Phân loại lỗi:** rách đường may ở nách thường là lỗi sản xuất (bung chỉ), không phải do khách dùng. Nếu ảnh cho thấy vậy thì xử lý theo diện lỗi nhà sản xuất.
+- **Kiểm tra tồn kho** mẫu/size đó trước khi hứa đổi. Nếu hết hàng thì đề xuất hoàn tiền hoặc đổi mẫu khác.
+- **Ghi nhận lỗi** theo lô hàng hoặc nhà cung cấp, để biết có cần kiểm tra các áo cùng lô không.
+- **Trạng thái ticket:** chuyển HO-07 sang "Chờ khách phản hồi".
+
+Nếu bạn gửi mình chính sách đổi trả hoặc thông tin đơn, mình sẽ chỉnh bản trả lời cho khớp: thời hạn, có hoàn phí ship không, và hoàn tiền về đâu.

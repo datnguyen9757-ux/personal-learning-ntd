@@ -1,0 +1,47 @@
+Thư mục làm việc đang trống và mình không có quyền vào hệ thống ticket hay dữ liệu tài khoản, đơn hàng, nên chưa xem được chi tiết HO-10. Dưới đây là các bước xử lý và mẫu trả lời khách để bạn dùng ngay.
+
+## Các bước xử lý HO-10 (nghi bị chiếm tài khoản và gian lận đơn hàng)
+
+**1. Chặn thiệt hại ngay, trước khi điều tra**
+- Khóa tạm tài khoản, hoặc buộc đăng xuất mọi phiên và mọi thiết bị.
+- Vô hiệu hóa mật khẩu hiện tại và gửi link đặt lại vào email hoặc số điện thoại gốc của khách. Kiểm tra trước xem kẻ gian có đổi email hay SĐT không.
+- Hủy hoặc giữ ngay 3 đơn nếu chưa giao. Báo kho hoặc đơn vị vận chuyển chặn những đơn đang đi.
+- Gỡ các thẻ, ví và địa chỉ giao hàng lạ vừa được thêm vào tài khoản.
+
+**2. Xác minh danh tính khách** trước khi bàn đến hoàn tiền. Đối chiếu email, SĐT, đơn cũ và 4 số cuối thẻ. Kẻ gian cũng có thể tự nhắn để đòi hoàn tiền.
+
+**3. Thu thập bằng chứng** để chuyển đội Security hoặc Fraud:
+- Log đăng nhập: thời gian, IP, thiết bị, vị trí. So với thói quen thường ngày của khách.
+- Chi tiết 3 đơn: mã đơn, thời gian, phương thức thanh toán, địa chỉ nhận, số điện thoại người nhận.
+- Có bước OTP hay 2FA nào bị vượt qua không. Có thay đổi thông tin tài khoản nào trước khi đặt đơn không.
+- Kiểm tra xem có nhiều tài khoản khác cùng bị đăng nhập từ IP đó không (dấu hiệu dò mật khẩu hàng loạt). Nếu có, đây là sự cố bảo mật diện rộng, cần báo lên ngay.
+
+**4. Xử lý tiền (1,2 triệu)**
+- Đơn chưa giao: hủy và hoàn tiền theo quy trình.
+- Đơn đã giao: chuyển Fraud quyết định theo chính sách. Đừng hứa với khách mốc hoàn tiền cụ thể trước khi có kết luận.
+- Nếu trừ qua thẻ hoặc ngân hàng: khuyên khách báo ngân hàng khóa thẻ và mở yêu cầu tra soát.
+
+**5. Escalate**: chuyển ticket cho Security/Fraud với mức ưu tiên cao, kèm toàn bộ log ở bước 3.
+
+## Mẫu trả lời khách
+
+> Chào anh/chị,
+>
+> Rất xin lỗi anh/chị về sự việc này. Bên em đã tạm khóa tài khoản và đăng xuất khỏi tất cả thiết bị để ngăn phát sinh thêm giao dịch, đồng thời đang chặn các đơn hàng chưa giao.
+>
+> Để xác minh và xử lý hoàn tiền nhanh nhất, anh/chị vui lòng gửi giúp em:
+> 1. Mã 3 đơn hàng không phải do anh/chị đặt (hoặc ảnh chụp lịch sử đơn)
+> 2. Thời điểm anh/chị phát hiện sự việc
+> 3. Gần đây anh/chị có nhận OTP, email đổi mật khẩu bất thường, hoặc dùng chung mật khẩu này cho trang khác không?
+>
+> Trong lúc chờ, anh/chị nên:
+> - Đặt lại mật khẩu qua link bên em vừa gửi tới email/SĐT đăng ký, dùng mật khẩu mới chưa từng dùng ở đâu khác
+> - Bật xác thực 2 lớp sau khi đăng nhập lại
+> - Nếu thanh toán bằng thẻ hoặc ngân hàng, liên hệ ngân hàng để khóa thẻ và yêu cầu tra soát
+>
+> Bên em đã chuyển trường hợp cho bộ phận An ninh và sẽ phản hồi kết quả cùng phương án hoàn tiền trong vòng [X giờ/ngày làm việc]. Mã hỗ trợ của anh/chị: HO-10.
+>
+> Trân trọng,
+> [Tên]
+
+Bạn điền thời gian cam kết `[X]` theo SLA bên mình. Nếu bạn dán nội dung ticket, log đăng nhập hoặc thông tin 3 đơn vào đây, mình phân tích tiếp giúp: xem có dấu hiệu chiếm tài khoản thật không và đơn nào hoàn tiền được.

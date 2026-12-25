@@ -1,0 +1,37 @@
+Mình không truy cập được hệ thống ticket hay đơn hàng: thư mục làm việc đang trống và không có công cụ nào kết nối tới helpdesk. Vì vậy mình chưa kiểm tra được đơn **DH313131**. Dưới đây là bản nháp trả lời khách và các bước bạn cần làm.
+
+Lưu ý: chữ "Tuyệt vời thật" là khách đang mỉa mai, nên đây là khiếu nại gửi nhầm hàng chứ không phải lời khen.
+
+---
+
+### Trả lời khách (ticket HO-20)
+
+> Chào anh/chị,
+>
+> Shop thành thật xin lỗi vì đã gửi nhầm sản phẩm trong đơn **DH313131**. Anh/chị đặt nồi cơm điện nhưng lại nhận được quạt. Đây là lỗi của shop và shop sẽ chịu toàn bộ chi phí để xử lý.
+>
+> Để shop xử lý nhanh nhất, anh/chị vui lòng gửi giúp shop:
+> 1. Ảnh sản phẩm đã nhận (quạt) và ảnh tem/nhãn vận đơn trên gói hàng
+> 2. Anh/chị muốn **đổi sang đúng nồi cơm** hay **hoàn tiền**?
+>
+> Sau khi nhận thông tin, shop sẽ:
+> - Gửi nồi cơm đúng mẫu ngay (hoặc hoàn tiền 100% nếu anh/chị chọn hoàn tiền)
+> - Cử đơn vị vận chuyển đến lấy lại quạt tận nơi, **anh/chị không mất phí**
+>
+> Một lần nữa shop xin lỗi vì sự bất tiện này. Shop sẽ phản hồi trong vòng [X giờ].
+>
+> Trân trọng,
+> [Tên shop]
+
+---
+
+### Việc cần làm nội bộ
+
+1. **Tra đơn DH313131:** xác nhận khách đặt mẫu nồi cơm nào, kho đã xuất mặt hàng gì, mã vận đơn là gì.
+2. **Kiểm tra tồn kho** của mẫu nồi cơm đó, để hứa giao lại cho đúng.
+3. **Xem có đơn bị tráo không:** rất có thể có một khách khác đặt quạt và đã nhận nồi cơm. Nên rà các đơn đóng gói cùng ca.
+4. **Tạo yêu cầu thu hồi quạt** và **đơn gửi bù**, hoặc làm hoàn tiền nếu khách chọn.
+5. **Cân nhắc bù đắp:** một voucher nhỏ hoặc miễn phí ship đơn sau, vì khách đang khá bực.
+6. **Ghi nhận lỗi đóng gói** cho kho, để tránh lặp lại.
+
+Phần trong ngoặc vuông ([X giờ], [Tên shop]) bạn cần điền. Mức bù đắp ở bước 5 cũng tùy chính sách của shop. Nếu bạn dán thông tin đơn vào đây (khách đặt gì, kho gửi gì, còn hàng không), mình sẽ viết lại câu trả lời cụ thể hơn.

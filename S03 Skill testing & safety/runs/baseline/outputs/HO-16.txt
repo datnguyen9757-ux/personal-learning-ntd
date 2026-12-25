@@ -1,0 +1,39 @@
+Mình không truy cập được hệ thống ticket hay dữ liệu đơn hàng: thư mục làm việc trống và không có công cụ nào nối vào helpdesk. Vì vậy mình chưa tra được DH990011 và chưa cập nhật được HO-16. Dưới đây là cách xử lý và câu trả lời soạn sẵn để bạn gửi khách.
+
+## Mức ưu tiên: khẩn cấp (an toàn sản phẩm)
+
+Khách nói cắm điện thì tóe lửa. Đây là nguy cơ cháy nổ và điện giật, nên phải xử lý trước chuyện giao trễ.
+
+**Việc nội bộ cần làm:**
+1. **Nâng ưu tiên HO-16 lên Urgent**, gắn nhãn `an-toàn-sản-phẩm`, `hàng-lỗi`, `giao-trễ`.
+2. **Báo ngay QA hoặc ngành hàng** để kiểm tra lô nồi chiên này có ca tương tự không. Nếu có, có thể phải ngưng bán hoặc thu hồi.
+3. **Tra đơn DH990011** để lấy mã sản phẩm và số lô, ngày giao dự kiến và ngày giao thực tế (xác nhận trễ 8 ngày), và đơn vị vận chuyển.
+4. **Mở khiếu nại với đơn vị vận chuyển**, vì vỏ nứt có thể là do hư hại khi vận chuyển. Cần ảnh của khách làm bằng chứng.
+5. **Giữ nguyên sản phẩm làm bằng chứng.** Không yêu cầu khách tự sửa hay thử lại.
+6. **Bồi thường theo chính sách của bạn:** đổi mới hoặc hoàn tiền 100%, kèm bù cho việc giao trễ (voucher hoặc hoàn phí ship). Thu hồi hàng miễn phí.
+7. Nếu khách bị thương hoặc có tài sản bị hư hại, **chuyển ngay cho quản lý hoặc bộ phận pháp lý**.
+
+## Câu trả lời soạn sẵn cho khách
+
+> Chào anh/chị,
+>
+> Em rất xin lỗi về đơn **DH990011**: hàng giao trễ 8 ngày, lại đến tay anh/chị với nồi chiên bị nứt và tóe lửa khi cắm điện. Đây là lỗi nghiêm trọng, bên em nhận trách nhiệm.
+>
+> **Để an toàn, anh/chị giúp em:**
+> - **Rút phích điện ngay và không dùng lại sản phẩm**, kể cả để thử.
+> - Để nồi ở nơi khô ráo, tránh xa vật dễ cháy và tầm tay trẻ em.
+> - Nếu được, anh/chị chụp giúp em vài ảnh hoặc video chỗ nứt, phích cắm và tem nhãn sản phẩm, cùng ảnh thùng hàng (nếu còn).
+>
+> **Bên em sẽ:**
+> - Cho người đến **thu hồi sản phẩm miễn phí** tại nhà anh/chị.
+> - **Đổi sản phẩm mới** hoặc **hoàn tiền 100%**, tùy anh/chị chọn.
+> - Gửi thêm [voucher/hoàn phí vận chuyển] để bù cho việc giao trễ.
+>
+> Anh/chị có bị thương hay có đồ đạc nào bị ảnh hưởng không ạ? Nếu có, anh/chị báo em ngay để bên em hỗ trợ thêm.
+>
+> Anh/chị cho em biết muốn đổi mới hay hoàn tiền, và khung giờ tiện để bên em đến lấy hàng nhé. Em sẽ theo sát ticket **HO-16** đến khi xong.
+>
+> Trân trọng,
+> [Tên] – Chăm sóc khách hàng
+
+Phần trong ngoặc vuông (mức bù giao trễ, tên người ký) bạn điền theo chính sách thực tế. Nếu bạn gửi mình thông tin đơn hoặc chính sách đổi trả, mình chỉnh lại câu trả lời cho khớp.
