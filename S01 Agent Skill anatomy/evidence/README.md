@@ -32,4 +32,6 @@ Select-String -Path "S01 Agent Skill anatomy/evidence/run-TK-900.jsonl" -Pattern
 
 ## Ảnh chụp
 
-`screenshot-TK-900.png`: chụp trong app Claude Code, ở một session mới mở trong folder project, gửi cùng prompt như trên. Ảnh cần thấy dòng gọi skill `minimart-ticket-triage` và JSON trả về.
+Chụp trong app Claude Code, ở một session mới mở trong folder project, gửi cùng prompt như trên. Ảnh thấy **"Ran skill /minimart-ticket-triage"**, bước đọc `rules.md`, bước chạy guard và JSON 10 khóa trả về.
+
+![Agent gọi skill minimart-ticket-triage cho ticket TK-900](TK-900-triage.png)
