@@ -4,6 +4,11 @@
 
 <!-- entries -->
 
+## [1.2.0] - 2026-12-26
+
+### Added
+- Checklist tự kiểm 6 mục, gồm kiểm tra truy vết yêu cầu - test case.
+
 ## [1.1.0] - 2026-12-26
 
 ### Added

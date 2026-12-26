@@ -3,7 +3,7 @@ name: test-case-writer
 description: Viết test case thủ công (QA) từ yêu cầu, tài liệu đặc tả hoặc user story. Trả về bảng test case gồm ID, tiêu đề, tiền điều kiện, các bước, dữ liệu test, kết quả mong đợi và độ ưu tiên, áp dụng kỹ thuật phân vùng tương đương, giá trị biên và negative case. Dùng khi người dùng đưa yêu cầu, user story hoặc acceptance criteria và muốn danh sách test case để QA chạy tay. Không dùng để viết unit test bằng code (dùng unit-test-writer), test tự động E2E, hay báo cáo bug.
 metadata:
   owner: datnt
-  version: 1.1.0
+  version: 1.2.0
   status: deprecated-scheduled
   deprecation_date: 2027-06-30
   replacement: unit-test-writer (cho test tự động); chưa có skill thay thế cho test thủ công
@@ -43,3 +43,12 @@ Yêu cầu: "Mật khẩu dài 8–20 ký tự."
 - **High**: luồng chính, tiền bạc, bảo mật, giá trị biên của quy tắc nghiệp vụ.
 - **Medium**: negative case phổ biến, validate trường.
 - **Low**: giao diện, thông báo phụ, trường hợp hiếm.
+
+## Checklist tự kiểm trước khi trả kết quả
+
+- [ ] Mỗi acceptance criterion có ít nhất một test case (truy vết được).
+- [ ] Mỗi quy tắc có giá trị biên có đủ các điểm biên.
+- [ ] Có negative case cho mọi trường bắt buộc.
+- [ ] Các bước đánh số, đủ cụ thể để người khác chạy mà không cần hỏi lại.
+- [ ] Kết quả mong đợi quan sát được và kiểm chứng được, không viết "hoạt động đúng".
+- [ ] Không có hai test case trùng nội dung.
