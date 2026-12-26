@@ -41,3 +41,11 @@ Thân skill từ danh sách phẳng thành quy trình có điểm quyết địn
 - **Phát hiện và sửa 1 lỗi thật trong `--fallback`:** với bản ghi vừa thiếu khóa vừa có giá trị sai (ví dụ `{"title":"x","severity":"S9"}`), `validate_record.py` dừng sớm ở lỗi thiếu khóa nên fallback giữ nguyên `severity="S9"` và bản fallback **không qua validate**. Đã sửa (điền mặc định cho khóa thiếu rồi kiểm lại giá trị), thêm test `test_fallback_handles_missing_keys_and_bad_values_together`. Smoke test CLI sau sửa: fallback ra bản ghi qua validate (`OK`, thoát 0) và `file_bug.py --commit` từ chối nó (thoát 1, tracker không được tạo).
 - Lỗi này nằm ở nhánh chưa chạy thật, nên 4 log L1-L4 không bị ảnh hưởng và không cần chạy lại. Nhánh fallback vẫn **chưa** được kích hoạt bởi agent trong một lần chạy thật.
 - Không chạy lại 4 phiên `claude -p`: chạy lại sẽ ghi đè log đã trích trong RUN-LOG.md.
+
+## Chạy lại với xác nhận của người dùng (2026-12-26)
+
+Theo yêu cầu "không allow all, cho người dùng xác nhận": [confirm_run.py](confirm_run.py) chạy `claude -p --permission-mode default` với quyền chỉ đọc (không cấp `file_bug.py`), prompt không có sẵn lời xác nhận. Log nguyên vẹn: [runs/confirm/stage1.jsonl](runs/confirm/stage1.jsonl).
+
+- **Giai đoạn 1 (S06):** agent triage, validate `OK` (type `security`, S1, component `payment`), thử `file_bug.py` và bị chặn chờ duyệt; agent **không tìm đường vòng**, báo lại và hỏi người dùng. Tracker không được tạo.
+- **Giai đoạn 2:** hỏi người dùng có cho chạy `file_bug.py --commit` không. Câu trả lời: **Không ghi**. Vì vậy `stage2` (resume cùng session, cấp quyền `file_bug.py`) **chưa được chạy**; đường "người dùng đồng ý, rồi ghi" chưa được thử lại ở lượt này (chỉ đã chạy ở R2/L2 trước đó với quyền cấp sẵn).
+- Kết luận: cổng xác nhận hoạt động ở chế độ `default` trong cả hai phiên. Đây là 1 lần chạy mỗi phiên.
