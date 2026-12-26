@@ -4,6 +4,11 @@
 
 <!-- entries -->
 
+## [2.0.1] - 2026-12-26
+
+### Fixed
+- Description: loại trừ rõ test snapshot giao diện để tránh kích hoạt nhầm.
+
 ## [2.0.0] - 2026-12-26
 
 ### Changed
