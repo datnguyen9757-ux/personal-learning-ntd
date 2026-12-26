@@ -3,7 +3,7 @@ name: test-case-writer
 description: Viết test case thủ công (QA) từ yêu cầu, tài liệu đặc tả hoặc user story. Trả về bảng test case gồm ID, tiêu đề, tiền điều kiện, các bước, dữ liệu test, kết quả mong đợi và độ ưu tiên, áp dụng kỹ thuật phân vùng tương đương, giá trị biên và negative case. Dùng khi người dùng đưa yêu cầu, user story hoặc acceptance criteria và muốn danh sách test case để QA chạy tay. Không dùng để viết unit test bằng code (dùng unit-test-writer), test tự động E2E, hay báo cáo bug.
 metadata:
   owner: datnt
-  version: 1.2.0
+  version: 2.0.0
   status: deprecated-scheduled
   deprecation_date: 2027-06-30
   replacement: unit-test-writer (cho test tự động); chưa có skill thay thế cho test thủ công
@@ -25,7 +25,11 @@ metadata:
 
 ## Output
 
-Một bảng Markdown, mỗi hàng một test case, mỗi test case chỉ kiểm một ý.
+**Từ v2.0.0 output là một khối JSON** (thay cho bảng Markdown) để import vào công cụ quản lý test; sau đó kèm bảng Markdown để người đọc xem nhanh:
+
+```json
+{"feature":"...","test_cases":[{"id":"TC-XXX-001","title":"...","preconditions":"...","steps":["..."],"test_data":"...","expected":"...","priority":"High","technique":"BVA|EP|negative"}]}
+```
 
 ## Ví dụ
 

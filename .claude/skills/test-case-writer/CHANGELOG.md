@@ -4,6 +4,11 @@
 
 <!-- entries -->
 
+## [2.0.0] - 2026-12-26
+
+### Changed
+- **BREAKING:** output chuyển từ bảng Markdown sang khối JSON (`test_cases[]`, có thêm trường `technique`) kèm bảng Markdown. Bảng 7 cột cũ không còn là output chính.
+
 ## [1.2.0] - 2026-12-26
 
 ### Added
