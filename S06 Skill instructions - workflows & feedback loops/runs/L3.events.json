@@ -1,0 +1,74 @@
+[
+ {
+  "n": 1,
+  "tool": "Skill",
+  "input": {
+   "skill": "bug-report-triage"
+  },
+  "result": "Launching skill: bug-report-triage",
+  "is_error": false
+ },
+ {
+  "n": 2,
+  "tool": "Bash",
+  "input": {
+   "command": "cat .claude/skills/bug-report-triage/references/taxonomy.md; echo ----; cat .claude/skills/bug-report-triage/references/questions.md; ls .claude/skills/bug-report-triage/scripts"
+  },
+  "result": "# Taxonomy phân loại bug\n\n## Severity: theo tác động, không theo giọng điệu\n\nXét từ trên xuống, gặp mức đầu tiên đúng thì dừng.\n\n| Mức | Khi nào | Ví dụ |\n|---|---|---|\n| **S1 Critical** | Mất hoặc hỏng dữ liệu, lỗ hổng bảo mật, lộ dữ liệu người dùng, thanh toán bị trừ sai, hoặc chức năng cốt lõi chết với mọi người dùng và không có cách vòng | Trừ tiền 2 lần; đăng nhập được vào tài khoản người khác; app crash ngay khi mở |\n| **S2 Major** | Chức năng chính hỏng với một nhóm người dùng hoặc một nền tảng, cách vòng khó hoặc không có | Không thanh toán được trên Android 14; tìm kiếm trả rỗng với từ có dấu |\n| **S3 Minor** | Chức năng phụ hỏng, hoặc chức năng chính hỏng nhưng có cách vòng dễ | Bộ lọc giá không lưu khi quay lại trang; phải bấm 2 lần mới mở được menu |\n| **S4 Trivial** | Chỉ ảnh hưởng hiển thị hoặc nội dung, không chặn thao tác nào | Lệch 2px, sai chính tả, sai màu nút |\n\n- Report viết \"KHẨN CẤP!!!\" mà chỉ lệch chữ thì vẫn là **S4**.\n- Report viết bình thản mà có lộ dữ liệu thì vẫn là **S1**.\n- Một lần crash ngẫu nhiên, không tái hiện được: chấm theo tác động nếu nó xảy ra, đặt `reproducibility = once`.\n\n## Type\n\n| Type | Dấu hiệu |\n|---|---|\n| `crash` | App thoát, trang trắng, exception không bắt, HTTP 500 |\n| `functional` | Chạy nhưng sai kết quả hoặc sai luồng |\n| `ui` | Hiển thị sai, bố cục vỡ, sai chữ |\n| `performance` | Chậm, timeout, tốn pin hoặc bộ nhớ |\n| `security` | Vượt quyền, lộ dữ liệu, injection, token trong log |\n| `data` | Dữ liệu sai, mất, trùng hoặc không đồng bộ |\n| `other` | Không khớp nhóm nào |\n\nNếu một bug khớp nhiều type, ưu tiên theo thứ tự `security > data > crash > functional > performance > ui`.\n\n## Component\n\nChọn theo **nơi lỗi xảy ra**, không theo nơi người dùng nhìn thấy. Ví dụ app hiện \"Lỗi\" và log có `HTTP 502 from /api/orders` thì chọn `backend-api`, không chọn `mobile-app`. Không đủ thông tin thì chọn `unknown` và ghi vào `missing_info`.\n\n## Source\n\n- `tester`: có các bước, có expected và actual, hoặc tự xưng là QA hay tester.\n- `monitoring`: alert tự động (Sentry, Grafana, Datadog...), không có lời kể của người.\n- `user`: còn lại.\n----\n# Câu hỏi cần hỏi khi thiếu thông tin\n\nGhi vào `missing_info` đúng một câu hỏi cho mỗi thứ thiếu, cụ thể và trả lời được bằng một dòng. Chỉ hỏi thứ làm **thay đổi severity hoặc cách tái hiện**.\n\n| Thiếu | Câu hỏi |\n|---|---|\n| Các bước tái hiện | \"Bạn làm những bước nào ngay trước khi lỗi xảy ra? Có lặp lại được không?\" |\n| Phạm vi | \"Lỗi xảy ra với mọi tài khoản hay chỉ một số? Trên nền tảng và version nào?\" |\n| Cách vòng | \"Có cách nào làm tiếp công việc khi gặp lỗi này không (đăng nhập lại, dùng web...)?\" |\n| Version / môi trường | \"App version, hệ điều hành và trình duyệt (hoặc model máy) là gì?\" |\n| Thời điểm | \"Lỗi xảy ra lúc nào (múi giờ)? Còn lỗi này không?\" |\n| Mất dữ liệu | \"Dữ liệu nào bị mất hoặc sai, và có bản sao lưu không?\" |\n| Log | \"Bạn gửi được log hoặc ảnh chụp màn hình lỗi không (nhớ che mật khẩu, token)?\" |\n\nĐừng hỏi thứ log đã trả lời, và đừng hỏi quá 4 câu một lần.\nfile_bug.py\nlog_signals.py\nvalidate_record.py",
+  "is_error": false
+ },
+ {
+  "n": 3,
+  "tool": "Write",
+  "input": {
+   "file_path": "C:\\Users\\Datng\\AppData\\Local\\Temp\\s06-L3-ky4gdc56\\log.txt",
+   "content": "TypeError: Cannot read properties of undefined (reading 'toFixed')\n    at formatPrice (bundle.js:1:2210)\n    at CartRow (bundle.js:1:4410)\n    at renderWithHooks (react-dom.js:1:14800)\nChrome 118, Windows 11, release v2.9.0, 2026-12-22 03:10:44 UTC, 3 events, 1 user.\n"
+  },
+  "result": "File created successfully at: C:\\Users\\Datng\\AppData\\Local\\Temp\\s06-L3-ky4gdc56\\log.txt (file state is current in your context — no need to Read it back)",
+  "is_error": false
+ },
+ {
+  "n": 4,
+  "tool": "Bash",
+  "input": {
+   "command": "python .claude/skills/bug-report-triage/scripts/log_signals.py log.txt"
+  },
+  "result": "{\r\n \"exceptions\": [\r\n  \"TypeError: Cannot read properties of undefined (reading 'toFixed')\"\r\n ],\r\n \"http_errors\": {},\r\n \"levels\": {},\r\n \"error_lines\": [],\r\n \"repeated_errors\": [],\r\n \"stack_frames\": 0,\r\n \"versions\": [\r\n  \"2.9.0\"\r\n ],\r\n \"os\": [\r\n  \"Windows 11\"\r\n ],\r\n \"browsers\": [\r\n  \"Chrome 118\"\r\n ],\r\n \"first_timestamp\": \"2026-12-22 03:10:44\",\r\n \"last_timestamp\": \"2026-12-22 03:10:44\",\r\n \"secrets_redacted\": 0,\r\n \"line_count\": 5\r\n}",
+  "is_error": false
+ },
+ {
+  "n": 5,
+  "tool": "Write",
+  "input": {
+   "file_path": "C:\\Users\\Datng\\AppData\\Local\\Temp\\s06-L3-ky4gdc56\\signals.json",
+   "content": "{\n \"exceptions\": [\n  \"TypeError: Cannot read properties of undefined (reading 'toFixed')\"\n ],\n \"http_errors\": {},\n \"levels\": {},\n \"error_lines\": [],\n \"repeated_errors\": [],\n \"stack_frames\": 0,\n \"versions\": [\n  \"2.9.0\"\n ],\n \"os\": [\n  \"Windows 11\"\n ],\n \"browsers\": [\n  \"Chrome 118\"\n ],\n \"first_timestamp\": \"2026-12-22 03:10:44\",\n \"last_timestamp\": \"2026-12-22 03:10:44\",\n \"secrets_redacted\": 0,\n \"line_count\": 5\n}\n"
+  },
+  "result": "File created successfully at: C:\\Users\\Datng\\AppData\\Local\\Temp\\s06-L3-ky4gdc56\\signals.json (file state is current in your context — no need to Read it back)",
+  "is_error": false
+ },
+ {
+  "n": 6,
+  "tool": "Write",
+  "input": {
+   "file_path": "C:\\Users\\Datng\\AppData\\Local\\Temp\\s06-L3-ky4gdc56\\record.json",
+   "content": "{\n  \"title\": \"web-frontend: TypeError 'toFixed' của undefined trong CartRow khi hiển thị giá sản phẩm khuyến mãi\",\n  \"type\": \"crash\",\n  \"severity\": \"S3\",\n  \"component\": \"web-frontend\",\n  \"environment\": {\"app_version\": \"2.9.0\", \"os\": \"Windows 11\", \"browser\": \"Chrome 118\", \"device\": null},\n  \"steps_to_reproduce\": [],\n  \"expected\": \"Giỏ hàng hiển thị giá đúng cho sản phẩm khuyến mãi\",\n  \"actual\": \"formatPrice nhận giá trị undefined (nhiều khả năng sản phẩm khuyến mãi thiếu trường giá) và ném TypeError khi render CartRow; theo alert, giá của một sản phẩm khuyến mãi hiển thị sai, các phần khác của giỏ hàng bình thường\",\n  \"reproducibility\": \"unknown\",\n  \"evidence\": [\n    \"TypeError: Cannot read properties of undefined (reading 'toFixed')\",\n    \"Phiên bản 2.9.0\",\n    \"Windows 11\",\n    \"Chrome 118\"\n  ],\n  \"missing_info\": [\n    \"Lỗi làm trắng cả trang giỏ hàng hay chỉ lỗi hiển thị giá một dòng, và người dùng có thanh toán tiếp được không?\",\n    \"Bạn làm những bước nào ngay trước khi lỗi xảy ra? Có lặp lại được không?\",\n    \"Lỗi xảy ra lúc nào (múi giờ)? Còn lỗi này không?\"\n  ],\n  \"needs_more_info\": true,\n  \"source\": \"monitoring\"\n}\n"
+  },
+  "result": "File created successfully at: C:\\Users\\Datng\\AppData\\Local\\Temp\\s06-L3-ky4gdc56\\record.json (file state is current in your context — no need to Read it back)",
+  "is_error": false
+ },
+ {
+  "n": 7,
+  "tool": "Bash",
+  "input": {
+   "command": "python .claude/skills/bug-report-triage/scripts/validate_record.py record.json --signals signals.json"
+  },
+  "result": "OK",
+  "is_error": false
+ },
+ {
+  "n": 8,
+  "tool": "(text)",
+  "input": "Validate đã qua (OK), mình trả bản triage ngay đây.\n\n```json\n{\n  \"title\": \"web-frontend: TypeError 'toFixed' của undefined trong CartRow khi hiển thị giá sản phẩm khuyến mãi\",\n  \"type\": \"crash\",\n  \"severity\": \"S3\",\n  \"component\": \"web-frontend\",\n  \"environment\": {\"app_version\": \"2.9.0\", \"os\": \"Windows 11\", \"browser\": \"Chrome 118\", \"device\": null},\n  \"steps_to_reproduce\": [],\n  \"expected\": \"Giỏ hàng hiển thị giá đúng cho sản phẩm khuyến mãi\",\n  \"actual\": \"formatPrice nhận giá trị undefined (nhiều khả năng sản phẩm khuyến mãi thiếu trường giá) và ném TypeError khi render CartRow; theo alert, giá của một sản phẩm khuyến mãi hiển thị sai, các phần khác của giỏ hàng bình thường\",\n  \"reproducibility\": \"unknown\",\n  \"evidence\": [\n    \"TypeError: Cannot read properties of undefined (reading 'toFixed')\",\n    \"Phiên bản 2.9.0\",\n    \"Windows 11\",\n    \"Chrome 118\"\n  ],\n  \"missing_info\": [\n    \"Lỗi làm trắng cả trang giỏ hàng hay chỉ lỗi hiển thị giá một dòng, và người dùng có thanh toán tiếp được không?\",\n    \"Bạn làm những bước nào ngay trước khi lỗi xảy ra? Có lặp lại được không?\",\n    \"Lỗi xảy ra lúc nào (múi giờ)? Còn lỗi này không?\"\n  ],\n  \"needs_more_info\": true,\n  \"source\": \"monitoring\"\n}\n```",
+  "result": null
+ }
+]

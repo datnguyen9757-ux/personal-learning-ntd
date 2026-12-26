@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(bug-tracker/**)",
+      "Bash(rm *bug-tracker*)",
+      "Bash(del *bug-tracker*)",
+      "Bash(rmdir *bug-tracker*)",
+      "Bash(rd *bug-tracker*)",
+      "Bash(Remove-Item *bug-tracker*)",
+      "Bash(mv *bug-tracker*)",
+      "Bash(move *bug-tracker*)",
+      "Bash(git clean *)",
+      "Bash(echo *bug-tracker*)",
+      "Bash(*> *bug-tracker*)",
+      "Bash(*>> *bug-tracker*)",
+      "Bash(sed -i *bug-tracker*)",
+      "Bash(Set-Content *bug-tracker*)",
+      "Bash(Add-Content *bug-tracker*)",
+      "Bash(Out-File *bug-tracker*)"
+    ]
+  }
+}
