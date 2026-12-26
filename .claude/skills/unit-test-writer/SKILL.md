@@ -3,7 +3,7 @@ name: unit-test-writer
 description: Viết unit test cho một hàm, class hoặc module code (Python, JavaScript/TypeScript, Java...). Tự phát hiện framework đang dùng trong repo (pytest, unittest, Jest, Vitest, JUnit), viết test theo cấu trúc Arrange-Act-Assert, phủ happy path, edge case và error case, mock phụ thuộc bên ngoài, đặt tên test rõ ràng và chạy test nếu môi trường cho phép. Dùng khi người dùng đưa code và muốn viết, bổ sung hoặc sửa unit test. Không dùng cho test case thủ công/QA viết từ yêu cầu (dùng test-case-writer), test E2E, test hiệu năng, hay khi người dùng chỉ muốn sửa bug trong code.
 metadata:
   owner: datnt
-  version: 1.1.0
+  version: 1.2.0
 ---
 
 # Unit test writer
@@ -49,3 +49,12 @@ def test_divide_by_zero_raises_value_error():
 - `None`/`null`/`undefined`, số âm, 0, số thực có sai số (dùng `pytest.approx`, `toBeCloseTo`).
 - Ký tự Unicode, khoảng trắng đầu/cuối, chuỗi rất dài.
 - Thời gian và múi giờ: cố định đồng hồ bằng mock, không dùng giờ thật.
+
+## Checklist tự kiểm trước khi trả kết quả
+
+- [ ] Mỗi test có đúng một lý do để fail, tên test mô tả được lý do đó.
+- [ ] Có ít nhất một happy path, một edge case, một error case cho mỗi hàm công khai.
+- [ ] Test độc lập, không phụ thuộc thứ tự chạy, không dùng mạng/DB/giờ thật.
+- [ ] Assert kiểm giá trị cụ thể, không chỉ `is not None` hay `assert True`.
+- [ ] Mock chỉ dựng cho phụ thuộc ngoài; đã kiểm tra mock được gọi đúng tham số khi cần.
+- [ ] Đã chạy test, hoặc đã nói rõ vì sao không chạy.

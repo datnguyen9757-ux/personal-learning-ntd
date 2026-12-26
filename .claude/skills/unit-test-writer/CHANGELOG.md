@@ -4,6 +4,11 @@
 
 <!-- entries -->
 
+## [1.2.0] - 2026-12-26
+
+### Added
+- Checklist tự kiểm 6 mục trước khi trả kết quả.
+
 ## [1.1.0] - 2026-12-26
 
 ### Added
