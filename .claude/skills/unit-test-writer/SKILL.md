@@ -3,7 +3,7 @@ name: unit-test-writer
 description: Viết unit test cho một hàm, class hoặc module code (Python, JavaScript/TypeScript, Java...). Tự phát hiện framework đang dùng trong repo (pytest, unittest, Jest, Vitest, JUnit), viết test theo cấu trúc Arrange-Act-Assert, phủ happy path, edge case và error case, mock phụ thuộc bên ngoài, đặt tên test rõ ràng và chạy test nếu môi trường cho phép. Dùng khi người dùng đưa code và muốn viết, bổ sung hoặc sửa unit test. Không dùng cho test case thủ công/QA viết từ yêu cầu (dùng test-case-writer), test E2E, test hiệu năng, test snapshot giao diện, hay khi người dùng chỉ muốn sửa bug trong code.
 metadata:
   owner: datnt
-  version: 2.0.1
+  version: 2.0.2
 ---
 
 # Unit test writer
@@ -42,9 +42,21 @@ def test_divide_two_positive_numbers_returns_quotient():
     assert result == 5
 
 def test_divide_by_zero_raises_value_error():
+    # Arrange
+    a, b = 1, 0
+    # Act & Assert (với exception, Act nằm trong khối raises)
     with pytest.raises(ValueError):
-        divide(1, 0)
+        divide(a, b)
 ```
+
+Output mẫu đi kèm (phần 2):
+
+| Test | Loại | Hành vi được kiểm |
+|---|---|---|
+| `test_divide_two_positive_numbers_returns_quotient` | happy | chia hai số dương trả về thương |
+| `test_divide_by_zero_raises_value_error` | error | chia cho 0 ném `ValueError` |
+
+Kết quả chạy: 2/2
 
 ## Edge case thường bị bỏ sót
 

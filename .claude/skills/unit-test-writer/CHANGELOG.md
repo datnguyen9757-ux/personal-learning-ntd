@@ -4,6 +4,12 @@
 
 <!-- entries -->
 
+## [2.0.2] - 2026-12-26
+
+### Fixed
+- Ví dụ error case thiếu chú thích Arrange/Act/Assert, trái với bước 4 của quy trình (review PR S07).
+- Thêm output mẫu cho phần 2 (bảng tóm tắt + dòng kết quả chạy) để khớp định dạng v2.0.0.
+
 ## [2.0.1] - 2026-12-26
 
 ### Fixed
