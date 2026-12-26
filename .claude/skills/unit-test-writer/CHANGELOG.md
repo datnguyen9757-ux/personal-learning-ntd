@@ -4,6 +4,12 @@
 
 <!-- entries -->
 
+## [1.1.0] - 2026-12-26
+
+### Added
+- Ví dụ pytest hoàn chỉnh theo Arrange-Act-Assert.
+- Danh sách edge case thường bị bỏ sót (rỗng, null, số thực, Unicode, thời gian).
+
 ## [1.0.0] - 2026-12-26
 
 ### Added
