@@ -1,0 +1,23 @@
+---
+name: unit-test-writer
+description: Viết unit test cho một hàm, class hoặc module code (Python, JavaScript/TypeScript, Java...). Tự phát hiện framework đang dùng trong repo (pytest, unittest, Jest, Vitest, JUnit), viết test theo cấu trúc Arrange-Act-Assert, phủ happy path, edge case và error case, mock phụ thuộc bên ngoài, đặt tên test rõ ràng và chạy test nếu môi trường cho phép. Dùng khi người dùng đưa code và muốn viết, bổ sung hoặc sửa unit test. Không dùng cho test case thủ công/QA viết từ yêu cầu (dùng test-case-writer), test E2E, test hiệu năng, hay khi người dùng chỉ muốn sửa bug trong code.
+metadata:
+  owner: datnt
+  version: 1.0.0
+---
+
+# Unit test writer
+
+## Quy trình
+
+1. **Đọc code cần test.** Xác định chữ ký hàm, đầu vào, đầu ra, side effect và các phụ thuộc bên ngoài (DB, HTTP, file, thời gian, random).
+2. **Phát hiện framework.** Tìm `pytest.ini`/`pyproject.toml`/`conftest.py` (pytest), `package.json` (jest, vitest), `pom.xml`/`build.gradle` (JUnit). Nếu đã có test trong repo, theo đúng phong cách và thư mục của chúng. Không tìm ra thì hỏi người dùng, đừng tự chọn.
+3. **Lập danh sách case** trước khi viết: happy path, edge case (rỗng, null/None, biên số, chuỗi dài, Unicode), error case (exception, đầu vào sai kiểu).
+4. **Viết test** theo Arrange-Act-Assert, mỗi test chỉ kiểm một hành vi, có chú thích ngắn `# Arrange`, `# Act`, `# Assert`.
+5. **Mock phụ thuộc ngoài**, không mock chính đối tượng đang test.
+6. **Đặt tên** theo dạng `test_<hàm>_<điều kiện>_<kết quả mong đợi>` (hoặc `should ... when ...` với Jest/Vitest).
+7. **Chạy test** (`pytest -q`, `npx jest`, `mvn test`...) nếu chạy được. Test fail thì phân biệt lỗi do test hay lỗi do code, báo rõ, đừng sửa test cho khớp một bug.
+
+## Output
+
+Một file test hoàn chỉnh đặt đúng chỗ theo quy ước của repo, kèm vài dòng tóm tắt các case đã phủ và kết quả chạy (hoặc lý do không chạy được).
