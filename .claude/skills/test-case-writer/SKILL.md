@@ -1,9 +1,9 @@
 ---
 name: test-case-writer
-description: Viết test case thủ công (QA) từ yêu cầu, tài liệu đặc tả hoặc user story. Trả về bảng test case gồm ID, tiêu đề, tiền điều kiện, các bước, dữ liệu test, kết quả mong đợi và độ ưu tiên, áp dụng kỹ thuật phân vùng tương đương, giá trị biên và negative case. Dùng khi người dùng đưa yêu cầu, user story hoặc acceptance criteria và muốn danh sách test case để QA chạy tay. Không dùng để viết unit test bằng code (dùng unit-test-writer), test tự động E2E, hay báo cáo bug. Lưu ý: skill sẽ ngừng dùng ngày 2027-06-30.
+description: Viết test case thủ công (QA) từ yêu cầu, tài liệu đặc tả hoặc user story. Trả về khối JSON test case (để import vào công cụ quản lý test) kèm bảng Markdown gồm ID, tiêu đề, tiền điều kiện, các bước, dữ liệu test, kết quả mong đợi và độ ưu tiên, áp dụng kỹ thuật phân vùng tương đương, giá trị biên và negative case. Dùng khi người dùng đưa yêu cầu, user story hoặc acceptance criteria và muốn danh sách test case để QA chạy tay. Không dùng để viết unit test bằng code (dùng unit-test-writer), test tự động E2E, hay báo cáo bug. Lưu ý: skill sẽ ngừng dùng ngày 2027-06-30.
 metadata:
   owner: datnt
-  version: 2.0.1
+  version: 2.0.2
   status: deprecated-scheduled
   deprecation_date: 2027-06-30
   replacement: unit-test-writer (cho test tự động); chưa có skill thay thế cho test thủ công
@@ -35,12 +35,23 @@ metadata:
 
 Yêu cầu: "Mật khẩu dài 8–20 ký tự."
 
-| ID | Tiêu đề | Tiền điều kiện | Các bước | Dữ liệu test | Kết quả mong đợi | Ưu tiên |
-|---|---|---|---|---|---|---|
-| TC-PWD-001 | Mật khẩu đúng 8 ký tự (biên dưới) | Ở trang đăng ký | Nhập mật khẩu, bấm Đăng ký | `Abcd1234` | Đăng ký thành công | High |
-| TC-PWD-002 | Mật khẩu 7 ký tự (dưới biên) | Ở trang đăng ký | Nhập mật khẩu, bấm Đăng ký | `Abcd123` | Báo lỗi "tối thiểu 8 ký tự" | High |
-| TC-PWD-003 | Mật khẩu 21 ký tự (trên biên) | Ở trang đăng ký | Nhập mật khẩu, bấm Đăng ký | 21 ký tự | Báo lỗi "tối đa 20 ký tự" | High |
-| TC-PWD-004 | Để trống mật khẩu | Ở trang đăng ký | Bỏ trống, bấm Đăng ký | (rỗng) | Báo lỗi trường bắt buộc | Medium |
+Phần 1, JSON (rút gọn còn 2 case):
+
+```json
+{"feature":"PWD","test_cases":[
+  {"id":"TC-PWD-001","title":"Mật khẩu đúng 8 ký tự (biên dưới)","preconditions":"Ở trang đăng ký","steps":["Nhập mật khẩu","Bấm Đăng ký"],"test_data":"Abcd1234","expected":"Đăng ký thành công","priority":"High","technique":"BVA"},
+  {"id":"TC-PWD-004","title":"Để trống mật khẩu","preconditions":"Ở trang đăng ký","steps":["Bỏ trống ô mật khẩu","Bấm Đăng ký"],"test_data":"","expected":"Báo lỗi trường bắt buộc","priority":"Medium","technique":"negative"}
+]}
+```
+
+Phần 2, bảng Markdown (các bước đánh số, có cột Kỹ thuật khớp trường `technique`):
+
+| ID | Tiêu đề | Tiền điều kiện | Các bước | Dữ liệu test | Kết quả mong đợi | Ưu tiên | Kỹ thuật |
+|---|---|---|---|---|---|---|---|
+| TC-PWD-001 | Mật khẩu đúng 8 ký tự (biên dưới) | Ở trang đăng ký | 1. Nhập mật khẩu 2. Bấm Đăng ký | `Abcd1234` | Đăng ký thành công | High | BVA |
+| TC-PWD-002 | Mật khẩu 7 ký tự (dưới biên) | Ở trang đăng ký | 1. Nhập mật khẩu 2. Bấm Đăng ký | `Abcd123` | Báo lỗi "tối thiểu 8 ký tự" | High | BVA |
+| TC-PWD-003 | Mật khẩu 21 ký tự (trên biên) | Ở trang đăng ký | 1. Nhập mật khẩu 2. Bấm Đăng ký | 21 ký tự | Báo lỗi "tối đa 20 ký tự" | High | BVA |
+| TC-PWD-004 | Để trống mật khẩu | Ở trang đăng ký | 1. Bỏ trống ô mật khẩu 2. Bấm Đăng ký | (rỗng) | Báo lỗi trường bắt buộc | Medium | negative |
 
 ## Nguyên tắc ưu tiên
 

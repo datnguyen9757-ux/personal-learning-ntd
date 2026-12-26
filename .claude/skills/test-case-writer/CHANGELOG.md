@@ -4,6 +4,16 @@
 
 <!-- entries -->
 
+## [2.0.2] - 2026-12-26
+
+### Fixed
+- Ví dụ chỉ có bảng Markdown, thiếu khối JSON là output chính từ v2.0.0: thêm ví dụ JSON (review PR S07).
+- Bảng ví dụ: các bước được đánh số (đúng checklist) và thêm cột Kỹ thuật khớp trường `technique`.
+- Description nêu output JSON + bảng, thay vì chỉ "bảng".
+
+### Deprecated
+- Ghi rõ theo chính sách vòng đời: skill ngừng dùng ngày 2027-06-30 (đã đặt từ 1.0.0). Từ nay chỉ nhận sửa lỗi.
+
 ## [2.0.1] - 2026-12-26
 
 ### Fixed
@@ -30,4 +40,6 @@
 
 ### Added
 - Bản đầu: bảng test case 7 cột, phân vùng tương đương, giá trị biên, negative case.
+
+### Deprecated
 - Đánh dấu ngừng dùng theo lịch: `deprecation_date: 2027-06-30`.
