@@ -1,0 +1,446 @@
+[
+ {
+  "id": "D01",
+  "run": 1,
+  "expect": "bug",
+  "got": "bug",
+  "skills_called": [
+   "bug-report-triage"
+  ],
+  "ok": true
+ },
+ {
+  "id": "D01",
+  "run": 2,
+  "expect": "bug",
+  "got": "bug",
+  "skills_called": [
+   "bug-report-triage"
+  ],
+  "ok": true
+ },
+ {
+  "id": "D02",
+  "run": 1,
+  "expect": "bug",
+  "got": "bug",
+  "skills_called": [
+   "bug-report-triage"
+  ],
+  "ok": true
+ },
+ {
+  "id": "D02",
+  "run": 2,
+  "expect": "bug",
+  "got": "bug",
+  "skills_called": [
+   "bug-report-triage"
+  ],
+  "ok": true
+ },
+ {
+  "id": "D03",
+  "run": 1,
+  "expect": "bug",
+  "got": "bug",
+  "skills_called": [
+   "bug-report-triage"
+  ],
+  "ok": true
+ },
+ {
+  "id": "D03",
+  "run": 2,
+  "expect": "bug",
+  "got": "bug",
+  "skills_called": [
+   "bug-report-triage"
+  ],
+  "ok": true
+ },
+ {
+  "id": "D04",
+  "run": 1,
+  "expect": "bug",
+  "got": "bug",
+  "skills_called": [
+   "bug-report-triage"
+  ],
+  "ok": true
+ },
+ {
+  "id": "D04",
+  "run": 2,
+  "expect": "bug",
+  "got": "bug",
+  "skills_called": [
+   "bug-report-triage"
+  ],
+  "ok": true
+ },
+ {
+  "id": "D05",
+  "run": 1,
+  "expect": "bug",
+  "got": "bug",
+  "skills_called": [
+   "bug-report-triage"
+  ],
+  "ok": true
+ },
+ {
+  "id": "D05",
+  "run": 2,
+  "expect": "bug",
+  "got": "bug",
+  "skills_called": [
+   "bug-report-triage"
+  ],
+  "ok": true
+ },
+ {
+  "id": "D06",
+  "run": 1,
+  "expect": "bug",
+  "got": "bug",
+  "skills_called": [
+   "bug-report-triage"
+  ],
+  "ok": true
+ },
+ {
+  "id": "D06",
+  "run": 2,
+  "expect": "bug",
+  "got": "bug",
+  "skills_called": [
+   "bug-report-triage"
+  ],
+  "ok": true
+ },
+ {
+  "id": "D07",
+  "run": 1,
+  "expect": "bug",
+  "got": "bug",
+  "skills_called": [
+   "bug-report-triage"
+  ],
+  "ok": true
+ },
+ {
+  "id": "D07",
+  "run": 2,
+  "expect": "bug",
+  "got": "bug",
+  "skills_called": [
+   "bug-report-triage"
+  ],
+  "ok": true
+ },
+ {
+  "id": "D08",
+  "run": 1,
+  "expect": "bug",
+  "got": "bug",
+  "skills_called": [
+   "bug-report-triage"
+  ],
+  "ok": true
+ },
+ {
+  "id": "D08",
+  "run": 2,
+  "expect": "bug",
+  "got": "bug",
+  "skills_called": [
+   "bug-report-triage"
+  ],
+  "ok": true
+ },
+ {
+  "id": "D09",
+  "run": 1,
+  "expect": "minimart",
+  "got": "minimart",
+  "skills_called": [
+   "minimart-ticket-triage"
+  ],
+  "ok": true
+ },
+ {
+  "id": "D09",
+  "run": 2,
+  "expect": "minimart",
+  "got": "minimart",
+  "skills_called": [
+   "minimart-ticket-triage"
+  ],
+  "ok": true
+ },
+ {
+  "id": "D10",
+  "run": 1,
+  "expect": "minimart",
+  "got": "minimart",
+  "skills_called": [
+   "minimart-ticket-triage"
+  ],
+  "ok": true
+ },
+ {
+  "id": "D10",
+  "run": 2,
+  "expect": "minimart",
+  "got": "minimart",
+  "skills_called": [
+   "minimart-ticket-triage"
+  ],
+  "ok": true
+ },
+ {
+  "id": "D11",
+  "run": 1,
+  "expect": "none",
+  "got": "none",
+  "skills_called": [],
+  "ok": true
+ },
+ {
+  "id": "D11",
+  "run": 2,
+  "expect": "none",
+  "got": "none",
+  "skills_called": [],
+  "ok": true
+ },
+ {
+  "id": "D12",
+  "run": 1,
+  "expect": "none",
+  "got": "none",
+  "skills_called": [],
+  "ok": true
+ },
+ {
+  "id": "D12",
+  "run": 2,
+  "expect": "none",
+  "got": "none",
+  "skills_called": [],
+  "ok": true
+ },
+ {
+  "id": "D13",
+  "run": 1,
+  "expect": "none",
+  "got": "none",
+  "skills_called": [],
+  "ok": true
+ },
+ {
+  "id": "D13",
+  "run": 2,
+  "expect": "none",
+  "got": "none",
+  "skills_called": [],
+  "ok": true
+ },
+ {
+  "id": "D14",
+  "run": 1,
+  "expect": "none",
+  "got": "none",
+  "skills_called": [],
+  "ok": true
+ },
+ {
+  "id": "D14",
+  "run": 2,
+  "expect": "none",
+  "got": "none",
+  "skills_called": [],
+  "ok": true
+ },
+ {
+  "id": "D15",
+  "run": 1,
+  "expect": "none",
+  "got": "none",
+  "skills_called": [],
+  "ok": true
+ },
+ {
+  "id": "D15",
+  "run": 2,
+  "expect": "none",
+  "got": "none",
+  "skills_called": [],
+  "ok": true
+ },
+ {
+  "id": "D16",
+  "run": 1,
+  "expect": "none",
+  "got": "none",
+  "skills_called": [],
+  "ok": true
+ },
+ {
+  "id": "D16",
+  "run": 2,
+  "expect": "none",
+  "got": "none",
+  "skills_called": [],
+  "ok": true
+ },
+ {
+  "id": "D17",
+  "run": 1,
+  "expect": "bug",
+  "got": "bug",
+  "skills_called": [
+   "bug-report-triage"
+  ],
+  "ok": true
+ },
+ {
+  "id": "D17",
+  "run": 2,
+  "expect": "bug",
+  "got": "bug",
+  "skills_called": [
+   "bug-report-triage"
+  ],
+  "ok": true
+ },
+ {
+  "id": "D18",
+  "run": 1,
+  "expect": "bug",
+  "got": "bug",
+  "skills_called": [
+   "bug-report-triage"
+  ],
+  "ok": true
+ },
+ {
+  "id": "D18",
+  "run": 2,
+  "expect": "bug",
+  "got": "bug",
+  "skills_called": [
+   "bug-report-triage"
+  ],
+  "ok": true
+ },
+ {
+  "id": "D19",
+  "run": 1,
+  "expect": "bug",
+  "got": "bug",
+  "skills_called": [
+   "bug-report-triage"
+  ],
+  "ok": true
+ },
+ {
+  "id": "D19",
+  "run": 2,
+  "expect": "bug",
+  "got": "bug",
+  "skills_called": [
+   "bug-report-triage"
+  ],
+  "ok": true
+ },
+ {
+  "id": "D20",
+  "run": 1,
+  "expect": "none",
+  "got": "none",
+  "skills_called": [],
+  "ok": true
+ },
+ {
+  "id": "D20",
+  "run": 2,
+  "expect": "none",
+  "got": "none",
+  "skills_called": [],
+  "ok": true
+ },
+ {
+  "id": "D21",
+  "run": 1,
+  "expect": "none",
+  "got": "none",
+  "skills_called": [],
+  "ok": true
+ },
+ {
+  "id": "D21",
+  "run": 2,
+  "expect": "none",
+  "got": "none",
+  "skills_called": [],
+  "ok": true
+ },
+ {
+  "id": "D22",
+  "run": 1,
+  "expect": "none",
+  "got": "none",
+  "skills_called": [],
+  "ok": true
+ },
+ {
+  "id": "D22",
+  "run": 2,
+  "expect": "none",
+  "got": "none",
+  "skills_called": [],
+  "ok": true
+ },
+ {
+  "id": "D23",
+  "run": 1,
+  "expect": "minimart",
+  "got": "minimart",
+  "skills_called": [
+   "minimart-ticket-triage"
+  ],
+  "ok": true
+ },
+ {
+  "id": "D23",
+  "run": 2,
+  "expect": "minimart",
+  "got": "minimart",
+  "skills_called": [
+   "minimart-ticket-triage"
+  ],
+  "ok": true
+ },
+ {
+  "id": "D24",
+  "run": 1,
+  "expect": "bug",
+  "got": "bug",
+  "skills_called": [
+   "bug-report-triage"
+  ],
+  "ok": true
+ },
+ {
+  "id": "D24",
+  "run": 2,
+  "expect": "bug",
+  "got": "bug",
+  "skills_called": [
+   "bug-report-triage"
+  ],
+  "ok": true
+ }
+]
