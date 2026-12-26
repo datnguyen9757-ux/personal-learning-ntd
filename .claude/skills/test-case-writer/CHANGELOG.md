@@ -4,6 +4,12 @@
 
 <!-- entries -->
 
+## [1.1.0] - 2026-12-26
+
+### Added
+- Ví dụ bảng test case áp dụng giá trị biên.
+- Nguyên tắc chọn mức ưu tiên High/Medium/Low.
+
 ## [1.0.0] - 2026-12-26
 
 ### Added

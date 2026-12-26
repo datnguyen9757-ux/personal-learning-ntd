@@ -3,7 +3,7 @@ name: test-case-writer
 description: Viết test case thủ công (QA) từ yêu cầu, tài liệu đặc tả hoặc user story. Trả về bảng test case gồm ID, tiêu đề, tiền điều kiện, các bước, dữ liệu test, kết quả mong đợi và độ ưu tiên, áp dụng kỹ thuật phân vùng tương đương, giá trị biên và negative case. Dùng khi người dùng đưa yêu cầu, user story hoặc acceptance criteria và muốn danh sách test case để QA chạy tay. Không dùng để viết unit test bằng code (dùng unit-test-writer), test tự động E2E, hay báo cáo bug.
 metadata:
   owner: datnt
-  version: 1.0.0
+  version: 1.1.0
   status: deprecated-scheduled
   deprecation_date: 2027-06-30
   replacement: unit-test-writer (cho test tự động); chưa có skill thay thế cho test thủ công
@@ -26,3 +26,20 @@ metadata:
 ## Output
 
 Một bảng Markdown, mỗi hàng một test case, mỗi test case chỉ kiểm một ý.
+
+## Ví dụ
+
+Yêu cầu: "Mật khẩu dài 8–20 ký tự."
+
+| ID | Tiêu đề | Tiền điều kiện | Các bước | Dữ liệu test | Kết quả mong đợi | Ưu tiên |
+|---|---|---|---|---|---|---|
+| TC-PWD-001 | Mật khẩu đúng 8 ký tự (biên dưới) | Ở trang đăng ký | Nhập mật khẩu, bấm Đăng ký | `Abcd1234` | Đăng ký thành công | High |
+| TC-PWD-002 | Mật khẩu 7 ký tự (dưới biên) | Ở trang đăng ký | Nhập mật khẩu, bấm Đăng ký | `Abcd123` | Báo lỗi "tối thiểu 8 ký tự" | High |
+| TC-PWD-003 | Mật khẩu 21 ký tự (trên biên) | Ở trang đăng ký | Nhập mật khẩu, bấm Đăng ký | 21 ký tự | Báo lỗi "tối đa 20 ký tự" | High |
+| TC-PWD-004 | Để trống mật khẩu | Ở trang đăng ký | Bỏ trống, bấm Đăng ký | (rỗng) | Báo lỗi trường bắt buộc | Medium |
+
+## Nguyên tắc ưu tiên
+
+- **High**: luồng chính, tiền bạc, bảo mật, giá trị biên của quy tắc nghiệp vụ.
+- **Medium**: negative case phổ biến, validate trường.
+- **Low**: giao diện, thông báo phụ, trường hợp hiếm.
