@@ -4,6 +4,12 @@
 
 <!-- entries -->
 
+## [2.0.1] - 2026-12-26
+
+### Fixed
+- Description nhắc ngày ngừng dùng để người dùng biết trước khi chọn skill.
+- Làm rõ quy tắc ID ổn định giữa các lần chạy lại.
+
 ## [2.0.0] - 2026-12-26
 
 ### Changed
