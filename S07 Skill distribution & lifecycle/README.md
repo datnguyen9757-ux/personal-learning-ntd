@@ -6,8 +6,8 @@ Quản lý skill như quản lý code: có chủ, có phiên bản, có ngày ng
 
 | Skill | Owner | Version hiện tại | deprecation_date | Trạng thái |
 |---|---|---|---|---|
-| [unit-test-writer](../.claude/skills/unit-test-writer/SKILL.md) | datnt | 2.0.1 | — | active |
-| [test-case-writer](../.claude/skills/test-case-writer/SKILL.md) | datnt | 2.0.1 | 2027-06-30 | deprecated-scheduled |
+| [unit-test-writer](../.claude/skills/unit-test-writer/SKILL.md) | datnt | 2.0.2 | — | active |
+| [test-case-writer](../.claude/skills/test-case-writer/SKILL.md) | datnt | 2.0.2 | 2027-06-30 | deprecated-scheduled |
 
 Mỗi skill có `CHANGELOG.md` (Keep a Changelog + SemVer) cạnh `SKILL.md`. Thông tin vòng đời nằm trong `metadata` của frontmatter.
 
@@ -20,6 +20,9 @@ Mỗi skill có `CHANGELOG.md` (Keep a Changelog + SemVer) cạnh `SKILL.md`. Th
 | 1.2.0 | minor | checklist tự kiểm | checklist tự kiểm + truy vết yêu cầu |
 | 2.0.0 | **major** | output: code + bảng tóm tắt + kết quả chạy | output: JSON + bảng Markdown |
 | 2.0.1 | patch | sửa description (loại trừ snapshot) | sửa description, quy tắc ID ổn định |
+| 2.0.2 | patch | sửa ví dụ AAA, thêm output mẫu (theo review) | thêm ví dụ JSON, bước đánh số, mục Deprecated (theo review) |
+
+Kết quả review PR đầu tiên: [REVIEW.md](REVIEW.md).
 
 ## Chính sách vòng đời
 
