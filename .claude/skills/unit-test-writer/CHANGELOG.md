@@ -4,6 +4,11 @@
 
 <!-- entries -->
 
+## [2.0.0] - 2026-12-26
+
+### Changed
+- **BREAKING:** output gồm code test + bảng tóm tắt case + dòng kết quả chạy theo thứ tự cố định; nơi nào đọc output cũ (chỉ code + vài dòng tóm tắt) cần cập nhật.
+
 ## [1.2.0] - 2026-12-26
 
 ### Added

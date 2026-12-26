@@ -3,7 +3,7 @@ name: unit-test-writer
 description: Viết unit test cho một hàm, class hoặc module code (Python, JavaScript/TypeScript, Java...). Tự phát hiện framework đang dùng trong repo (pytest, unittest, Jest, Vitest, JUnit), viết test theo cấu trúc Arrange-Act-Assert, phủ happy path, edge case và error case, mock phụ thuộc bên ngoài, đặt tên test rõ ràng và chạy test nếu môi trường cho phép. Dùng khi người dùng đưa code và muốn viết, bổ sung hoặc sửa unit test. Không dùng cho test case thủ công/QA viết từ yêu cầu (dùng test-case-writer), test E2E, test hiệu năng, hay khi người dùng chỉ muốn sửa bug trong code.
 metadata:
   owner: datnt
-  version: 1.2.0
+  version: 2.0.0
 ---
 
 # Unit test writer
@@ -20,7 +20,10 @@ metadata:
 
 ## Output
 
-Một file test hoàn chỉnh đặt đúng chỗ theo quy ước của repo, kèm vài dòng tóm tắt các case đã phủ và kết quả chạy (hoặc lý do không chạy được).
+**Từ v2.0.0 output gồm hai phần theo thứ tự cố định:**
+
+1. Khối code của file test hoàn chỉnh, đặt đúng chỗ theo quy ước repo.
+2. Bảng tóm tắt `Test | Loại (happy/edge/error) | Hành vi được kiểm`, rồi một dòng `Kết quả chạy: <passed>/<total>` hoặc `Chưa chạy: <lý do>`.
 
 ## Ví dụ (pytest)
 
