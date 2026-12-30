@@ -1,35 +1,35 @@
 # REPORT A02 - Planning & state
 
-- Sinh tu dong: 2026-12-30T10:06:40 boi `run_task.py` (khong sua tay)
-- Ket qua test: **OK** (5 test, 0.293s)  |  Van de: khong
+- Sinh tự động: 2026-12-30T10:06:40 bởi `run_task.py` (không sửa tay)
+- Kết quả test: **OK** (5 test, 0.293s)  |  Vấn đề: không
 
-## 1. Dau ra chinh (output)
+## 1. Đầu ra chính (output)
 
 - [`evidence/resume.log`](evidence/resume.log) - 1644 byte
 - [`evidence/sample-plan.md`](evidence/sample-plan.md) - 327 byte
 - [`evidence/sample-state.json`](evidence/sample-state.json) - 743 byte
-- Ma nguon: [`planning_state.py`](planning_state.py)
+- Mã nguồn: [`planning_state.py`](planning_state.py)
 
-## 2. Doi chieu tieu chi voi bang chung
+## 2. Đối chiếu tiêu chí với bằng chứng
 
-| Tieu chi | Noi dung | Test chung minh | Ket qua |
+| Tiêu chí | Nội dung | Test chứng minh | Kết quả |
 |---|---|---|---|
-| A02_C1 | Ke hoach va tien do luu ra file | test_A02_C1_atomic_checkpoint_no_tmp_left<br>test_A02_C1_plan_and_state_written_to_files | PASS |
-| A02_C2 | Dung giua chung van tiep tuc duoc tu checkpoint | test_A02_C2_changed_goal_refuses_resume<br>test_A02_C2_crash_mid_step_reruns_only_that_step<br>test_A02_C2_resume_in_separate_process_skips_done_steps | PASS |
+| A02_C1 | Kế hoạch và tiến độ lưu ra file | test_A02_C1_atomic_checkpoint_no_tmp_left<br>test_A02_C1_plan_and_state_written_to_files | PASS |
+| A02_C2 | Dừng giữa chừng vẫn tiếp tục được từ checkpoint | test_A02_C2_changed_goal_refuses_resume<br>test_A02_C2_crash_mid_step_reruns_only_that_step<br>test_A02_C2_resume_in_separate_process_skips_done_steps | PASS |
 
-## 3. Bang chung (log)
+## 3. Bằng chứng (log)
 
-| Loai | File |
+| Loại | File |
 |---|---|
-| Log hoan thanh | [evidence/completion.log](evidence/completion.log) |
-| Log chay thu | [evidence/trial-run.log](evidence/trial-run.log) |
+| Log hoàn thành | [evidence/completion.log](evidence/completion.log) |
+| Log chạy thử | [evidence/trial-run.log](evidence/trial-run.log) |
 | Log test | [evidence/test.log](evidence/test.log) |
-| Bao cao tieu chi | [evidence/criteria-report.md](evidence/criteria-report.md) |
-| San pham/bang chung rieng | [evidence/resume.log](evidence/resume.log) |
-| San pham/bang chung rieng | [evidence/sample-plan.md](evidence/sample-plan.md) |
-| San pham/bang chung rieng | [evidence/sample-state.json](evidence/sample-state.json) |
+| Báo cáo tiêu chí | [evidence/criteria-report.md](evidence/criteria-report.md) |
+| Sản phẩm/bằng chứng riêng | [evidence/resume.log](evidence/resume.log) |
+| Sản phẩm/bằng chứng riêng | [evidence/sample-plan.md](evidence/sample-plan.md) |
+| Sản phẩm/bằng chứng riêng | [evidence/sample-state.json](evidence/sample-state.json) |
 
-### Trich log chay thu (dau file)
+### Trích log chạy thử (đầu file)
 
 ```
 # trial run A02
@@ -50,7 +50,7 @@ STATUS: interrupted
 
 ```
 
-## 4. Gioi han da biet
+## 4. Giới hạn đã biết
 
-- Buoc thuc thi dung ScriptedLLM; co che checkpoint/resume la that (2 tien trinh rieng).
-- Ke hoach chia 1 buoc/file (quyet dinh co ghi trong trace); chua xu ly xung dot khi file bi sua ben ngoai giua 2 lan chay.
+- Bước thực thi dùng ScriptedLLM; cơ chế checkpoint/resume là thật (2 tiến trình riêng).
+- Kế hoạch chia 1 bước/file (quyết định có ghi trong trace); chưa xử lý xung đột khi file bị sửa bên ngoài giữa 2 lần chạy.

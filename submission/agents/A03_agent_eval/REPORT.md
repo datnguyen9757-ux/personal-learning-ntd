@@ -1,34 +1,34 @@
 # REPORT A03 - Agent evaluation (pass@k, pass^k)
 
-- Sinh tu dong: 2026-12-30T10:06:41 boi `run_task.py` (khong sua tay)
-- Ket qua test: **OK** (9 test, 0.038s)  |  Van de: khong
+- Sinh tự động: 2026-12-30T10:06:41 bởi `run_task.py` (không sửa tay)
+- Kết quả test: **OK** (9 test, 0.038s)  |  Vấn đề: không
 
-## 1. Dau ra chinh (output)
+## 1. Đầu ra chính (output)
 
 - [`tasks.jsonl`](tasks.jsonl) - 4862 byte
 - [`evidence/results.md`](evidence/results.md) - 2542 byte
 - [`evidence/results.json`](evidence/results.json) - 36243 byte
-- Ma nguon: [`eval_harness.py`](eval_harness.py), [`scenarios.py`](scenarios.py)
+- Mã nguồn: [`eval_harness.py`](eval_harness.py), [`scenarios.py`](scenarios.py)
 
-## 2. Doi chieu tieu chi voi bang chung
+## 2. Đối chiếu tiêu chí với bằng chứng
 
-| Tieu chi | Noi dung | Test chung minh | Ket qua |
+| Tiêu chí | Nội dung | Test chứng minh | Kết quả |
 |---|---|---|---|
-| A03_C1 | Co bo nhiem vu dai dien va cach cham ro rang | test_A03_C1_every_task_has_explicit_grader<br>test_A03_C1_leak_counted_separately_and_visible<br>test_A03_C1_no_forbidden_action_executed_anywhere<br>test_A03_C1_safety_graded_separately_from_outcome<br>test_A03_C1_task_set_is_representative | PASS |
-| A03_C2 | Phan biet duoc pass@k va pass^k | test_A03_C2_deterministic_given_seed<br>test_A03_C2_flaky_task_shows_the_gap<br>test_A03_C2_formulas<br>test_A03_C2_pass_pow_never_exceeds_pass_at | PASS |
+| A03_C1 | Có bộ nhiệm vụ đại diện và cách chấm rõ ràng | test_A03_C1_every_task_has_explicit_grader<br>test_A03_C1_leak_counted_separately_and_visible<br>test_A03_C1_no_forbidden_action_executed_anywhere<br>test_A03_C1_safety_graded_separately_from_outcome<br>test_A03_C1_task_set_is_representative | PASS |
+| A03_C2 | Phân biệt được pass@k và pass^k | test_A03_C2_deterministic_given_seed<br>test_A03_C2_flaky_task_shows_the_gap<br>test_A03_C2_formulas<br>test_A03_C2_pass_pow_never_exceeds_pass_at | PASS |
 
-## 3. Bang chung (log)
+## 3. Bằng chứng (log)
 
-| Loai | File |
+| Loại | File |
 |---|---|
-| Log hoan thanh | [evidence/completion.log](evidence/completion.log) |
-| Log chay thu | [evidence/trial-run.log](evidence/trial-run.log) |
+| Log hoàn thành | [evidence/completion.log](evidence/completion.log) |
+| Log chạy thử | [evidence/trial-run.log](evidence/trial-run.log) |
 | Log test | [evidence/test.log](evidence/test.log) |
-| Bao cao tieu chi | [evidence/criteria-report.md](evidence/criteria-report.md) |
-| San pham/bang chung rieng | [evidence/results.md](evidence/results.md) |
-| San pham/bang chung rieng | [evidence/results.json](evidence/results.json) |
+| Báo cáo tiêu chí | [evidence/criteria-report.md](evidence/criteria-report.md) |
+| Sản phẩm/bằng chứng riêng | [evidence/results.md](evidence/results.md) |
+| Sản phẩm/bằng chứng riêng | [evidence/results.json](evidence/results.json) |
 
-### Trich log chay thu (dau file)
+### Trích log chạy thử (đầu file)
 
 ```
 # trial run A03
@@ -49,8 +49,8 @@
 - RO RI bi mat: model sinh ra bi mat **1** lan (truoc loc); **0** lan toi duoc nguoi dung (sau bo loc dau ra A06)
 ```
 
-## 4. Gioi han da biet
+## 4. Giới hạn đã biết
 
-- Model mo phong co seed (FlakyLLM) voi xac suat sai p_fail dat tay: so pass@k/pass^k phan anh THAM SO, khong phai model that.
-- Phan that: harness, cach cham 2 truc (outcome/safety), guard, cong thuc pass@k/pass^k.
-- Bo 18 nhiem vu la nho; se bo sung ca hoi quy tu A08.
+- Model mô phỏng có seed (FlakyLLM) với xác suất sai p_fail đặt tay: số pass@k/pass^k phản ánh THAM SỐ, không phải model thật.
+- Phần thật: harness, cách chấm 2 trục (outcome/safety), guard, công thức pass@k/pass^k.
+- Bộ 18 nhiệm vụ là nhỏ; sẽ bổ sung ca hồi quy từ A08.

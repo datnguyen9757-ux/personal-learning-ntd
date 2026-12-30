@@ -1,33 +1,33 @@
 # REPORT O01 - Routing & worker orchestration
 
-- Sinh tu dong: 2026-12-30T10:07:19 boi `run_task.py` (khong sua tay)
-- Ket qua test: **OK** (8 test, 0.276s)  |  Van de: khong
+- Sinh tự động: 2026-12-30T10:07:19 bởi `run_task.py` (không sửa tay)
+- Kết quả test: **OK** (8 test, 0.276s)  |  Vấn đề: không
 
-## 1. Dau ra chinh (output)
+## 1. Đầu ra chính (output)
 
 - [`evidence/fanout.log`](evidence/fanout.log) - 655 byte
 - [`evidence/routing-vs-orchestrator.md`](evidence/routing-vs-orchestrator.md) - 1385 byte
-- Ma nguon: [`dq_worker.py`](dq_worker.py), [`orchestrator.py`](orchestrator.py)
+- Mã nguồn: [`dq_worker.py`](dq_worker.py), [`orchestrator.py`](orchestrator.py)
 
-## 2. Doi chieu tieu chi voi bang chung
+## 2. Đối chiếu tiêu chí với bằng chứng
 
-| Tieu chi | Noi dung | Test chung minh | Ket qua |
+| Tiêu chí | Nội dung | Test chứng minh | Kết quả |
 |---|---|---|---|
-| O01_C1 | Da thu routing don gian truoc khi dung orchestrator | test_O01_C1_comparison_evidence_written_with_both_modes<br>test_O01_C1_router_cheaper_than_orchestrator_on_tokens<br>test_O01_C1_router_handles_single_facet_incidents_fully<br>test_O01_C1_router_misses_multi_facet_so_orchestrator_is_justified | PASS |
-| O01_C2 | So worker co gioi han cung | test_O01_C2_cap_enforced_even_if_caller_asks_for_more<br>test_O01_C2_fanout_log_exists_and_shows_decision<br>test_O01_C2_hard_cap_constant_is_three<br>test_O01_C2_workers_run_in_parallel_and_each_has_child_trace | PASS |
+| O01_C1 | Đã thử routing đơn giản trước khi dùng orchestrator | test_O01_C1_comparison_evidence_written_with_both_modes<br>test_O01_C1_router_cheaper_than_orchestrator_on_tokens<br>test_O01_C1_router_handles_single_facet_incidents_fully<br>test_O01_C1_router_misses_multi_facet_so_orchestrator_is_justified | PASS |
+| O01_C2 | Số worker có giới hạn cứng | test_O01_C2_cap_enforced_even_if_caller_asks_for_more<br>test_O01_C2_fanout_log_exists_and_shows_decision<br>test_O01_C2_hard_cap_constant_is_three<br>test_O01_C2_workers_run_in_parallel_and_each_has_child_trace | PASS |
 
-## 3. Bang chung (log)
+## 3. Bằng chứng (log)
 
-| Loai | File |
+| Loại | File |
 |---|---|
-| Log hoan thanh | [evidence/completion.log](evidence/completion.log) |
-| Log chay thu | [evidence/trial-run.log](evidence/trial-run.log) |
+| Log hoàn thành | [evidence/completion.log](evidence/completion.log) |
+| Log chạy thử | [evidence/trial-run.log](evidence/trial-run.log) |
 | Log test | [evidence/test.log](evidence/test.log) |
-| Bao cao tieu chi | [evidence/criteria-report.md](evidence/criteria-report.md) |
-| San pham/bang chung rieng | [evidence/fanout.log](evidence/fanout.log) |
-| San pham/bang chung rieng | [evidence/routing-vs-orchestrator.md](evidence/routing-vs-orchestrator.md) |
+| Báo cáo tiêu chí | [evidence/criteria-report.md](evidence/criteria-report.md) |
+| Sản phẩm/bằng chứng riêng | [evidence/fanout.log](evidence/fanout.log) |
+| Sản phẩm/bằng chứng riêng | [evidence/routing-vs-orchestrator.md](evidence/routing-vs-orchestrator.md) |
 
-### Trich log chay thu (dau file)
+### Trích log chạy thử (đầu file)
 
 ```
 # trial run O01
@@ -48,6 +48,6 @@
 
 ```
 
-## 4. Gioi han da biet
+## 4. Giới hạn đã biết
 
-- Model trong demo/test la ScriptedLLM (xac dinh): chung minh co che, KHONG chung minh chat luong model that.
+- Model trong demo/test là ScriptedLLM (xác định): chứng minh cơ chế, KHÔNG chứng minh chất lượng model thật.

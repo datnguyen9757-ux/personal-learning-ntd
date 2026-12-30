@@ -1,33 +1,33 @@
 # REPORT M01 - Agent multiplexing (worktree)
 
-- Sinh tu dong: 2026-12-30T10:06:59 boi `run_task.py` (khong sua tay)
-- Ket qua test: **OK** (6 test, 1.247s)  |  Van de: khong
+- Sinh tự động: 2026-12-30T10:06:59 bởi `run_task.py` (không sửa tay)
+- Kết quả test: **OK** (6 test, 1.247s)  |  Vấn đề: không
 
-## 1. Dau ra chinh (output)
+## 1. Đầu ra chính (output)
 
 - [`evidence/branches.txt`](evidence/branches.txt) - 723 byte
 - [`evidence/merge-result.log`](evidence/merge-result.log) - 1692 byte
-- Ma nguon: [`multiplex.py`](multiplex.py)
+- Mã nguồn: [`multiplex.py`](multiplex.py)
 
-## 2. Doi chieu tieu chi voi bang chung
+## 2. Đối chiếu tiêu chí với bằng chứng
 
-| Tieu chi | Noi dung | Test chung minh | Ket qua |
+| Tiêu chí | Nội dung | Test chứng minh | Kết quả |
 |---|---|---|---|
-| M01_C1 | Moi phien co worktree/branch rieng | test_M01_C1_each_branch_has_exactly_one_commit_ahead_of_main<br>test_M01_C1_each_session_has_own_branch_and_worktree | PASS |
-| M01_C2 | Khong co hai phien cung sua mot file | test_M01_C2_merge_is_conflict_free_and_shared_tests_pass<br>test_M01_C2_no_two_sessions_modify_same_file<br>test_M01_C2_out_of_scope_write_blocked_and_not_in_diff<br>test_M01_C2_overlapping_partitions_rejected_before_running | PASS |
+| M01_C1 | Mỗi phiên có worktree/branch riêng | test_M01_C1_each_branch_has_exactly_one_commit_ahead_of_main<br>test_M01_C1_each_session_has_own_branch_and_worktree | PASS |
+| M01_C2 | Không có hai phiên cùng sửa một file | test_M01_C2_merge_is_conflict_free_and_shared_tests_pass<br>test_M01_C2_no_two_sessions_modify_same_file<br>test_M01_C2_out_of_scope_write_blocked_and_not_in_diff<br>test_M01_C2_overlapping_partitions_rejected_before_running | PASS |
 
-## 3. Bang chung (log)
+## 3. Bằng chứng (log)
 
-| Loai | File |
+| Loại | File |
 |---|---|
-| Log hoan thanh | [evidence/completion.log](evidence/completion.log) |
-| Log chay thu | [evidence/trial-run.log](evidence/trial-run.log) |
+| Log hoàn thành | [evidence/completion.log](evidence/completion.log) |
+| Log chạy thử | [evidence/trial-run.log](evidence/trial-run.log) |
 | Log test | [evidence/test.log](evidence/test.log) |
-| Bao cao tieu chi | [evidence/criteria-report.md](evidence/criteria-report.md) |
-| San pham/bang chung rieng | [evidence/branches.txt](evidence/branches.txt) |
-| San pham/bang chung rieng | [evidence/merge-result.log](evidence/merge-result.log) |
+| Báo cáo tiêu chí | [evidence/criteria-report.md](evidence/criteria-report.md) |
+| Sản phẩm/bằng chứng riêng | [evidence/branches.txt](evidence/branches.txt) |
+| Sản phẩm/bằng chứng riêng | [evidence/merge-result.log](evidence/merge-result.log) |
 
-### Trich log chay thu (dau file)
+### Trích log chạy thử (đầu file)
 
 ```
 # trial run M01
@@ -48,6 +48,6 @@
   tests  : ['tests/test_stats.py']
 ```
 
-## 4. Gioi han da biet
+## 4. Giới hạn đã biết
 
-- Model trong demo/test la ScriptedLLM (xac dinh): chung minh co che, KHONG chung minh chat luong model that.
+- Model trong demo/test là ScriptedLLM (xác định): chứng minh cơ chế, KHÔNG chứng minh chất lượng model thật.

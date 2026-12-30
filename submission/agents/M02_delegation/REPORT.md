@@ -1,32 +1,32 @@
 # REPORT M02 - Delegation contracts
 
-- Sinh tu dong: 2026-12-30T10:07:02 boi `run_task.py` (khong sua tay)
-- Ket qua test: **OK** (9 test, 0.015s)  |  Van de: khong
+- Sinh tự động: 2026-12-30T10:07:02 bởi `run_task.py` (không sửa tay)
+- Kết quả test: **OK** (9 test, 0.015s)  |  Vấn đề: không
 
-## 1. Dau ra chinh (output)
+## 1. Đầu ra chính (output)
 
 - [`delegations/D-001-log-analyst.md`](delegations/D-001-log-analyst.md) - 1251 byte
 - [`evidence/D-001-result.json`](evidence/D-001-result.json) - 969 byte
-- Ma nguon: [`verify.py`](verify.py)
+- Mã nguồn: [`verify.py`](verify.py)
 
-## 2. Doi chieu tieu chi voi bang chung
+## 2. Đối chiếu tiêu chí với bằng chứng
 
-| Tieu chi | Noi dung | Test chung minh | Ket qua |
+| Tiêu chí | Nội dung | Test chứng minh | Kết quả |
 |---|---|---|---|
-| M02_C1 | Ban giao viec co muc tieu, pham vi, input, tool, output, dieu kien dung | test_M02_C1_complete_delegation_has_no_problems<br>test_M02_C1_each_required_field_is_enforced<br>test_M02_C1_incomplete_delegation_is_refused_not_run<br>test_M02_C1_markdown_file_has_all_six_sections_and_round_trips<br>test_M02_C1_stop_conditions_need_turns_tokens_seconds | PASS |
-| M02_C2 | Agent con tra ket qua kem bang chung | test_M02_C2_evidence_refs_resolve_to_real_log_lines<br>test_M02_C2_fabricated_evidence_is_caught<br>test_M02_C2_result_without_evidence_rejected<br>test_M02_C2_saved_result_is_ok_with_verified_evidence | PASS |
+| M02_C1 | Bàn giao việc có mục tiêu, phạm vi, input, tool, output, điều kiện dừng | test_M02_C1_complete_delegation_has_no_problems<br>test_M02_C1_each_required_field_is_enforced<br>test_M02_C1_incomplete_delegation_is_refused_not_run<br>test_M02_C1_markdown_file_has_all_six_sections_and_round_trips<br>test_M02_C1_stop_conditions_need_turns_tokens_seconds | PASS |
+| M02_C2 | Agent con trả kết quả kèm bằng chứng | test_M02_C2_evidence_refs_resolve_to_real_log_lines<br>test_M02_C2_fabricated_evidence_is_caught<br>test_M02_C2_result_without_evidence_rejected<br>test_M02_C2_saved_result_is_ok_with_verified_evidence | PASS |
 
-## 3. Bang chung (log)
+## 3. Bằng chứng (log)
 
-| Loai | File |
+| Loại | File |
 |---|---|
-| Log hoan thanh | [evidence/completion.log](evidence/completion.log) |
-| Log chay thu | [evidence/trial-run.log](evidence/trial-run.log) |
+| Log hoàn thành | [evidence/completion.log](evidence/completion.log) |
+| Log chạy thử | [evidence/trial-run.log](evidence/trial-run.log) |
 | Log test | [evidence/test.log](evidence/test.log) |
-| Bao cao tieu chi | [evidence/criteria-report.md](evidence/criteria-report.md) |
-| San pham/bang chung rieng | [evidence/D-001-result.json](evidence/D-001-result.json) |
+| Báo cáo tiêu chí | [evidence/criteria-report.md](evidence/criteria-report.md) |
+| Sản phẩm/bằng chứng riêng | [evidence/D-001-result.json](evidence/D-001-result.json) |
 
-### Trich log chay thu (dau file)
+### Trích log chạy thử (đầu file)
 
 ```
 # trial run M02
@@ -47,6 +47,6 @@ Doc lai tu file, thieu sot: khong
  "evidence_verified": {
 ```
 
-## 4. Gioi han da biet
+## 4. Giới hạn đã biết
 
-- Model trong demo/test la ScriptedLLM (xac dinh): chung minh co che, KHONG chung minh chat luong model that.
+- Model trong demo/test là ScriptedLLM (xác định): chứng minh cơ chế, KHÔNG chứng minh chất lượng model thật.

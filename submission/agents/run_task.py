@@ -47,37 +47,37 @@ def write_report(t, d, now, results, crit_status, problems_so_far):
     ev = d / "evidence"
     def head(path, n=14):
         p = d / path
-        return "\n".join(p.read_text(encoding="utf-8", errors="replace").splitlines()[:n]) if p.exists() else "(thieu)"
+        return "\n".join(p.read_text(encoding="utf-8", errors="replace").splitlines()[:n]) if p.exists() else "(thiếu)"
     tl = (ev / "test.log").read_text(encoding="utf-8", errors="replace") if (ev / "test.log").exists() else ""
     m = re.search(r"Ran (\d+) tests? in ([\d.]+)s", tl)
     ran = f"{m.group(1)} test, {m.group(2)}s" if m else "?"
-    verdict = "OK" if "\nOK" in tl else "CO LOI"
+    verdict = "OK" if "\nOK" in tl else "CÓ LỖI"
     L = [f"# REPORT {t['id']} - {t['title']}", "",
-         f"- Sinh tu dong: {now} boi `run_task.py` (khong sua tay)",
-         f"- Ket qua test: **{verdict}** ({ran})  |  Van de: {problems_so_far or 'khong'}", "",
-         "## 1. Dau ra chinh (output)", ""]
+         f"- Sinh tự động: {now} bởi `run_task.py` (không sửa tay)",
+         f"- Kết quả test: **{verdict}** ({ran})  |  Vấn đề: {problems_so_far or 'không'}", "",
+         "## 1. Đầu ra chính (output)", ""]
     for a in t.get("artifacts", []):
         p = d / a
-        size = f"{p.stat().st_size} byte" if p.exists() and p.is_file() else ("thu muc" if p.exists() else "THIEU")
+        size = f"{p.stat().st_size} byte" if p.exists() and p.is_file() else ("thư mục" if p.exists() else "THIẾU")
         L.append(f"- [`{a}`]({a}) - {size}")
     code = sorted(x.name for x in d.glob("*.py") if not x.name.startswith("test_") and x.name != "demo.py")
-    L.append(f"- Ma nguon: {', '.join(f'[`{c}`]({c})' for c in code) or '-'}")
-    L += ["", "## 2. Doi chieu tieu chi voi bang chung", "", "| Tieu chi | Noi dung | Test chung minh | Ket qua |", "|---|---|---|---|"]
+    L.append(f"- Mã nguồn: {', '.join(f'[`{c}`]({c})' for c in code) or '-'}")
+    L += ["", "## 2. Đối chiếu tiêu chí với bằng chứng", "", "| Tiêu chí | Nội dung | Test chứng minh | Kết quả |", "|---|---|---|---|"]
     for cid, text in t["criteria"]:
         tests = [n for n in results if f"_{cid}_" in n or n.startswith(f"test_{cid}_")]
-        L.append(f"| {cid} | {text} | {'<br>'.join(tests) or '(khong co)'} | {'PASS' if crit_status.get(cid) else 'FAIL'} |")
-    L += ["", "## 3. Bang chung (log)", "",
-          "| Loai | File |", "|---|---|",
-          "| Log hoan thanh | [evidence/completion.log](evidence/completion.log) |",
-          "| Log chay thu | [evidence/trial-run.log](evidence/trial-run.log) |",
+        L.append(f"| {cid} | {text} | {'<br>'.join(tests) or '(không có)'} | {'PASS' if crit_status.get(cid) else 'FAIL'} |")
+    L += ["", "## 3. Bằng chứng (log)", "",
+          "| Loại | File |", "|---|---|",
+          "| Log hoàn thành | [evidence/completion.log](evidence/completion.log) |",
+          "| Log chạy thử | [evidence/trial-run.log](evidence/trial-run.log) |",
           "| Log test | [evidence/test.log](evidence/test.log) |",
-          "| Bao cao tieu chi | [evidence/criteria-report.md](evidence/criteria-report.md) |"]
+          "| Báo cáo tiêu chí | [evidence/criteria-report.md](evidence/criteria-report.md) |"]
     for a in t.get("artifacts", []):
         if a.startswith("evidence/"):
-            L.append(f"| San pham/bang chung rieng | [{a}]({a}) |")
-    L += ["", "### Trich log chay thu (dau file)", "", "```", head("evidence/trial-run.log", 16), "```", "",
-          "## 4. Gioi han da biet", ""]
-    for x in t.get("limits", []) or ["Model trong demo/test la ScriptedLLM (xac dinh): chung minh co che, KHONG chung minh chat luong model that."]:
+            L.append(f"| Sản phẩm/bằng chứng riêng | [{a}]({a}) |")
+    L += ["", "### Trích log chạy thử (đầu file)", "", "```", head("evidence/trial-run.log", 16), "```", "",
+          "## 4. Giới hạn đã biết", ""]
+    for x in t.get("limits", []) or ["Model trong demo/test là ScriptedLLM (xác định): chứng minh cơ chế, KHÔNG chứng minh chất lượng model thật."]:
         L.append(f"- {x}")
     (d / "REPORT.md").write_text("\n".join(L) + "\n", encoding="utf-8")
 

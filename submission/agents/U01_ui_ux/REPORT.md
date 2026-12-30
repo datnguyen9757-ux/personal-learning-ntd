@@ -1,9 +1,9 @@
-# REPORT U01 - UI/UX: tab Thong ke agent trong issue-tracker-agent (trace_id, partial, xem trace)
+# REPORT U01 - UI/UX: tab Thống kê agent trong issue-tracker-agent (trace_id, partial, xem trace)
 
-- Sinh tu dong: 2026-12-30T10:39:14 boi `run_task.py` (khong sua tay)
-- Ket qua test: **OK** (10 test, 0.064s)  |  Van de: khong
+- Sinh tự động: 2026-12-30T10:39:14 bởi `run_task.py` (không sửa tay)
+- Kết quả test: **OK** (10 test, 0.064s)  |  Vấn đề: không
 
-## 1. Dau ra chinh (output)
+## 1. Đầu ra chính (output)
 
 - [`original/index.html`](original/index.html) - 31191 byte
 - [`original/service.py`](original/service.py) - 22330 byte
@@ -11,30 +11,30 @@
 - [`evidence/issue-tracker-tests-before.log`](evidence/issue-tracker-tests-before.log) - 214 byte
 - [`evidence/issue-tracker-tests-after.log`](evidence/issue-tracker-tests-after.log) - 207 byte
 - [`evidence/live-check.log`](evidence/live-check.log) - 1379 byte
-- Ma nguon: -
+- Mã nguồn: -
 
-## 2. Doi chieu tieu chi voi bang chung
+## 2. Đối chiếu tiêu chí với bằng chứng
 
-| Tieu chi | Noi dung | Test chung minh | Ket qua |
+| Tiêu chí | Nội dung | Test chứng minh | Kết quả |
 |---|---|---|---|
-| U01_C1 | UI hien trace_id, stop_reason va trang thai partial | test_U01_C1_dashboard_js_renders_trace_id_stop_reason_and_partial<br>test_U01_C1_live_api_returns_partial_runs_with_stop_reason<br>test_U01_C1_served_js_is_identical_to_u02_dashboard<br>test_U01_C1_ui_has_tab_and_loads_shared_dashboard | PASS |
-| U01_C2 | Xem duoc trace (input/output tung buoc) cua mot lan chay | test_U01_C2_auth_enforced_and_no_path_traversal<br>test_U01_C2_endpoint_tests_exist_in_issue_tracker_suite<br>test_U01_C2_trace_events_endpoint_returns_events_with_input_output | PASS |
-| U01_C3 | Thay doi cong them, khong lam hong test san co cua issue-tracker-agent | test_U01_C3_change_is_purely_additive_no_removed_lines<br>test_U01_C3_existing_tests_still_pass_and_new_ones_added<br>test_U01_C3_ui_before_after_doc_written | PASS |
+| U01_C1 | UI hiện trace_id, stop_reason và trạng thái partial | test_U01_C1_dashboard_js_renders_trace_id_stop_reason_and_partial<br>test_U01_C1_live_api_returns_partial_runs_with_stop_reason<br>test_U01_C1_served_js_is_identical_to_u02_dashboard<br>test_U01_C1_ui_has_tab_and_loads_shared_dashboard | PASS |
+| U01_C2 | Xem được trace (input/output từng bước) của một lần chạy | test_U01_C2_auth_enforced_and_no_path_traversal<br>test_U01_C2_endpoint_tests_exist_in_issue_tracker_suite<br>test_U01_C2_trace_events_endpoint_returns_events_with_input_output | PASS |
+| U01_C3 | Thay đổi cộng thêm, không làm hỏng test sẵn có của issue-tracker-agent | test_U01_C3_change_is_purely_additive_no_removed_lines<br>test_U01_C3_existing_tests_still_pass_and_new_ones_added<br>test_U01_C3_ui_before_after_doc_written | PASS |
 
-## 3. Bang chung (log)
+## 3. Bằng chứng (log)
 
-| Loai | File |
+| Loại | File |
 |---|---|
-| Log hoan thanh | [evidence/completion.log](evidence/completion.log) |
-| Log chay thu | [evidence/trial-run.log](evidence/trial-run.log) |
+| Log hoàn thành | [evidence/completion.log](evidence/completion.log) |
+| Log chạy thử | [evidence/trial-run.log](evidence/trial-run.log) |
 | Log test | [evidence/test.log](evidence/test.log) |
-| Bao cao tieu chi | [evidence/criteria-report.md](evidence/criteria-report.md) |
-| San pham/bang chung rieng | [evidence/ui-before-after.md](evidence/ui-before-after.md) |
-| San pham/bang chung rieng | [evidence/issue-tracker-tests-before.log](evidence/issue-tracker-tests-before.log) |
-| San pham/bang chung rieng | [evidence/issue-tracker-tests-after.log](evidence/issue-tracker-tests-after.log) |
-| San pham/bang chung rieng | [evidence/live-check.log](evidence/live-check.log) |
+| Báo cáo tiêu chí | [evidence/criteria-report.md](evidence/criteria-report.md) |
+| Sản phẩm/bằng chứng riêng | [evidence/ui-before-after.md](evidence/ui-before-after.md) |
+| Sản phẩm/bằng chứng riêng | [evidence/issue-tracker-tests-before.log](evidence/issue-tracker-tests-before.log) |
+| Sản phẩm/bằng chứng riêng | [evidence/issue-tracker-tests-after.log](evidence/issue-tracker-tests-after.log) |
+| Sản phẩm/bằng chứng riêng | [evidence/live-check.log](evidence/live-check.log) |
 
-### Trich log chay thu (dau file)
+### Trích log chạy thử (đầu file)
 
 ```
 # trial run U01
@@ -55,8 +55,8 @@ GET /api/traces/O02-resilient:70fe32d305e3 -> 200, 10 su kien, 3 su kien co inpu
    {"ts": 0.0, "type": "run_start"}
 ```
 
-## 4. Gioi han da biet
+## 4. Giới hạn đã biết
 
-- Tab chi doc du lieu tu data.json/events.json do U02/build.py sinh (khong tu lam moi): can chay lai build.py de cap nhat.
-- Kiem thu HTTP chay tren BAN SAO tam cua issue-tracker-agent voi --lifespan off (khong chay worker/poller), khong dung .env va DB that.
-- Service dang chay (neu co) can khoi dong lai de co endpoint moi; toi khong khoi dong lai thay ban.
+- Tab chỉ đọc dữ liệu từ data.json/events.json do U02/build.py sinh (không tự làm mới): cần chạy lại build.py để cập nhật.
+- Kiểm thử HTTP chạy trên BẢN SAO tạm của issue-tracker-agent với --lifespan off (không chạy worker/poller), không dùng .env và DB thật.
+- Service đang chạy (nếu có) cần khởi động lại để có endpoint mới; tôi không khởi động lại thay bạn.

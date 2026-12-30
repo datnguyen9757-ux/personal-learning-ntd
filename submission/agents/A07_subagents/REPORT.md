@@ -1,33 +1,33 @@
 # REPORT A07 - Subagents (Log-analyst, Issue-correlator)
 
-- Sinh tu dong: 2026-12-30T10:06:43 boi `run_task.py` (khong sua tay)
-- Ket qua test: **OK** (9 test, 0.770s)  |  Van de: khong
+- Sinh tự động: 2026-12-30T10:06:43 bởi `run_task.py` (không sửa tay)
+- Kết quả test: **OK** (9 test, 0.770s)  |  Vấn đề: không
 
-## 1. Dau ra chinh (output)
+## 1. Đầu ra chính (output)
 
 - [`subagents/log-analyst.md`](subagents/log-analyst.md) - 508 byte
 - [`subagents/issue-correlator.md`](subagents/issue-correlator.md) - 357 byte
 - [`evidence/delegation.log`](evidence/delegation.log) - 2125 byte
-- Ma nguon: [`make_fixtures.py`](make_fixtures.py), [`subagent.py`](subagent.py)
+- Mã nguồn: [`make_fixtures.py`](make_fixtures.py), [`subagent.py`](subagent.py)
 
-## 2. Doi chieu tieu chi voi bang chung
+## 2. Đối chiếu tiêu chí với bằng chứng
 
-| Tieu chi | Noi dung | Test chung minh | Ket qua |
+| Tiêu chí | Nội dung | Test chứng minh | Kết quả |
 |---|---|---|---|
-| A07_C1 | Moi subagent co mo ta hep, it tool, output ro | test_A07_C1_correlator_groups_related_issues<br>test_A07_C1_log_analyst_finds_planted_incident_from_data<br>test_A07_C1_output_without_evidence_is_rejected<br>test_A07_C1_specs_are_narrow_few_tools_with_output<br>test_A07_C1_specs_have_disjoint_tools_and_no_write_tool<br>test_A07_C1_subagent_has_own_context_and_child_trace<br>test_A07_C1_tool_outside_spec_rejected | PASS |
-| A07_C2 | Chi chay song song cac viec doc lap | test_A07_C2_dependent_task_waits_not_parallel<br>test_A07_C2_independent_tasks_run_in_parallel | PASS |
+| A07_C1 | Mỗi subagent có mô tả hẹp, ít tool, output rõ | test_A07_C1_correlator_groups_related_issues<br>test_A07_C1_log_analyst_finds_planted_incident_from_data<br>test_A07_C1_output_without_evidence_is_rejected<br>test_A07_C1_specs_are_narrow_few_tools_with_output<br>test_A07_C1_specs_have_disjoint_tools_and_no_write_tool<br>test_A07_C1_subagent_has_own_context_and_child_trace<br>test_A07_C1_tool_outside_spec_rejected | PASS |
+| A07_C2 | Chỉ chạy song song các việc độc lập | test_A07_C2_dependent_task_waits_not_parallel<br>test_A07_C2_independent_tasks_run_in_parallel | PASS |
 
-## 3. Bang chung (log)
+## 3. Bằng chứng (log)
 
-| Loai | File |
+| Loại | File |
 |---|---|
-| Log hoan thanh | [evidence/completion.log](evidence/completion.log) |
-| Log chay thu | [evidence/trial-run.log](evidence/trial-run.log) |
+| Log hoàn thành | [evidence/completion.log](evidence/completion.log) |
+| Log chạy thử | [evidence/trial-run.log](evidence/trial-run.log) |
 | Log test | [evidence/test.log](evidence/test.log) |
-| Bao cao tieu chi | [evidence/criteria-report.md](evidence/criteria-report.md) |
-| San pham/bang chung rieng | [evidence/delegation.log](evidence/delegation.log) |
+| Báo cáo tiêu chí | [evidence/criteria-report.md](evidence/criteria-report.md) |
+| Sản phẩm/bằng chứng riêng | [evidence/delegation.log](evidence/delegation.log) |
 
-### Trich log chay thu (dau file)
+### Trích log chạy thử (đầu file)
 
 ```
 # trial run A07
@@ -48,6 +48,6 @@ Tim nguyen nhan cac loi 5xx trong log hom nay
 
 ```
 
-## 4. Gioi han da biet
+## 4. Giới hạn đã biết
 
-- Model trong demo/test la ScriptedLLM (xac dinh): chung minh co che, KHONG chung minh chat luong model that.
+- Model trong demo/test là ScriptedLLM (xác định): chứng minh cơ chế, KHÔNG chứng minh chất lượng model thật.

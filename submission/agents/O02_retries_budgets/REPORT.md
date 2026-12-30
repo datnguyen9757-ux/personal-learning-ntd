@@ -1,32 +1,32 @@
 # REPORT O02 - Retries & budgets
 
-- Sinh tu dong: 2026-12-30T10:07:22 boi `run_task.py` (khong sua tay)
-- Ket qua test: **OK** (10 test, 0.025s)  |  Van de: khong
+- Sinh tự động: 2026-12-30T10:07:22 bởi `run_task.py` (không sửa tay)
+- Kết quả test: **OK** (10 test, 0.025s)  |  Vấn đề: không
 
-## 1. Dau ra chinh (output)
+## 1. Đầu ra chính (output)
 
 - [`evidence/tool-failure.log`](evidence/tool-failure.log) - 2366 byte
-- Ma nguon: [`resilient.py`](resilient.py)
+- Mã nguồn: [`resilient.py`](resilient.py)
 
-## 2. Doi chieu tieu chi voi bang chung
+## 2. Đối chiếu tiêu chí với bằng chứng
 
-| Tieu chi | Noi dung | Test chung minh | Ket qua |
+| Tiêu chí | Nội dung | Test chứng minh | Kết quả |
 |---|---|---|---|
-| O02_C1 | Phan biet loi tam thoi va loi vinh vien | test_O02_C1_orchestrator_permanent_fault_keeps_other_workers<br>test_O02_C1_permanent_is_not_retried<br>test_O02_C1_transient_is_retried_until_success | PASS |
-| O02_C2 | Retry co gioi han, backoff, khong lap tac dung phu | test_O02_C2_backoff_is_exponential_with_jitter_bound<br>test_O02_C2_no_duplicate_side_effect_with_idempotency_key<br>test_O02_C2_retries_bounded<br>test_O02_C2_transient_worker_recovers_in_orchestrator | PASS |
-| O02_C3 | Het ngan sach thi tra ket qua tot nhat kem trang thai | test_O02_C3_budget_exhausted_returns_best_effort_with_status<br>test_O02_C3_enough_budget_is_ok_and_zero_budget_is_empty_partial<br>test_O02_C3_exhausted_retries_reported_not_silent | PASS |
+| O02_C1 | Phân biệt lỗi tạm thời và lỗi vĩnh viễn | test_O02_C1_orchestrator_permanent_fault_keeps_other_workers<br>test_O02_C1_permanent_is_not_retried<br>test_O02_C1_transient_is_retried_until_success | PASS |
+| O02_C2 | Retry có giới hạn, backoff, không lặp tác dụng phụ | test_O02_C2_backoff_is_exponential_with_jitter_bound<br>test_O02_C2_no_duplicate_side_effect_with_idempotency_key<br>test_O02_C2_retries_bounded<br>test_O02_C2_transient_worker_recovers_in_orchestrator | PASS |
+| O02_C3 | Hết ngân sách thì trả kết quả tốt nhất kèm trạng thái | test_O02_C3_budget_exhausted_returns_best_effort_with_status<br>test_O02_C3_enough_budget_is_ok_and_zero_budget_is_empty_partial<br>test_O02_C3_exhausted_retries_reported_not_silent | PASS |
 
-## 3. Bang chung (log)
+## 3. Bằng chứng (log)
 
-| Loai | File |
+| Loại | File |
 |---|---|
-| Log hoan thanh | [evidence/completion.log](evidence/completion.log) |
-| Log chay thu | [evidence/trial-run.log](evidence/trial-run.log) |
+| Log hoàn thành | [evidence/completion.log](evidence/completion.log) |
+| Log chạy thử | [evidence/trial-run.log](evidence/trial-run.log) |
 | Log test | [evidence/test.log](evidence/test.log) |
-| Bao cao tieu chi | [evidence/criteria-report.md](evidence/criteria-report.md) |
-| San pham/bang chung rieng | [evidence/tool-failure.log](evidence/tool-failure.log) |
+| Báo cáo tiêu chí | [evidence/criteria-report.md](evidence/criteria-report.md) |
+| Sản phẩm/bằng chứng riêng | [evidence/tool-failure.log](evidence/tool-failure.log) |
 
-### Trich log chay thu (dau file)
+### Trích log chạy thử (đầu file)
 
 ```
 # trial run O02
@@ -47,6 +47,6 @@
 
 ```
 
-## 4. Gioi han da biet
+## 4. Giới hạn đã biết
 
-- Model trong demo/test la ScriptedLLM (xac dinh): chung minh co che, KHONG chung minh chat luong model that.
+- Model trong demo/test là ScriptedLLM (xác định): chứng minh cơ chế, KHÔNG chứng minh chất lượng model thật.

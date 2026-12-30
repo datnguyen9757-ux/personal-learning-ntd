@@ -1,33 +1,33 @@
 # REPORT A05 - Context engineering & memory
 
-- Sinh tu dong: 2026-12-30T10:06:42 boi `run_task.py` (khong sua tay)
-- Ket qua test: **OK** (6 test, 0.111s)  |  Van de: khong
+- Sinh tự động: 2026-12-30T10:06:42 bởi `run_task.py` (không sửa tay)
+- Kết quả test: **OK** (6 test, 0.111s)  |  Vấn đề: không
 
-## 1. Dau ra chinh (output)
+## 1. Đầu ra chính (output)
 
 - [`evidence/token-before-after.md`](evidence/token-before-after.md) - 1015 byte
 - [`evidence/decisions.md`](evidence/decisions.md) - 82 byte
-- Ma nguon: [`context_mgr.py`](context_mgr.py)
+- Mã nguồn: [`context_mgr.py`](context_mgr.py)
 
-## 2. Doi chieu tieu chi voi bang chung
+## 2. Đối chiếu tiêu chí với bằng chứng
 
-| Tieu chi | Noi dung | Test chung minh | Ket qua |
+| Tiêu chí | Nội dung | Test chứng minh | Kết quả |
 |---|---|---|---|
-| A05_C1 | Chi nap noi dung khi can, bo ket qua tool cu | test_A05_C1_context_tokens_reduced_at_least_half<br>test_A05_C1_load_on_demand_beats_reading_everything<br>test_A05_C1_same_answer_with_and_without_management<br>test_A05_C1_stale_tool_results_are_dropped_recent_kept | PASS |
-| A05_C2 | Quyet dinh quan trong nam trong file | test_A05_C2_decision_written_to_file_and_survives_context_reset<br>test_A05_C2_decisions_not_lost_when_old_messages_dropped | PASS |
+| A05_C1 | Chỉ nạp nội dung khi cần, bỏ kết quả tool cũ | test_A05_C1_context_tokens_reduced_at_least_half<br>test_A05_C1_load_on_demand_beats_reading_everything<br>test_A05_C1_same_answer_with_and_without_management<br>test_A05_C1_stale_tool_results_are_dropped_recent_kept | PASS |
+| A05_C2 | Quyết định quan trọng nằm trong file | test_A05_C2_decision_written_to_file_and_survives_context_reset<br>test_A05_C2_decisions_not_lost_when_old_messages_dropped | PASS |
 
-## 3. Bang chung (log)
+## 3. Bằng chứng (log)
 
-| Loai | File |
+| Loại | File |
 |---|---|
-| Log hoan thanh | [evidence/completion.log](evidence/completion.log) |
-| Log chay thu | [evidence/trial-run.log](evidence/trial-run.log) |
+| Log hoàn thành | [evidence/completion.log](evidence/completion.log) |
+| Log chạy thử | [evidence/trial-run.log](evidence/trial-run.log) |
 | Log test | [evidence/test.log](evidence/test.log) |
-| Bao cao tieu chi | [evidence/criteria-report.md](evidence/criteria-report.md) |
-| San pham/bang chung rieng | [evidence/token-before-after.md](evidence/token-before-after.md) |
-| San pham/bang chung rieng | [evidence/decisions.md](evidence/decisions.md) |
+| Báo cáo tiêu chí | [evidence/criteria-report.md](evidence/criteria-report.md) |
+| Sản phẩm/bằng chứng riêng | [evidence/token-before-after.md](evidence/token-before-after.md) |
+| Sản phẩm/bằng chứng riêng | [evidence/decisions.md](evidence/decisions.md) |
 
-### Trich log chay thu (dau file)
+### Trích log chạy thử (đầu file)
 
 ```
 # trial run A05
@@ -48,6 +48,6 @@ Token = UOC TINH (~4 ky tu/token), cung mot phep do cho ca hai ben. Cung nhiem v
 |---|---|---|
 ```
 
-## 4. Gioi han da biet
+## 4. Giới hạn đã biết
 
-- Model trong demo/test la ScriptedLLM (xac dinh): chung minh co che, KHONG chung minh chat luong model that.
+- Model trong demo/test là ScriptedLLM (xác định): chứng minh cơ chế, KHÔNG chứng minh chất lượng model thật.
