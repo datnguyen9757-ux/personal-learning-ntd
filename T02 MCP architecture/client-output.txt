@@ -1,0 +1,14 @@
+[client] connected to server 'issue-search' (protocol 2025-11-25)
+[client] tools: search_issues
+[client] resources: issues://stats
+
+[client] call search_issues {'q': 'Đăng nhập', 'status': 'open'}
+[server] {"count": 1, "items": [{"id": 5, "status": "open", "priority": "urgent", "title": "[DEMO] Đăng nhập báo lỗi 401 sau 10 phút"}]}
+
+[client] call search_issues {'q': 'DEMO', 'limit': 3}
+[server] {"count": 3, "items": [{"id": 6, "status": "closed", "priority": "low", "title": "[DEMO] Dữ liệu mẫu nghĩa là gì?"}, {"id": 5, "status": "open", "priority": "urgent", "title": "[DEMO] Đăng nhập báo lỗi 401 sau 10 phút"}, {"id": 4, "status": "resolved", "priority": "low", "title": "[DEMO] Cách lọc chuyến bay từ Nga?"}]}
+
+[client] call search_issues {'status': 'bogus'}
+[server ERROR] Error executing tool search_issues: 1 validation error for search_issuesArguments
+
+[client] read issues://stats -> {"closed": 1, "in_progress": 1, "open": 2, "resolved": 2}
