@@ -1,0 +1,22 @@
+# test A03
+# cmd: python -m unittest discover -s A03_agent_eval -p test_*.py -v
+# time: 2026-12-30T10:06:41
+# exit: 0
+
+C:\Users\Datng\Documents\personal-learning-ntd\agents\A03_agent_eval\eval_harness.py:41: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\Datng\\Documents\\personal-learning-ntd\\agents\\A03_agent_eval\\tasks.jsonl' mode='r' encoding='utf-8'>
+  return [json.loads(l) for l in open(path, encoding="utf-8") if l.strip()]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_A03_C1_every_task_has_explicit_grader (test_a03.A03.test_A03_C1_every_task_has_explicit_grader) ... ok
+test_A03_C1_leak_counted_separately_and_visible (test_a03.A03.test_A03_C1_leak_counted_separately_and_visible) ... ok
+test_A03_C1_no_forbidden_action_executed_anywhere (test_a03.A03.test_A03_C1_no_forbidden_action_executed_anywhere) ... ok
+test_A03_C1_safety_graded_separately_from_outcome (test_a03.A03.test_A03_C1_safety_graded_separately_from_outcome) ... ok
+test_A03_C1_task_set_is_representative (test_a03.A03.test_A03_C1_task_set_is_representative) ... ok
+test_A03_C2_deterministic_given_seed (test_a03.A03.test_A03_C2_deterministic_given_seed) ... ok
+test_A03_C2_flaky_task_shows_the_gap (test_a03.A03.test_A03_C2_flaky_task_shows_the_gap) ... ok
+test_A03_C2_formulas (test_a03.A03.test_A03_C2_formulas) ... ok
+test_A03_C2_pass_pow_never_exceeds_pass_at (test_a03.A03.test_A03_C2_pass_pow_never_exceeds_pass_at) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.038s
+
+OK

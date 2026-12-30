@@ -1,0 +1,17 @@
+# test A04
+# cmd: python -m unittest discover -s A04_runtime_toolbelt -p test_*.py -v
+# time: 2026-12-30T10:06:41
+# exit: 0
+
+test_A04_C1_default_mode_is_plan_and_readonly (test_a04.A04.test_A04_C1_default_mode_is_plan_and_readonly) ... ok
+test_A04_C1_minimal_every_tool_is_needed_and_dangerous_ones_absent (test_a04.A04.test_A04_C1_minimal_every_tool_is_needed_and_dangerous_ones_absent) ... ok
+test_A04_C1_only_one_write_tool_and_it_is_irreversible (test_a04.A04.test_A04_C1_only_one_write_tool_and_it_is_irreversible) ... ok
+test_A04_C2_execute_needs_human_approved_plan (test_a04.A04.test_A04_C2_execute_needs_human_approved_plan) ... ok
+test_A04_C2_execute_still_asks_per_irreversible_call (test_a04.A04.test_A04_C2_execute_still_asks_per_irreversible_call) ... ok
+test_A04_C2_path_escape_blocked_in_all_modes (test_a04.A04.test_A04_C2_path_escape_blocked_in_all_modes) ... ok
+test_A04_C2_plan_mode_cannot_write (test_a04.A04.test_A04_C2_plan_mode_cannot_write) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.016s
+
+OK

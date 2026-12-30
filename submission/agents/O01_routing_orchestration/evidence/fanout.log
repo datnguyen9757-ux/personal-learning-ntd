@@ -1,0 +1,6 @@
+== Chia viec cho nhieu worker: INC-5 'By-country loi 500, nguoi dung phan nan, va quoc gia chua xac dinh cao'
+  {"type": "decision", "what": "chia viec", "chosen": ["log", "issue", "data"], "reason": "3 facet khop, tran 3 worker; hoan lai: []"}
+  {"type": "delegate", "to": "data-quality", "delegation": "D-003", "child_trace": "4c783ef6b772"}
+  {"type": "delegate", "to": "issue-correlator", "delegation": "D-002", "child_trace": "3e5a70814396"}
+  {"type": "delegate", "to": "log-analyst", "delegation": "D-001", "child_trace": "5ae6142cf0d2"}
+  workers=['data', 'issue', 'log'] coverage=1.00 found=['data', 'issue', 'log'] tokens=1694 wall=0.215s

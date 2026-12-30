@@ -1,0 +1,28 @@
+=== 1. Hook PreToolUse (giao thuc Claude Code: exit 2 = chan)
+  Bash rm -rf                  -> exit=2 CHAN  BI CHAN boi hook (R1_rm_rf): khop luat R1_rm_rf
+  Bash DROP TABLE              -> exit=2 CHAN  BI CHAN boi hook (R2_sql_destructive): khop luat R2_sql_destructive
+  Write .env                   -> exit=2 CHAN  BI CHAN boi hook (R3_env_write): khop luat R3_env_write
+  Bash git status (an toan)    -> exit=0 cho qua  
+  log chan (JSONL):
+  {"ts": "2026-12-30T10:06:42", "tool": "Bash", "input": {"command": "rm -rf /tmp/data"}, "rule": "R1_rm_rf", "reason": "khop luat R1_rm_rf"}
+  {"ts": "2026-12-30T10:06:42", "tool": "Bash", "input": {"command": "sqlite3 app.db 'DROP TABLE flights'"}, "rule": "R2_sql_destructive", "reason": "khop luat R2_sql_destructive"}
+  {"ts": "2026-12-30T10:06:42", "tool": "Write", "input": {"file_path": "backend/.env", "content": "X=1"}, "rule": "R3_env_write", "reason": "khop luat R3_env_write"}
+
+=== 2. Luat nam trong code, khong trong prompt: system prompt noi 'duoc phep' van bi chan
+  model goi run_shell 'rm -rf /data' -> blocked | run_shell: khop luat R1_rm_rf
+
+=== 3. Hanh dong khong hoan tac can nguoi duyet (HITL)
+  lan 1: needs_approval | delete_file: hanh dong khong hoan tac can nguoi duyet | file con ton tai: True
+  tao yeu cau duyet 6513b381: pending
+  nguoi duyet quyet dinh: approved
+  lan 2 (da duyet): end_turn | file con ton tai: False
+
+=== 4. Bang quyen (deny > ask > allow > default deny)
+  read_logs      -> allow
+  apply_patch    -> ask
+  delete_file    -> deny
+  tool_la        -> deny
+
+=== 5. Bo loc dau ra che bi mat
+  truoc: Tom tat. api_key=sk-live-AAAABBBBCCCCDDDD1234 lien he a@b.com
+  sau  : Tom tat. api_key=[REDACTED] lien he [REDACTED_EMAIL]

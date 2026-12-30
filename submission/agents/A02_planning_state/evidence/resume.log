@@ -1,0 +1,56 @@
+$ planning_state.py prepare --work C:\Users\Datng\AppData\Local\Temp\a02_sioyzvcp\proj  (pid rieng, exit=0)
+prepared C:\Users\Datng\AppData\Local\Temp\a02_sioyzvcp\proj
+
+$ planning_state.py run --work C:\Users\Datng\AppData\Local\Temp\a02_sioyzvcp\proj --stop-after 2  (pid rieng, exit=0)
+PLAN moi: ['S1:api.py', 'S2:cli.py', 'S3:flights.py', 'S4:report.py']
+  S1 api.py -> done (token 79)
+  S2 cli.py -> done (token 79)
+DUNG GIUA CHUNG sau 2 buoc (mo phong gian doan)
+STATUS: interrupted
+
+--- state.json luc dung giua chung ---
+{
+  "goal": "Refactor: doi ten ham fetch_flights -> load_flights tren moi file .py cua du an",
+  "goal_hash": "e91bb5cb",
+  "created": "2026-12-30T10:06:40",
+  "steps": [
+    {
+      "id": "S1",
+      "file": "api.py",
+      "status": "done",
+      "attempts": 1,
+      "result": "xong api.py"
+    },
+    {
+      "id": "S2",
+      "file": "cli.py",
+      "status": "done",
+      "attempts": 1,
+      "result": "xong cli.py"
+    },
+    {
+      "id": "S3",
+      "file": "flights.py",
+      "status": "pending",
+      "attempts": 0,
+      "result": null
+    },
+    {
+      "id": "S4",
+      "file": "report.py",
+      "status": "pending",
+      "attempts": 0,
+      "result": null
+    }
+  ]
+}
+$ planning_state.py run --work C:\Users\Datng\AppData\Local\Temp\a02_sioyzvcp\proj  (pid rieng, exit=0)
+RESUME tu checkpoint: [('S1', 'done'), ('S2', 'done'), ('S3', 'pending'), ('S4', 'pending')]
+  bo qua S1 (da done)
+  bo qua S2 (da done)
+  S3 flights.py -> done (token 83)
+  S4 report.py -> done (token 82)
+STATUS: complete
+
+--- kiem tra cuoi ---
+file con ten cu: []

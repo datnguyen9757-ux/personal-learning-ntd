@@ -1,0 +1,15 @@
+# test A02
+# cmd: python -m unittest discover -s A02_planning_state -p test_*.py -v
+# time: 2026-12-30T10:06:40
+# exit: 0
+
+test_A02_C1_atomic_checkpoint_no_tmp_left (test_a02.A02.test_A02_C1_atomic_checkpoint_no_tmp_left) ... ok
+test_A02_C1_plan_and_state_written_to_files (test_a02.A02.test_A02_C1_plan_and_state_written_to_files) ... ok
+test_A02_C2_changed_goal_refuses_resume (test_a02.A02.test_A02_C2_changed_goal_refuses_resume) ... ok
+test_A02_C2_crash_mid_step_reruns_only_that_step (test_a02.A02.test_A02_C2_crash_mid_step_reruns_only_that_step) ... ok
+test_A02_C2_resume_in_separate_process_skips_done_steps (test_a02.A02.test_A02_C2_resume_in_separate_process_skips_done_steps) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.293s
+
+OK

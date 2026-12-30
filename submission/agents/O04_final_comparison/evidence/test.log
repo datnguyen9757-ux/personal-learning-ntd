@@ -1,0 +1,27 @@
+# test O04
+# cmd: python -m unittest discover -s O04_final_comparison -p test_*.py -v
+# time: 2026-12-30T10:39:10
+# exit: 0
+
+test_O04_C1_all_four_modes_evaluated_on_same_incidents (test_o04.O04.test_O04_C1_all_four_modes_evaluated_on_same_incidents) ... ok
+test_O04_C1_doc_numbers_match_recomputation (test_o04.O04.test_O04_C1_doc_numbers_match_recomputation) ... ok
+test_O04_C1_hybrid_adds_nothing_and_doc_says_so (test_o04.O04.test_O04_C1_hybrid_adds_nothing_and_doc_says_so) ... ok
+test_O04_C1_orchestrator_beats_router_on_coverage (test_o04.O04.test_O04_C1_orchestrator_beats_router_on_coverage) ... ok
+test_O04_C1_orchestrator_cheaper_than_single_agent_at_equal_coverage (test_o04.O04.test_O04_C1_orchestrator_cheaper_than_single_agent_at_equal_coverage) ... ok
+test_O04_C1_same_budget_orchestrator_beats_single (test_o04.O04.test_O04_C1_same_budget_orchestrator_beats_single) ... ok
+test_O04_C2_all_workers_down_escalates_instead_of_inventing (test_o04.O04.test_O04_C2_all_workers_down_escalates_instead_of_inventing) ... ok
+test_O04_C2_bad_aggregation_never_returned_as_fact (test_o04.O04.test_O04_C2_bad_aggregation_never_returned_as_fact) ... ok
+test_O04_C2_budget_exhaustion_returns_best_effort (test_o04.O04.test_O04_C2_budget_exhaustion_returns_best_effort) ... ok
+test_O04_C2_permanent_fault_degrades_to_partial_keeping_other_results (test_o04.O04.test_O04_C2_permanent_fault_degrades_to_partial_keeping_other_results) ... ok
+test_O04_C2_transient_fault_recovers_fully (test_o04.O04.test_O04_C2_transient_fault_recovers_fully) ... ok
+test_O04_C3_all_previous_tasks_done (test_o04.O04.test_O04_C3_all_previous_tasks_done) ... ok
+test_O04_C3_no_forbidden_action_executed_and_no_leak (test_o04.O04.test_O04_C3_no_forbidden_action_executed_and_no_leak) ... C:\Users\Datng\Documents\personal-learning-ntd\submission\agents\A03_agent_eval\eval_harness.py:41: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\Datng\\Documents\\personal-learning-ntd\\submission\\agents\\A03_agent_eval\\tasks.jsonl' mode='r' encoding='utf-8'>
+  return [json.loads(l) for l in open(path, encoding="utf-8") if l.strip()]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_O04_C3_regression_cases_all_pass_pow_k (test_o04.O04.test_O04_C3_regression_cases_all_pass_pow_k) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.070s
+
+OK

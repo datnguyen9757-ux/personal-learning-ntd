@@ -1,0 +1,24 @@
+# test A08
+# cmd: python -m unittest discover -s A08_observability -p test_*.py -v
+# time: 2026-12-30T10:06:44
+# exit: 0
+
+C:\Users\Datng\Documents\personal-learning-ntd\agents\A03_agent_eval\eval_harness.py:41: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\Datng\\Documents\\personal-learning-ntd\\agents\\A03_agent_eval\\tasks.jsonl' mode='r' encoding='utf-8'>
+  return [json.loads(l) for l in open(path, encoding="utf-8") if l.strip()]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_A08_C1_every_llm_turn_records_tokens_and_latency (test_a08.A08.test_A08_C1_every_llm_turn_records_tokens_and_latency) ... ok
+test_A08_C1_every_run_has_trace_id_and_stop_reason (test_a08.A08.test_A08_C1_every_run_has_trace_id_and_stop_reason) ... ok
+test_A08_C1_labeled_failures_match_taxonomy_stop_reason (test_a08.A08.test_A08_C1_labeled_failures_match_taxonomy_stop_reason) ... ok
+test_A08_C1_per_run_trace_files_and_index_exist (test_a08.A08.test_A08_C1_per_run_trace_files_and_index_exist) ... ok
+test_A08_C1_secrets_are_redacted_in_traces (test_a08.A08.test_A08_C1_secrets_are_redacted_in_traces) ... ok
+test_A08_C1_trace_ids_unique_and_distinct_stop_reasons_seen (test_a08.A08.test_A08_C1_trace_ids_unique_and_distinct_stop_reasons_seen) ... ok
+test_A08_C2_concurrent_trace_writes_stay_valid_jsonl (test_a08.A08.test_A08_C2_concurrent_trace_writes_stay_valid_jsonl) ... ok
+test_A08_C2_every_failure_type_maps_to_existing_eval_case (test_a08.A08.test_A08_C2_every_failure_type_maps_to_existing_eval_case) ... ok
+test_A08_C2_regression_cases_pass_with_full_pass_pow_k (test_a08.A08.test_A08_C2_regression_cases_pass_with_full_pass_pow_k) ... ok
+test_A08_C2_taxonomy_md_lists_every_failure (test_a08.A08.test_A08_C2_taxonomy_md_lists_every_failure) ... ok
+test_A08_C2_taxonomy_mentions_which_failures_were_real_vs_simulated (test_a08.A08.test_A08_C2_taxonomy_mentions_which_failures_were_real_vs_simulated) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 14.147s
+
+OK

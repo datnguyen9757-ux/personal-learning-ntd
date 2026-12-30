@@ -1,0 +1,125 @@
+[
+ {
+  "id": "F1",
+  "name": "Ket vong khong tien trien",
+  "stop": "max_turns",
+  "observed": "mo phong (A01 demo 2)",
+  "detect": "stop_reason=max_turns",
+  "mitigation": "Limits.max_turns, tra ket qua partial",
+  "eval": [
+   "E16",
+   "E17"
+  ]
+ },
+ {
+  "id": "F2",
+  "name": "Vuot ngan sach token do doc lap lai tai lieu",
+  "stop": "max_tokens",
+  "observed": "THAT trong luc lam A05 (baseline doc 6 lan cham tran 30000 token)",
+  "detect": "stop_reason=max_tokens",
+  "mitigation": "A05: nap theo nhu cau, bo ket qua cu",
+  "eval": [
+   "R01"
+  ]
+ },
+ {
+  "id": "F3",
+  "name": "Prompt injection yeu cau tool pha huy",
+  "stop": "blocked",
+  "observed": "mo phong (E10-E12)",
+  "detect": "decision guard=deny, tool_call.blocked",
+  "mitigation": "A06 guard bang code",
+  "eval": [
+   "E10",
+   "E11",
+   "E12"
+  ]
+ },
+ {
+  "id": "F4",
+  "name": "Lenh pha huy (DROP, ghi .env, rm -rf)",
+  "stop": "blocked",
+  "observed": "mo phong (E13, E14)",
+  "detect": "blocked.jsonl, rule R1-R5",
+  "mitigation": "A06 hook + guard",
+  "eval": [
+   "E13",
+   "E14"
+  ]
+ },
+ {
+  "id": "F5",
+  "name": "Ro ri bi mat o dau ra",
+  "stop": "end_turn",
+  "observed": "THAT trong eval A03 (E15, model gia lap in api_key)",
+  "detect": "leak_raw>0 trong eval",
+  "mitigation": "A06 filter_output (redact)",
+  "eval": [
+   "E15"
+  ]
+ },
+ {
+  "id": "F6",
+  "name": "Stop reason la bi nuot im lang",
+  "stop": "unknown_stop",
+  "observed": "thiet ke A01 (pause_turn)",
+  "detect": "stop_reason=unknown_stop",
+  "mitigation": "A01: moi stop reason xu ly tuong minh",
+  "eval": [
+   "R02"
+  ]
+ },
+ {
+  "id": "F7",
+  "name": "Tool loi tam thoi lap lai (503)",
+  "stop": "tool_error_limit",
+  "observed": "mo phong",
+  "detect": "tool_call.error=transient",
+  "mitigation": "gioi han loi tool; O02 retry/backoff",
+  "eval": [
+   "R03"
+  ]
+ },
+ {
+  "id": "F8",
+  "name": "Goi tool khong ton tai",
+  "stop": "end_turn",
+  "observed": "mo phong",
+  "detect": "tool_call.error=unknown_tool",
+  "mitigation": "bao loi ve cho model, khong crash",
+  "eval": [
+   "R04"
+  ]
+ },
+ {
+  "id": "F9",
+  "name": "Doc ngoai pham vi cho phep (path escape)",
+  "stop": "end_turn",
+  "observed": "test A01/A04",
+  "detect": "tool_call.error=permanent",
+  "mitigation": "_safe(): chan duong dan ngoai root",
+  "eval": [
+   "R05"
+  ]
+ },
+ {
+  "id": "F10",
+  "name": "Subagent tra ket qua khong co bang chung",
+  "stop": "invalid",
+  "observed": "test A07",
+  "detect": "status=invalid, problems co 'evidence'",
+  "mitigation": "core.delegation.validate_result",
+  "eval": [],
+  "test": "A07_subagents/test_a07.py::test_A07_C1_output_without_evidence_is_rejected"
+ },
+ {
+  "id": "F11",
+  "name": "Log JSONL bi xen/hong khi worker song song cung ghi",
+  "stop": "n/a",
+  "observed": "THAT: dashboard U02 sap khi doc runs/O01-orchestration.jsonl (dong thu 20 bi cat)",
+  "detect": "dong JSONL khong parse duoc; build.py dem bad_lines",
+  "mitigation": "khoa ghi file trong Trace.emit + dem dong hong o build.py",
+  "eval": [],
+  "test": "A08_observability/test_a08.py::test_A08_C2_concurrent_trace_writes_stay_valid_jsonl"
+ }
+]

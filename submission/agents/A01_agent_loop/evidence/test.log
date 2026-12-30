@@ -1,0 +1,22 @@
+# test A01
+# cmd: python -m unittest discover -s A01_agent_loop -p test_*.py -v
+# time: 2026-12-30T10:39:09
+# exit: 0
+
+test_A01_C1_path_escape_blocked (test_a01.A01.test_A01_C1_path_escape_blocked) ... ok
+test_A01_C1_time_limit (test_a01.A01.test_A01_C1_time_limit) ... ok
+test_A01_C1_token_limit (test_a01.A01.test_A01_C1_token_limit) ... ok
+test_A01_C1_turn_limit (test_a01.A01.test_A01_C1_turn_limit) ... ok
+test_A01_C2_ci_agent_finds_bug_without_modifying_source (test_a01.A01.test_A01_C2_ci_agent_finds_bug_without_modifying_source) ... ok
+test_A01_C2_end_turn (test_a01.A01.test_A01_C2_end_turn) ... ok
+test_A01_C2_every_run_has_exactly_one_stop_event (test_a01.A01.test_A01_C2_every_run_has_exactly_one_stop_event) ... ok
+test_A01_C2_llm_exception_reported (test_a01.A01.test_A01_C2_llm_exception_reported) ... ok
+test_A01_C2_refusal_and_model_cut (test_a01.A01.test_A01_C2_refusal_and_model_cut) ... ok
+test_A01_C2_tool_errors_limit_and_classes (test_a01.A01.test_A01_C2_tool_errors_limit_and_classes) ... ok
+test_A01_C2_unknown_stop_is_not_silent (test_a01.A01.test_A01_C2_unknown_stop_is_not_silent) ... ok
+test_A01_C2_unknown_tool_reported_to_model (test_a01.A01.test_A01_C2_unknown_tool_reported_to_model) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.108s
+
+OK

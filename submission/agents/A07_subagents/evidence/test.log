@@ -1,0 +1,19 @@
+# test A07
+# cmd: python -m unittest discover -s A07_subagents -p test_*.py -v
+# time: 2026-12-30T10:06:43
+# exit: 0
+
+test_A07_C1_correlator_groups_related_issues (test_a07.A07.test_A07_C1_correlator_groups_related_issues) ... ok
+test_A07_C1_log_analyst_finds_planted_incident_from_data (test_a07.A07.test_A07_C1_log_analyst_finds_planted_incident_from_data) ... ok
+test_A07_C1_output_without_evidence_is_rejected (test_a07.A07.test_A07_C1_output_without_evidence_is_rejected) ... ok
+test_A07_C1_specs_are_narrow_few_tools_with_output (test_a07.A07.test_A07_C1_specs_are_narrow_few_tools_with_output) ... ok
+test_A07_C1_specs_have_disjoint_tools_and_no_write_tool (test_a07.A07.test_A07_C1_specs_have_disjoint_tools_and_no_write_tool) ... ok
+test_A07_C1_subagent_has_own_context_and_child_trace (test_a07.A07.test_A07_C1_subagent_has_own_context_and_child_trace) ... ok
+test_A07_C1_tool_outside_spec_rejected (test_a07.A07.test_A07_C1_tool_outside_spec_rejected) ... ok
+test_A07_C2_dependent_task_waits_not_parallel (test_a07.A07.test_A07_C2_dependent_task_waits_not_parallel) ... ok
+test_A07_C2_independent_tasks_run_in_parallel (test_a07.A07.test_A07_C2_independent_tasks_run_in_parallel) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.770s
+
+OK

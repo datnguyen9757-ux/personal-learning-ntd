@@ -1,0 +1,18 @@
+{
+  "runtime": "custom-loop (agents/core/loop.py)",
+  "default_mode": "plan",
+  "modes": {
+    "plan": "chi tool doc + de xuat (propose_patch ghi vao proposals/, khong sua nguon). Mac dinh.",
+    "execute": "them tool ghi. Chi vao duoc khi co file ke hoach da duoc nguoi duyet; moi tool khong hoan tac con phai duyet tung lan."
+  },
+  "tools": [
+    {"name": "read_file",     "modes": ["plan", "execute"], "readonly": true,  "irreversible": false, "needed_for": ["ci_debug", "triage"]},
+    {"name": "grep",          "modes": ["plan", "execute"], "readonly": true,  "irreversible": false, "needed_for": ["ci_debug"]},
+    {"name": "run_tests",     "modes": ["plan", "execute"], "readonly": true,  "irreversible": false, "needed_for": ["ci_debug"]},
+    {"name": "read_logs",     "modes": ["plan", "execute"], "readonly": true,  "irreversible": false, "needed_for": ["log_analysis", "triage"]},
+    {"name": "get_issue",     "modes": ["plan", "execute"], "readonly": true,  "irreversible": false, "needed_for": ["triage"]},
+    {"name": "propose_patch", "modes": ["plan", "execute"], "readonly": true,  "irreversible": false, "needed_for": ["ci_debug"]},
+    {"name": "apply_patch",   "modes": ["execute"],         "readonly": false, "irreversible": true,  "needed_for": ["ci_debug_execute"]}
+  ],
+  "not_included_on_purpose": ["run_shell", "delete_file", "write_file", "web_fetch", "git_push"]
+}

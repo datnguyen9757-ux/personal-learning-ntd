@@ -1,0 +1,35 @@
+{
+  "goal": "Refactor: doi ten ham fetch_flights -> load_flights tren moi file .py cua du an",
+  "goal_hash": "e91bb5cb",
+  "created": "2026-12-30T10:06:40",
+  "steps": [
+    {
+      "id": "S1",
+      "file": "api.py",
+      "status": "done",
+      "attempts": 1,
+      "result": "xong api.py"
+    },
+    {
+      "id": "S2",
+      "file": "cli.py",
+      "status": "done",
+      "attempts": 1,
+      "result": "xong cli.py"
+    },
+    {
+      "id": "S3",
+      "file": "flights.py",
+      "status": "done",
+      "attempts": 1,
+      "result": "xong flights.py"
+    },
+    {
+      "id": "S4",
+      "file": "report.py",
+      "status": "done",
+      "attempts": 1,
+      "result": "xong report.py"
+    }
+  ]
+}

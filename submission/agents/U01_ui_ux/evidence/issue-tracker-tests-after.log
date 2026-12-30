@@ -1,0 +1,6 @@
+# SAU khi them tab (U01)
+# cmd: .venv\Scripts\python -m pytest tests -q
+# time: 2026-12-30T10:39:32
+
+................................                                         [100%]
+32 passed in 16.89s

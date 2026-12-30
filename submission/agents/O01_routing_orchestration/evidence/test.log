@@ -1,0 +1,18 @@
+# test O01
+# cmd: python -m unittest discover -s O01_routing_orchestration -p test_*.py -v
+# time: 2026-12-30T10:07:19
+# exit: 0
+
+test_O01_C1_comparison_evidence_written_with_both_modes (test_o01.O01.test_O01_C1_comparison_evidence_written_with_both_modes) ... ok
+test_O01_C1_router_cheaper_than_orchestrator_on_tokens (test_o01.O01.test_O01_C1_router_cheaper_than_orchestrator_on_tokens) ... ok
+test_O01_C1_router_handles_single_facet_incidents_fully (test_o01.O01.test_O01_C1_router_handles_single_facet_incidents_fully) ... ok
+test_O01_C1_router_misses_multi_facet_so_orchestrator_is_justified (test_o01.O01.test_O01_C1_router_misses_multi_facet_so_orchestrator_is_justified) ... ok
+test_O01_C2_cap_enforced_even_if_caller_asks_for_more (test_o01.O01.test_O01_C2_cap_enforced_even_if_caller_asks_for_more) ... ok
+test_O01_C2_fanout_log_exists_and_shows_decision (test_o01.O01.test_O01_C2_fanout_log_exists_and_shows_decision) ... ok
+test_O01_C2_hard_cap_constant_is_three (test_o01.O01.test_O01_C2_hard_cap_constant_is_three) ... ok
+test_O01_C2_workers_run_in_parallel_and_each_has_child_trace (test_o01.O01.test_O01_C2_workers_run_in_parallel_and_each_has_child_trace) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.276s
+
+OK

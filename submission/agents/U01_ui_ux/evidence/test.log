@@ -1,0 +1,20 @@
+# test U01
+# cmd: python -m unittest discover -s U01_ui_ux -p test_*.py -v
+# time: 2026-12-30T10:39:14
+# exit: 0
+
+test_U01_C1_dashboard_js_renders_trace_id_stop_reason_and_partial (test_u01.U01.test_U01_C1_dashboard_js_renders_trace_id_stop_reason_and_partial) ... ok
+test_U01_C1_live_api_returns_partial_runs_with_stop_reason (test_u01.U01.test_U01_C1_live_api_returns_partial_runs_with_stop_reason) ... ok
+test_U01_C1_served_js_is_identical_to_u02_dashboard (test_u01.U01.test_U01_C1_served_js_is_identical_to_u02_dashboard) ... ok
+test_U01_C1_ui_has_tab_and_loads_shared_dashboard (test_u01.U01.test_U01_C1_ui_has_tab_and_loads_shared_dashboard) ... ok
+test_U01_C2_auth_enforced_and_no_path_traversal (test_u01.U01.test_U01_C2_auth_enforced_and_no_path_traversal) ... ok
+test_U01_C2_endpoint_tests_exist_in_issue_tracker_suite (test_u01.U01.test_U01_C2_endpoint_tests_exist_in_issue_tracker_suite) ... ok
+test_U01_C2_trace_events_endpoint_returns_events_with_input_output (test_u01.U01.test_U01_C2_trace_events_endpoint_returns_events_with_input_output) ... ok
+test_U01_C3_change_is_purely_additive_no_removed_lines (test_u01.U01.test_U01_C3_change_is_purely_additive_no_removed_lines) ... ok
+test_U01_C3_existing_tests_still_pass_and_new_ones_added (test_u01.U01.test_U01_C3_existing_tests_still_pass_and_new_ones_added) ... ok
+test_U01_C3_ui_before_after_doc_written (test_u01.U01.test_U01_C3_ui_before_after_doc_written) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.064s
+
+OK

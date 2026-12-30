@@ -1,0 +1,158 @@
+{
+  "A01": {
+    "status": "done",
+    "last_run": "2026-12-30T10:39:09",
+    "criteria": {
+      "A01_C1": true,
+      "A01_C2": true
+    },
+    "problems": []
+  },
+  "A02": {
+    "status": "done",
+    "last_run": "2026-12-30T10:06:40",
+    "criteria": {
+      "A02_C1": true,
+      "A02_C2": true
+    },
+    "problems": []
+  },
+  "A03": {
+    "status": "done",
+    "last_run": "2026-12-30T10:06:41",
+    "criteria": {
+      "A03_C1": true,
+      "A03_C2": true
+    },
+    "problems": []
+  },
+  "A04": {
+    "status": "done",
+    "last_run": "2026-12-30T10:06:41",
+    "criteria": {
+      "A04_C1": true,
+      "A04_C2": true
+    },
+    "problems": []
+  },
+  "A05": {
+    "status": "done",
+    "last_run": "2026-12-30T10:06:42",
+    "criteria": {
+      "A05_C1": true,
+      "A05_C2": true
+    },
+    "problems": []
+  },
+  "A06": {
+    "status": "done",
+    "last_run": "2026-12-30T10:06:42",
+    "criteria": {
+      "A06_C1": true,
+      "A06_C2": true
+    },
+    "problems": []
+  },
+  "A07": {
+    "status": "done",
+    "last_run": "2026-12-30T10:06:43",
+    "criteria": {
+      "A07_C1": true,
+      "A07_C2": true
+    },
+    "problems": []
+  },
+  "A08": {
+    "status": "done",
+    "last_run": "2026-12-30T10:06:44",
+    "criteria": {
+      "A08_C1": true,
+      "A08_C2": true
+    },
+    "problems": []
+  },
+  "M01": {
+    "status": "done",
+    "last_run": "2026-12-30T10:06:59",
+    "criteria": {
+      "M01_C1": true,
+      "M01_C2": true
+    },
+    "problems": []
+  },
+  "M02": {
+    "status": "done",
+    "last_run": "2026-12-30T10:07:02",
+    "criteria": {
+      "M02_C1": true,
+      "M02_C2": true
+    },
+    "problems": []
+  },
+  "M03": {
+    "status": "done",
+    "last_run": "2026-12-30T10:07:02",
+    "criteria": {
+      "M03_C1": true,
+      "M03_C2": true
+    },
+    "problems": []
+  },
+  "O01": {
+    "status": "done",
+    "last_run": "2026-12-30T10:07:19",
+    "criteria": {
+      "O01_C1": true,
+      "O01_C2": true
+    },
+    "problems": []
+  },
+  "O02": {
+    "status": "done",
+    "last_run": "2026-12-30T10:07:22",
+    "criteria": {
+      "O02_C1": true,
+      "O02_C2": true,
+      "O02_C3": true
+    },
+    "problems": []
+  },
+  "O03": {
+    "status": "done",
+    "last_run": "2026-12-30T10:07:23",
+    "criteria": {
+      "O03_C1": true,
+      "O03_C2": true
+    },
+    "problems": []
+  },
+  "O04": {
+    "status": "done",
+    "last_run": "2026-12-30T10:39:10",
+    "criteria": {
+      "O04_C1": true,
+      "O04_C2": true,
+      "O04_C3": true
+    },
+    "problems": []
+  },
+  "U02": {
+    "status": "done",
+    "last_run": "2026-12-30T10:39:33",
+    "criteria": {
+      "U02_C1": true,
+      "U02_C2": true
+    },
+    "problems": []
+  },
+  "U01": {
+    "status": "done",
+    "last_run": "2026-12-30T10:39:14",
+    "criteria": {
+      "U01_C1": true,
+      "U01_C2": true,
+      "U01_C3": true
+    },
+    "problems": []
+  }
+}

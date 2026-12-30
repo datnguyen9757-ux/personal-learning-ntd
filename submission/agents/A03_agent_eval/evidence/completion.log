@@ -1,0 +1,7 @@
+2026-12-30T09:47:23 A03 status=done criteria={"A03_C1": true, "A03_C2": true} problems=[]
+2026-12-30T09:47:54 A03 status=done criteria={"A03_C1": true, "A03_C2": true} problems=[]
+2026-12-30T09:52:17 A03 status=failed criteria={"A03_C1": false, "A03_C2": true} problems=['test that bai', 'tieu chi A03_C1 chua dat']
+2026-12-30T09:52:27 A03 status=done criteria={"A03_C1": true, "A03_C2": true} problems=[]
+2026-12-30T09:59:40 A03 status=done criteria={"A03_C1": true, "A03_C2": true} problems=[]
+2026-12-30T10:05:30 A03 status=done criteria={"A03_C1": true, "A03_C2": true} problems=[]
+2026-12-30T10:06:41 A03 status=done criteria={"A03_C1": true, "A03_C2": true} problems=[]

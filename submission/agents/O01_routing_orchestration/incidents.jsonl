@@ -1,0 +1,8 @@
+{"id": "INC-1", "text": "Bieu do theo quoc gia bao loi 500 tu 14:02", "needs": ["log"]}
+{"id": "INC-2", "text": "Nhieu nguoi dung phan nan bieu do quoc gia hien trong", "needs": ["issue"]}
+{"id": "INC-3", "text": "Ti le quoc gia 'chua xac dinh' cao bat thuong va so lieu co ve bi trung", "needs": ["data"]}
+{"id": "INC-4", "text": "By-country loi 500 va nhieu nguoi dung phan nan", "needs": ["log", "issue"]}
+{"id": "INC-5", "text": "By-country loi 500, nguoi dung phan nan, va quoc gia chua xac dinh cao", "needs": ["log", "issue", "data"]}
+{"id": "INC-6", "text": "So lieu bi trung trong bang chuyen bay", "needs": ["data"]}
+{"id": "INC-7", "text": "Bao cao quoc gia sai, co loi 500 khi mo", "needs": ["log", "data"]}
+{"id": "INC-8", "text": "Nguoi dung bao khong tai duoc trang, log co loi 500", "needs": ["log", "issue"]}

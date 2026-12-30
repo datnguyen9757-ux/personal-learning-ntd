@@ -1,0 +1,18 @@
+pytest issue-tracker-agent: 32 passed in 16.89s
+
+Service THAT (ban sao tam, cong 54321, --lifespan off: khong worker/poller, khong .env/DB that)
+GET /                       -> 200, co tab 'Thong ke agent': True
+GET /ui/dashboard.js        -> 200, 11645 byte, giong U02/dashboard.js: True
+GET /api/traces (khong token) -> 401  (phai 401)
+GET /api/traces (co token)  -> 200, runs=382, status={'ok': 305, 'partial': 42, 'blocked': 24, 'failed': 11}, stops={'end_turn': 311, 'blocked': 24, 'max_turns': 12, 'max_tokens': 12, 'unknown_stop': 11, 'tool_error_limit': 11, 'timeout': 1}
+Mot run PARTIAL: trace_id=70fe32d305e3 agent=resilient nguon=O02-resilient stop_reason=end_turn token=0
+GET /api/traces/O02-resilient:70fe32d305e3 -> 200, 10 su kien, 3 su kien co input/output
+   {"ts": 0.0, "type": "run_start"}
+   {"ts": 0.0, "type": "decision", "what": "admit theo ngan sach", "chosen": ["log", "issue", "data"], "tokens": 0}
+   {"ts": 0.001, "type": "retry", "label": "worker:issue", "outcome": "permanent"}
+   {"ts": 0.0019, "type": "delegate"}
+   {"ts": 0.0019, "type": "delegate"}
+   {"ts": 0.0019, "type": "retry", "label": "worker:data", "outcome": "ok"}
+   {"ts": 0.0019, "type": "delegate_result", "tokens": 1217}
+   {"ts": 0.0019, "type": "retry", "label": "worker:log", "outcome": "ok"}
+GET /api/traces/..%2F..%2F.env -> 404  (phai 404, khong doc file)

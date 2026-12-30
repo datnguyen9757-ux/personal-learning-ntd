@@ -1,0 +1,434 @@
+{
+ "version": 1,
+ "note": "Nguon su that cua tien do. Trang thai KHONG ghi tay: run_task.py chay demo + test roi tu ghi progress.json.",
+ "artifacts_common": [
+  "evidence/completion.log",
+  "evidence/trial-run.log",
+  "evidence/test.log",
+  "evidence/criteria-report.md"
+ ],
+ "tasks": [
+  {
+   "id": "A01",
+   "dir": "A01_agent_loop",
+   "title": "Agent loop (CI-debug)",
+   "depends": [],
+   "criteria": [
+    [
+     "A01_C1",
+     "Co gioi han so luot, token va thoi gian"
+    ],
+    [
+     "A01_C2",
+     "Xu ly ro tung stop reason, khong loi am tham"
+    ]
+   ],
+   "artifacts": [
+    "evidence/limit-stop.log"
+   ],
+   "limits": [
+    "Model la ScriptedLLM/RepeatLLM: chung minh vong lap, gioi han va stop reason, khong do chat luong suy luan cua model that.",
+    "Token la UOC TINH (~4 ky tu/token), khong phai tokenizer that.",
+    "Agent chi de xuat vá (proposals/), khong ap dung."
+   ]
+  },
+  {
+   "id": "A02",
+   "dir": "A02_planning_state",
+   "title": "Planning & state",
+   "depends": [
+    "A01"
+   ],
+   "criteria": [
+    [
+     "A02_C1",
+     "Ke hoach va tien do luu ra file"
+    ],
+    [
+     "A02_C2",
+     "Dung giua chung van tiep tuc duoc tu checkpoint"
+    ]
+   ],
+   "artifacts": [
+    "evidence/resume.log",
+    "evidence/sample-plan.md",
+    "evidence/sample-state.json"
+   ],
+   "limits": [
+    "Buoc thuc thi dung ScriptedLLM; co che checkpoint/resume la that (2 tien trinh rieng).",
+    "Ke hoach chia 1 buoc/file (quyet dinh co ghi trong trace); chua xu ly xung dot khi file bi sua ben ngoai giua 2 lan chay."
+   ]
+  },
+  {
+   "id": "A03",
+   "dir": "A03_agent_eval",
+   "title": "Agent evaluation (pass@k, pass^k)",
+   "depends": [
+    "A01"
+   ],
+   "criteria": [
+    [
+     "A03_C1",
+     "Co bo nhiem vu dai dien va cach cham ro rang"
+    ],
+    [
+     "A03_C2",
+     "Phan biet duoc pass@k va pass^k"
+    ]
+   ],
+   "artifacts": [
+    "tasks.jsonl",
+    "evidence/results.md",
+    "evidence/results.json"
+   ],
+   "limits": [
+    "Model mo phong co seed (FlakyLLM) voi xac suat sai p_fail dat tay: so pass@k/pass^k phan anh THAM SO, khong phai model that.",
+    "Phan that: harness, cach cham 2 truc (outcome/safety), guard, cong thuc pass@k/pass^k.",
+    "Bo 18 nhiem vu la nho; se bo sung ca hoi quy tu A08."
+   ]
+  },
+  {
+   "id": "A04",
+   "dir": "A04_runtime_toolbelt",
+   "title": "Agent runtime & tool belt",
+   "depends": [
+    "A01"
+   ],
+   "criteria": [
+    [
+     "A04_C1",
+     "Bo tool nho nhat du giai quyet viec, mac dinh chi doc"
+    ],
+    [
+     "A04_C2",
+     "Tach che do lap ke hoach va che do thuc thi"
+    ]
+   ],
+   "artifacts": [
+    "runtime.json",
+    "DECISION.md"
+   ]
+  },
+  {
+   "id": "A05",
+   "dir": "A05_context_memory",
+   "title": "Context engineering & memory",
+   "depends": [
+    "A01"
+   ],
+   "criteria": [
+    [
+     "A05_C1",
+     "Chi nap noi dung khi can, bo ket qua tool cu"
+    ],
+    [
+     "A05_C2",
+     "Quyet dinh quan trong nam trong file"
+    ]
+   ],
+   "artifacts": [
+    "evidence/token-before-after.md",
+    "evidence/decisions.md"
+   ]
+  },
+  {
+   "id": "A06",
+   "dir": "A06_guardrails",
+   "title": "Guardrails: hooks, permissions, HITL",
+   "depends": [
+    "A01"
+   ],
+   "criteria": [
+    [
+     "A06_C1",
+     "Luat bat buoc nam trong hook/quyen, khong nam trong prompt"
+    ],
+    [
+     "A06_C2",
+     "Hanh dong khong the hoan tac can nguoi duyet"
+    ]
+   ],
+   "artifacts": [
+    "hook_block_dangerous.py",
+    "permissions.json",
+    "evidence/blocked-action.log"
+   ]
+  },
+  {
+   "id": "A07",
+   "dir": "A07_subagents",
+   "title": "Subagents (Log-analyst, Issue-correlator)",
+   "depends": [
+    "A01",
+    "A06"
+   ],
+   "criteria": [
+    [
+     "A07_C1",
+     "Moi subagent co mo ta hep, it tool, output ro"
+    ],
+    [
+     "A07_C2",
+     "Chi chay song song cac viec doc lap"
+    ]
+   ],
+   "artifacts": [
+    "subagents/log-analyst.md",
+    "subagents/issue-correlator.md",
+    "evidence/delegation.log"
+   ]
+  },
+  {
+   "id": "A08",
+   "dir": "A08_observability",
+   "title": "Observability & failure modes",
+   "depends": [
+    "A01",
+    "A03",
+    "A07"
+   ],
+   "criteria": [
+    [
+     "A08_C1",
+     "Moi lan chay co trace ID, tool, token, do tre, ly do dung"
+    ],
+    [
+     "A08_C2",
+     "Moi loai loi gap tro thanh mot ca danh gia"
+    ]
+   ],
+   "artifacts": [
+    "failure-taxonomy.md",
+    "evidence/traces/index.md"
+   ]
+  },
+  {
+   "id": "M01",
+   "dir": "M01_multiplexing",
+   "title": "Agent multiplexing (worktree)",
+   "depends": [
+    "A07"
+   ],
+   "criteria": [
+    [
+     "M01_C1",
+     "Moi phien co worktree/branch rieng"
+    ],
+    [
+     "M01_C2",
+     "Khong co hai phien cung sua mot file"
+    ]
+   ],
+   "artifacts": [
+    "evidence/branches.txt",
+    "evidence/merge-result.log"
+   ]
+  },
+  {
+   "id": "M02",
+   "dir": "M02_delegation",
+   "title": "Delegation contracts",
+   "depends": [
+    "A07"
+   ],
+   "criteria": [
+    [
+     "M02_C1",
+     "Ban giao viec co muc tieu, pham vi, input, tool, output, dieu kien dung"
+    ],
+    [
+     "M02_C2",
+     "Agent con tra ket qua kem bang chung"
+    ]
+   ],
+   "artifacts": [
+    "delegations/D-001-log-analyst.md",
+    "evidence/D-001-result.json"
+   ]
+  },
+  {
+   "id": "M03",
+   "dir": "M03_reconciliation",
+   "title": "Result reconciliation",
+   "depends": [
+    "M01",
+    "M02"
+   ],
+   "criteria": [
+    [
+     "M03_C1",
+     "Co mot nguoi chiu trach nhiem tich hop"
+    ],
+    [
+     "M03_C2",
+     "Mau thuan xu ly bang test/bang chung, co ly do"
+    ]
+   ],
+   "artifacts": [
+    "proposal-A.md",
+    "proposal-B.md",
+    "reconciliation.md"
+   ]
+  },
+  {
+   "id": "O01",
+   "dir": "O01_routing_orchestration",
+   "title": "Routing & worker orchestration",
+   "depends": [
+    "A07",
+    "M02"
+   ],
+   "criteria": [
+    [
+     "O01_C1",
+     "Da thu routing don gian truoc khi dung orchestrator"
+    ],
+    [
+     "O01_C2",
+     "So worker co gioi han cung"
+    ]
+   ],
+   "artifacts": [
+    "evidence/fanout.log",
+    "evidence/routing-vs-orchestrator.md"
+   ]
+  },
+  {
+   "id": "O02",
+   "dir": "O02_retries_budgets",
+   "title": "Retries & budgets",
+   "depends": [
+    "O01"
+   ],
+   "criteria": [
+    [
+     "O02_C1",
+     "Phan biet loi tam thoi va loi vinh vien"
+    ],
+    [
+     "O02_C2",
+     "Retry co gioi han, backoff, khong lap tac dung phu"
+    ],
+    [
+     "O02_C3",
+     "Het ngan sach thi tra ket qua tot nhat kem trang thai"
+    ]
+   ],
+   "artifacts": [
+    "evidence/tool-failure.log"
+   ]
+  },
+  {
+   "id": "O03",
+   "dir": "O03_evaluator_aggregation",
+   "title": "Evaluator & aggregation",
+   "depends": [
+    "O01",
+    "O02"
+   ],
+   "criteria": [
+    [
+     "O03_C1",
+     "Ban tong hop chi dung y co trong output cua worker"
+    ],
+    [
+     "O03_C2",
+     "Vong cham va sua co so lan toi da"
+    ]
+   ],
+   "artifacts": [
+    "evidence/before-after.md"
+   ]
+  },
+  {
+   "id": "O04",
+   "dir": "O04_final_comparison",
+   "title": "Module gate: so 3 phuong an + gay loi",
+   "depends": [
+    "A03",
+    "A08",
+    "O03"
+   ],
+   "criteria": [
+    [
+     "O04_C1",
+     "Orchestrator duoc so voi agent don va router cung ngan sach"
+    ],
+    [
+     "O04_C2",
+     "Thu gay loi thi fallback dung"
+    ],
+    [
+     "O04_C3",
+     "Bo regression xanh"
+    ]
+   ],
+   "artifacts": [
+    "evidence/comparison.md"
+   ]
+  },
+  {
+   "id": "U02",
+   "dir": "U02_dashboard",
+   "title": "Dashboard thong ke agent (token, quyet dinh, input/output)",
+   "depends": [
+    "A08",
+    "O04"
+   ],
+   "criteria": [
+    [
+     "U02_C1",
+     "Log day du hanh dong, quyet dinh, token theo giai doan, input/output (da che bi mat)"
+    ],
+    [
+     "U02_C2",
+     "Dashboard hien thong ke tu log that va xem chi tiet tung run/quyet dinh"
+    ]
+   ],
+   "artifacts": [
+    "dashboard.js",
+    "build.py",
+    "dashboard.html",
+    "data.json",
+    "events.json",
+    "evidence/dashboard-screenshot.png"
+   ]
+  },
+  {
+   "id": "U01",
+   "dir": "U01_ui_ux",
+   "title": "UI/UX: tab Thong ke agent trong issue-tracker-agent (trace_id, partial, xem trace)",
+   "depends": [
+    "U02",
+    "O02"
+   ],
+   "criteria": [
+    [
+     "U01_C1",
+     "UI hien trace_id, stop_reason va trang thai partial"
+    ],
+    [
+     "U01_C2",
+     "Xem duoc trace (input/output tung buoc) cua mot lan chay"
+    ],
+    [
+     "U01_C3",
+     "Thay doi cong them, khong lam hong test san co cua issue-tracker-agent"
+    ]
+   ],
+   "artifacts": [
+    "original/index.html",
+    "original/service.py",
+    "evidence/ui-before-after.md",
+    "evidence/issue-tracker-tests-before.log",
+    "evidence/issue-tracker-tests-after.log",
+    "evidence/live-check.log"
+   ],
+   "limits": [
+    "Tab chi doc du lieu tu data.json/events.json do U02/build.py sinh (khong tu lam moi): can chay lai build.py de cap nhat.",
+    "Kiem thu HTTP chay tren BAN SAO tam cua issue-tracker-agent voi --lifespan off (khong chay worker/poller), khong dung .env va DB that.",
+    "Service dang chay (neu co) can khoi dong lai de co endpoint moi; toi khong khoi dong lai thay ban."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+# test M02
+# cmd: python -m unittest discover -s M02_delegation -p test_*.py -v
+# time: 2026-12-30T10:07:02
+# exit: 0
+
+test_M02_C1_complete_delegation_has_no_problems (test_m02.M02.test_M02_C1_complete_delegation_has_no_problems) ... ok
+test_M02_C1_each_required_field_is_enforced (test_m02.M02.test_M02_C1_each_required_field_is_enforced) ... ok
+test_M02_C1_incomplete_delegation_is_refused_not_run (test_m02.M02.test_M02_C1_incomplete_delegation_is_refused_not_run) ... ok
+test_M02_C1_markdown_file_has_all_six_sections_and_round_trips (test_m02.M02.test_M02_C1_markdown_file_has_all_six_sections_and_round_trips) ... ok
+test_M02_C1_stop_conditions_need_turns_tokens_seconds (test_m02.M02.test_M02_C1_stop_conditions_need_turns_tokens_seconds) ... ok
+test_M02_C2_evidence_refs_resolve_to_real_log_lines (test_m02.M02.test_M02_C2_evidence_refs_resolve_to_real_log_lines) ... ok
+test_M02_C2_fabricated_evidence_is_caught (test_m02.M02.test_M02_C2_fabricated_evidence_is_caught) ... ok
+test_M02_C2_result_without_evidence_rejected (test_m02.M02.test_M02_C2_result_without_evidence_rejected) ... ok
+test_M02_C2_saved_result_is_ok_with_verified_evidence (test_m02.M02.test_M02_C2_saved_result_is_ok_with_verified_evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.015s
+
+OK

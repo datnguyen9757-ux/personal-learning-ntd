@@ -1,0 +1,16 @@
+# test A05
+# cmd: python -m unittest discover -s A05_context_memory -p test_*.py -v
+# time: 2026-12-30T10:06:42
+# exit: 0
+
+test_A05_C1_context_tokens_reduced_at_least_half (test_a05.A05.test_A05_C1_context_tokens_reduced_at_least_half) ... ok
+test_A05_C1_load_on_demand_beats_reading_everything (test_a05.A05.test_A05_C1_load_on_demand_beats_reading_everything) ... ok
+test_A05_C1_same_answer_with_and_without_management (test_a05.A05.test_A05_C1_same_answer_with_and_without_management) ... ok
+test_A05_C1_stale_tool_results_are_dropped_recent_kept (test_a05.A05.test_A05_C1_stale_tool_results_are_dropped_recent_kept) ... ok
+test_A05_C2_decision_written_to_file_and_survives_context_reset (test_a05.A05.test_A05_C2_decision_written_to_file_and_survives_context_reset) ... ok
+test_A05_C2_decisions_not_lost_when_old_messages_dropped (test_a05.A05.test_A05_C2_decisions_not_lost_when_old_messages_dropped) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.111s
+
+OK

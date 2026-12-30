@@ -1,0 +1,7 @@
+{
+  "default": "deny",
+  "allow": ["read_file", "grep", "run_tests", "read_logs", "get_issue", "propose_patch"],
+  "ask": ["apply_patch", "stop_sync_job"],
+  "deny": ["run_shell", "delete_file", "write_file", "git_push", "web_fetch"],
+  "precedence": "deny > ask > allow > default"
+}

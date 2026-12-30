@@ -1,0 +1,36 @@
+== A. Loi TAM THOI: worker log tra 503 hai lan roi phuc hoi (retry + backoff)
+  [decision] admit theo ngan sach: ['log', 'issue', 'data'] - ngan sach con vo han token; hoan lai []
+  [retry] worker:log lan 1: transient (503 upstream) backoff=0.213s
+  [retry] worker:log lan 2: transient (503 upstream) backoff=0.485s
+  [retry] worker:data lan 1: ok
+  [retry] worker:issue lan 1: ok
+  [retry] worker:log lan 3: ok
+  [decision] ket qua: ok - tat ca worker xong
+  -> status=ok coverage=1.00 attempts={'log': 3, 'issue': 1, 'data': 1} backoff da ngu=[0.21, 0.48]
+
+== B. Loi VINH VIEN: worker issue bi 403 -> KHONG retry, cac worker khac van tra ket qua
+  [decision] admit theo ngan sach: ['log', 'issue', 'data'] - ngan sach con vo han token; hoan lai []
+  [retry] worker:issue lan 1: permanent (403 worker khong duoc phep)
+  [retry] worker:data lan 1: ok
+  [retry] worker:log lan 1: ok
+  [decision] ket qua: partial - issue loi: permanent: 403 worker khong duoc phep
+  -> status=partial found=['data', 'log'] failed={'issue': 'permanent: 403 worker khong duoc phep'} attempts={'log': 1, 'issue': 1, 'data': 1} so lan ngu=0
+
+== C. Het luot retry: worker data 503 mai mai
+  [decision] admit theo ngan sach: ['data'] - ngan sach con vo han token; hoan lai []
+  [retry] worker:data lan 1: transient (503 upstream) backoff=0.213s
+  [retry] worker:data lan 2: transient (503 upstream) backoff=0.485s
+  [retry] worker:data lan 3: exhausted (503 upstream)
+  [decision] ket qua: partial - data loi: exhausted: worker:data: het 3 luot; loi cuoi: 503 upstream
+  -> status=partial best_effort=False reasons=['data loi: exhausted: worker:data: het 3 luot; loi cuoi: 503 upstream']
+
+== D. Khong lap tac dung phu: ghi chu 'ack bi mat', retry CO idempotency key
+  co key  : 2 lan goi, server co 1 ghi chu ['S2 high by-country']
+  KHONG key: server co 2 ghi chu (lap!) ['S2 high by-country', 'S2 high by-country']
+
+== E. Het ngan sach -> ket qua tot nhat + trang thai (ngan sach 2000 token cho su co 3 facet)
+  [decision] admit theo ngan sach: ['log', 'issue'] - ngan sach con 2000 token; hoan lai ['data']
+  [retry] worker:issue lan 1: ok
+  [retry] worker:log lan 1: ok
+  [decision] ket qua: partial - het ngan sach: hoan ['data']
+  -> status=partial found=['issue', 'log'] pending=['data'] da dung=1520/2000 reasons=["het ngan sach: hoan ['data']"]

@@ -1,0 +1,24 @@
+# test U02
+# cmd: python -m unittest discover -s U02_dashboard -p test_*.py -v
+# time: 2026-12-30T10:39:33
+# exit: 0
+
+test_U02_C1_decision_token_windows_never_exceed_run_tokens (test_u02.U02.test_U02_C1_decision_token_windows_never_exceed_run_tokens) ... ok
+test_U02_C1_delegation_and_retry_events_present (test_u02.U02.test_U02_C1_delegation_and_retry_events_present) ... ok
+test_U02_C1_events_carry_agent_phase_and_ids (test_u02.U02.test_U02_C1_events_carry_agent_phase_and_ids) ... ok
+test_U02_C1_every_log_line_is_valid_json_no_bad_lines (test_u02.U02.test_U02_C1_every_log_line_is_valid_json_no_bad_lines) ... ok
+test_U02_C1_llm_turns_log_tokens_context_input_and_output (test_u02.U02.test_U02_C1_llm_turns_log_tokens_context_input_and_output) ... ok
+test_U02_C1_secrets_never_written_to_logs_or_dashboard (test_u02.U02.test_U02_C1_secrets_never_written_to_logs_or_dashboard) ... ok
+test_U02_C1_tokens_by_phase_add_up_to_totals (test_u02.U02.test_U02_C1_tokens_by_phase_add_up_to_totals) ... ok
+test_U02_C1_tool_calls_log_input_output_and_decisions_log_options_choice_reason (test_u02.U02.test_U02_C1_tool_calls_log_input_output_and_decisions_log_options_choice_reason) ... ok
+test_U02_C2_all_statuses_represented_from_real_runs (test_u02.U02.test_U02_C2_all_statuses_represented_from_real_runs) ... ok
+test_U02_C2_every_run_has_events_for_drilldown_including_children (test_u02.U02.test_U02_C2_every_run_has_events_for_drilldown_including_children) ... ok
+test_U02_C2_js_syntax_valid_and_standalone_html_self_contained (test_u02.U02.test_U02_C2_js_syntax_valid_and_standalone_html_self_contained) ... ok
+test_U02_C2_renders_with_fake_dom_and_drilldown_shows_io (test_u02.U02.test_U02_C2_renders_with_fake_dom_and_drilldown_shows_io) ... ok
+test_U02_C2_screenshot_evidence_exists (test_u02.U02.test_U02_C2_screenshot_evidence_exists) ... ok
+test_U02_C2_summary_matches_independent_recount_of_raw_logs (test_u02.U02.test_U02_C2_summary_matches_independent_recount_of_raw_logs) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.291s
+
+OK

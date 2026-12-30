@@ -1,0 +1,84 @@
+== Hop dong giao viec D-001 (rut gon)
+# Giao viec D-001
+
+## Muc tieu
+Tim nguyen nhan cac loi 5xx trong log hom nay
+
+## Pham vi
+- Duoc: fixtures/access.jsonl, fixtures/server.jsonl
+- Cam: ghi file, doc issue
+
+## Input
+{"window": "2026-12-30T14:00-14:10"}
+
+## Tool
+search_access, search_server
+
+## Output bat buoc
+Cac khoa: cause, first_error_ts, affected_path, error_count, confidence, summary, evidence; `evidence` khong duoc rong.
+
+## Dieu kien dung
+{"max_turns": 5, "max_tokens": 4000, "max_seconds": 30}
+
+
+== Ke hoach chay: song song=['D-001', 'D-002'] tuan tu=[]  (tong 0.41s, 2 viec x 0.2s/tool)
+
+-- D-001 log-analyst status=ok stop=end_turn turns=3 tokens=1217 trace=f1f1bfdb2c47
+{
+ "cause": "30 loi 5xx tren /api/stats/by-country tu 14:02:15; trung thoi diem 'sqlite OperationalError: database is locked' (14:02:08)",
+ "first_error_ts": "2026-12-30T14:02:15",
+ "affected_path": "/api/stats/by-country",
+ "error_count": 30,
+ "confidence": "high",
+ "summary": "30 loi 5xx tren /api/stats/by-country tu 14:02:15; trung thoi diem 'sqlite OperationalError: database is locked' (14:02:08)",
+ "evidence": [
+  {
+   "source": "access.jsonl",
+   "ref": "id=46",
+   "excerpt": "2026-12-30T14:02:15 /api/stats/by-country 500"
+  },
+  {
+   "source": "server.jsonl",
+   "ref": "id=3",
+   "excerpt": "2026-12-30T14:02:08 sqlite OperationalError: database is locked"
+  }
+ ]
+}
+
+-- D-002 issue-correlator status=ok stop=end_turn turns=2 tokens=303 trace=c590851ba4ae
+{
+ "groups": [
+  {
+   "theme": "loi/trong o trang theo quoc gia",
+   "issue_ids": [
+    "I-101",
+    "I-102",
+    "I-105"
+   ]
+  }
+ ],
+ "ungrouped": [
+  "I-103",
+  "I-104",
+  "I-106"
+ ],
+ "confidence": "medium",
+ "summary": "3 issue cung chu de by-country",
+ "evidence": [
+  {
+   "source": "issues.json",
+   "ref": "I-101",
+   "excerpt": "Bieu do theo quoc gia bi loi 500"
+  },
+  {
+   "source": "issues.json",
+   "ref": "I-102",
+   "excerpt": "Trang by-country khong tai duoc"
+  },
+  {
+   "source": "issues.json",
+   "ref": "I-105",
+   "excerpt": "Bieu do quoc gia hien trong"
+  }
+ ]
+}

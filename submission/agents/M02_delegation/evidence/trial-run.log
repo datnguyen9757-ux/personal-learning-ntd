@@ -1,0 +1,21 @@
+# trial run M02
+# cmd: python demo.py
+# time: 2026-12-30T10:07:02
+# exit: 0  (0.1s)
+# LUU Y: model trong demo la ScriptedLLM (xac dinh) tru khi ghi khac.
+
+Da ghi delegations/D-001-log-analyst.md, D-002-issue-correlator.md
+Doc lai tu file, thieu sot: khong
+{
+ "delegation": "D-001",
+ "subagent": "log-analyst",
+ "status": "ok",
+ "stop": "end_turn",
+ "tokens": 1217,
+ "trace_id": "385f258bc381",
+ "evidence_verified": {
+  "ok": true,
+  "errors": []
+ }
+}
+cause: 30 loi 5xx tren /api/stats/by-country tu 14:02:15; trung thoi diem 'sqlite OperationalError: database is locked' (14:02:08)

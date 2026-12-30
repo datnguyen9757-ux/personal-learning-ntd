@@ -1,0 +1,3 @@
+2026-12-30T10:10:50 U01 status=failed criteria={"U01_C1": false, "U01_C2": false, "U01_C3": false} problems=['demo exit 1', 'test that bai', 'tieu chi U01_C1 chua dat', 'tieu chi U01_C2 chua dat', 'tieu chi U01_C3 chua dat', 'thieu san pham evidence/ui-before-after.md', 'thieu san pham evidence/live-check.log']
+2026-12-30T10:11:13 U01 status=done criteria={"U01_C1": true, "U01_C2": true, "U01_C3": true} problems=[]
+2026-12-30T10:39:14 U01 status=done criteria={"U01_C1": true, "U01_C2": true, "U01_C3": true} problems=[]

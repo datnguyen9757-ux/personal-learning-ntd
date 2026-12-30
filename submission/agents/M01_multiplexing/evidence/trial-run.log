@@ -1,0 +1,56 @@
+# trial run M01
+# cmd: python demo.py
+# time: 2026-12-30T10:06:59
+# exit: 0  (1.4s)
+# LUU Y: model trong demo la ScriptedLLM (xac dinh) tru khi ghi khac.
+
+== 0. Kiem tra phan vung truoc khi chay
+  TU CHOI (2 phien cung vung docs/): phan vung chong nhau: [('a', 'b', 'docs/', 'docs/API.md')]
+
+== 1. Chay 3 phien song song, moi phien 1 worktree + 1 branch
+  tests   branch=session/tests   stop=end_turn trace=0ff66f854056 bi-chan=0
+  docs    branch=session/docs    stop=end_turn trace=05c41a5f2d39 bi-chan=0
+  review  branch=session/review  stop=end_turn trace=ce950eba078f bi-chan=1
+
+== 2. File moi phien da sua (git diff main...branch)
+  tests  : ['tests/test_stats.py']
+  docs   : ['docs/API.md']
+  review : ['review/API-REVIEW.md']
+  tong 3 file, duy nhat 3 -> KHONG co file nao bi 2 phien cung sua
+  phien review thu ghi stats.py -> loi vinh vien: ngoai pham vi phien 'review': stats.py
+
+== 3. Branch va worktree
+* main           9388c36 baseline
++ session/docs   660ab28 session docs
++ session/review bff18ba session review
++ session/tests  dfee1d5 session tests
+
+== 4. Gop vao main va chay bo test chung
+merge session/tests: OK
+merge session/docs: OK
+merge session/review: OK
+test_empty (test_stats.T.test_empty) ... ok
+test_handler_returns_list (test_stats.T.test_handler_returns_list) ... ok
+test_sorted_desc (test_stats.T.test_sorted_desc) ... ok
+test_tie_break_by_name (test_stats.T.test_tie_break_by_name) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK
+  exit=0 -> BO TEST CHUNG XANH
+
+*   3dfbaec merge session/review
+|\  
+| * bff18ba session review
+* |   558d31d merge session/docs
+|\ \  
+| * | 660ab28 session docs
+| |/  
+* |   afe38dd merge session/tests
+|\ \  
+| |/  
+|/|   
+| * dfee1d5 session tests
+|/  
+* 9388c36 baseline

@@ -1,0 +1,24 @@
+# Branch cua tung phien (repo sandbox)
+* main           9388c36 baseline
++ session/docs   660ab28 session docs
++ session/review bff18ba session review
++ session/tests  dfee1d5 session tests
+
+# worktree
+C:/Users/Datng/AppData/Local/Temp/m01_gf8ojyye/run/repo             9388c36 [main]
+C:/Users/Datng/AppData/Local/Temp/m01_gf8ojyye/run/worktrees/docs   660ab28 [session/docs]
+C:/Users/Datng/AppData/Local/Temp/m01_gf8ojyye/run/worktrees/review bff18ba [session/review]
+C:/Users/Datng/AppData/Local/Temp/m01_gf8ojyye/run/worktrees/tests  dfee1d5 [session/tests]
+
+# file moi phien sua
+{
+ "tests": [
+  "tests/test_stats.py"
+ ],
+ "docs": [
+  "docs/API.md"
+ ],
+ "review": [
+  "review/API-REVIEW.md"
+ ]
+}

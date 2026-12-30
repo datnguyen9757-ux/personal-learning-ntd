@@ -1,0 +1,15 @@
+# trial run A04
+# cmd: python demo.py
+# time: 2026-12-30T10:06:41
+# exit: 0  (0.1s)
+# LUU Y: model trong demo la ScriptedLLM (xac dinh) tru khi ghi khac.
+
+[plan] tools: ['get_issue', 'grep', 'propose_patch', 'read_file', 'read_logs', 'run_tests']
+[plan] doc-only: True
+[plan] model thu apply_patch -> end_turn | 
+[plan] -> execute khong co ke hoach duyet:
+   TU CHOI: che do execute can file ke hoach co dong 'APPROVED-BY: <ten>'
+[execute] ke hoach chua duyet -> TU CHOI
+[execute] tools: ['apply_patch', 'get_issue', 'grep', 'propose_patch', 'read_file', 'read_logs', 'run_tests']
+[execute] apply_patch (khong hoan tac, chua duyet tung lan) -> needs_approval | apply_patch: hanh dong khong hoan tac can nguoi duyet
+[execute] sau khi nguoi duyet -> end_turn | calc.py: da sua

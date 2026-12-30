@@ -1,0 +1,6 @@
+# baseline TRUOC khi them tab (U01)
+# cmd: .venv\Scripts\python -m pytest tests -q
+# time: 2026-12-30T10:08:15
+
+..........................                                               [100%]
+26 passed in 16.71s

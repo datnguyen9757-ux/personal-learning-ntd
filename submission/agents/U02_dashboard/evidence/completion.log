@@ -1,0 +1,4 @@
+2026-12-30T10:05:17 U02 status=failed criteria={"U02_C1": false, "U02_C2": false} problems=['demo exit 1', 'test that bai', 'tieu chi U02_C1 chua dat', 'tieu chi U02_C2 chua dat', 'thieu san pham evidence/dashboard-screenshot.png']
+2026-12-30T10:06:05 U02 status=failed criteria={"U02_C1": false, "U02_C2": false} problems=['test that bai', 'tieu chi U02_C1 chua dat', 'tieu chi U02_C2 chua dat']
+2026-12-30T10:07:27 U02 status=done criteria={"U02_C1": true, "U02_C2": true} problems=[]
+2026-12-30T10:39:33 U02 status=done criteria={"U02_C1": true, "U02_C2": true} problems=[]

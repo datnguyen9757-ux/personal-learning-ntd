@@ -1,0 +1,6 @@
+2026-12-30T09:53:49 M01 status=failed criteria={"M01_C1": true, "M01_C2": true} problems=['demo exit 1', 'thieu san pham evidence/branches.txt', 'thieu san pham evidence/merge-result.log']
+2026-12-30T09:53:55 M01 status=done criteria={"M01_C1": true, "M01_C2": true} problems=[]
+2026-12-30T09:59:44 M01 status=done criteria={"M01_C1": true, "M01_C2": true} problems=[]
+2026-12-30T10:04:19 M01 status=done criteria={"M01_C1": true, "M01_C2": true} problems=[]
+2026-12-30T10:05:48 M01 status=done criteria={"M01_C1": true, "M01_C2": true} problems=[]
+2026-12-30T10:06:59 M01 status=done criteria={"M01_C1": true, "M01_C2": true} problems=[]

@@ -1,0 +1,13 @@
+# trial run U02
+# cmd: python demo.py
+# time: 2026-12-30T10:39:33
+# exit: 0  (1.1s)
+# LUU Y: model trong demo la ScriptedLLM (xac dinh) tru khi ghi khac.
+
+runs: 382 | su kien: 2647 | token moi: 77663 | chi phi uoc tinh: 188172 | quyet dinh: 111 | bi chan: 24 | retry: 6
+trang thai: {'ok': 305, 'partial': 42, 'blocked': 24, 'failed': 11}
+ly do dung: {'end_turn': 311, 'blocked': 24, 'max_turns': 12, 'max_tokens': 12, 'unknown_stop': 11, 'tool_error_limit': 11, 'timeout': 1}
+dong log hong: [] | file bo qua: []
+nguon: A01-loop, A03-eval, A07-delegation, A08-traces, M01-multiplex, M02-delegation, M03-reconcile, O01-orchestration, O02-resilient, O03-aggregate, O04-comparison
+top giai doan theo chi phi: [('delegated', 127367), ('eval-trial', 31080), ('single', 24121), ('main', 2809), ('run', 1581)]
+screenshot: dashboard-screenshot.png 205721 0
