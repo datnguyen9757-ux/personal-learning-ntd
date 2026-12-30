@@ -22,7 +22,7 @@ def sh(repo, *a): return subprocess.run(["git", "-C", str(repo), *a], capture_ou
 @pytest.fixture()
 def repo(tmp_path):
     r = tmp_path / "repo"; (r / "flight-ops-platform/backend/app").mkdir(parents=True); (r / "flight-ops-platform/backend/tests").mkdir(parents=True)
-    shutil.copy(PRODUCT / "backend/app/normalize.py", r / NORM)
+    shutil.copy(PRODUCT / "backend/tests/fixtures/normalize_buggy.py.txt", r / NORM)   # bản ĐÓNG BĂNG có lỗi (thiếu alias russia): không phụ thuộc mã sản phẩm hiện tại, nên vẫn đúng sau khi lỗi được sửa thật
     (r / "flight-ops-platform/backend/app/__init__.py").write_text("")
     (r / "flight-ops-platform/backend/tests/test_smoke.py").write_text("from app.normalize import clean\n\n\ndef test_clean():\n    assert clean('  a   b ') == 'a b'\n")
     sh(r.parent, "init", "-q", "-b", "mock-project", str(r)); sh(r, "config", "user.name", "dev"); sh(r, "config", "user.email", "d@x")
