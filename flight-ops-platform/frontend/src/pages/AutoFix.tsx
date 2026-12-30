@@ -8,7 +8,7 @@ const ST: Record<string, [string, string]> = {
   needs_human: ["Cần người xử lý", "bg-red-50 text-red-700 ring-red-200"], failed: ["Lỗi", "bg-red-50 text-red-700 ring-red-200"], error: ["Lỗi", "bg-red-50 text-red-700 ring-red-200"],
   rejected_by_policy: ["Vi phạm chính sách", "bg-red-50 text-red-700 ring-red-200"],
 };
-const STAGES: [string, string][] = [["intake", "Nhận ticket"], ["triage", "Phân tích"], ["root_cause", "Nguyên nhân gốc"], ["fix", "Sửa ở nhánh riêng"], ["verify", "Kiểm chứng"], ["report", "Báo cáo"], ["awaiting_approval", "Chờ duyệt"]];
+const STAGES: [string, string][] = [["intake", "Nhận ticket"], ["triage", "Phân tích"], ["root_cause", "Nguyên nhân gốc"], ["fix", "Sửa ở nhánh riêng"], ["verify", "Kiểm chứng"], ["review", "Review code & bảo mật"], ["report", "Báo cáo"], ["awaiting_approval", "Chờ duyệt"]];
 const chip = (s: string) => { const [l, c] = ST[s] ?? [s, ""]; return <span className={`px-2 py-0.5 rounded-full text-xs font-medium ring-1 whitespace-nowrap ${c}`}>{l}</span>; };
 
 /** Tab "Ticket tự động": user báo lỗi -> orchestrator xử lý ở nhánh agent/* -> admin xem báo cáo + diff rồi duyệt/từ chối hợp nhất vào nhánh chính. */

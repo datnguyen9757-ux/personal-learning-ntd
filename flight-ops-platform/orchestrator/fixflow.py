@@ -9,13 +9,13 @@ Ràng buộc cứng (code, không phụ thuộc prompt):
 import json, re, time, uuid
 from pathlib import Path
 
-from agents import codetools, gitops
+from agents import codetools, gitops, reviewchecks
 from agents.core.trace import Trace
 from agents.fixworkers import run_code_worker
 from agents.workers import llm_info
 from orchestrator import orchestrator as ORCH
 
-STAGES = ["intake", "triage", "root_cause", "fix", "verify", "report", "awaiting_approval"]
+STAGES = ["intake", "triage", "root_cause", "fix", "verify", "review", "report", "awaiting_approval"]
 ALLOWED_PREFIX = codetools.WRITE_ALLOW
 
 
@@ -84,15 +84,40 @@ class Pipeline:
             S["diff"] = gitops.diff(self.repo, self.base, S["branch"])
             S["base_head_after"] = gitops.head(self.repo, self.base); S["base_untouched"] = S["base_head_before"] == S["base_head_after"]
             if not S["base_untouched"]: return self._fail("verify", f"CẢNH BÁO: HEAD của {self.base} đã đổi trong lúc chạy (có người commit?). Không tự xử lý tiếp.", "needs_human")
-            # 5) báo cáo + chờ duyệt
-            root.phase("report"); S["report_md"] = self._report(); S["status"] = "awaiting_approval" if (tests["passed"] and has_test) else "needs_human"
-            self._step("report", "ok", "Đã tạo báo cáo"); self._step("awaiting_approval", "wait" if S["status"] == "awaiting_approval" else "error",
-                      f"Chờ admin phê duyệt hợp nhất {S['branch']} → {self.base}" if S["status"] == "awaiting_approval" else "Test chưa đạt: cần người xử lý, không đề nghị hợp nhất")
+            # 5) review độc lập: kiểm tra tất định + agent reviewer (code, bảo mật, test, triển khai). Check "fail" không thể bị agent bỏ qua.
+            root.phase("review"); self._step("review", "start", "Reviewer độc lập: code change, bảo mật, test, triển khai")
+            chk = reviewchecks.run_checks(self.repo, wt, self.wt_root, self.base, S["branch"], self.app_subdir, self.test_cmd); S["review_checks"] = chk
+            diff_txt = S["diff"]
+            ro = codetools.make_tools(wt, writable=False, app_subdir=self.app_subdir)
+            ro["get_diff"] = (lambda: diff_txt[:30000], {"description": "Diff thật của nhánh agent so với nhánh chính.", "parameters": {"type": "object", "properties": {}}})
+            ro["get_checks"] = (lambda: json.dumps(chk, ensure_ascii=False), {"description": "Kết quả các kiểm tra tất định (bảo mật, phạm vi, biên dịch, test hồi quy bắt lỗi, triển khai).", "parameters": {"type": "object", "properties": {}}})
+            task_rv = f"TICKET: {incident}\n\nNGUYÊN NHÂN GỐC: {rc['result']['root_cause'][:600]}\nFIXER TÓM TẮT: {fx['result']['summary'][:600]}\n\nHãy review bản sửa này."
+            rv = run_code_worker("reviewer", task_rv, ro, root, verify_root=wt, diff=diff_txt)
+            S["tokens"] += rv.get("tokens", 0); S["review"] = {k: v for k, v in rv.items() if k in ("status", "problems", "result", "tokens", "stop", "trace_id")}
+            det = chk["overall"]; llm_v = (rv.get("result") or {}).get("verdict") if rv["status"] == "ok" else None
+            final = "reject" if det == "fail" or llm_v == "reject" or rv["status"] != "ok" else ("approve_with_notes" if det == "warn" or llm_v == "approve_with_notes" else "approve")
+            S["review_final"] = final
+            why = "check tất định FAIL" if det == "fail" else "reviewer từ chối" if llm_v == "reject" else "reviewer không trả kết quả hợp lệ" if rv["status"] != "ok" else ""
+            root.decision("kết luận review", ["approve", "approve_with_notes", "reject"], final, f"kiểm tra tất định: {det}; reviewer: {llm_v or 'không hợp lệ'}" + (f" ⇒ {why}" if why else ""), tokens=rv.get("tokens", 0))
+            self._step("review", "ok" if final != "reject" else "error", f"Kết luận: {final} (tất định: {det}; reviewer: {llm_v or 'không hợp lệ'})" + (f" — {why}" if why else ""))
+            # 6) báo cáo + chờ duyệt
+            root.phase("report"); S["report_md"] = self._report()
+            ok = tests["passed"] and has_test and final != "reject"; S["status"] = "awaiting_approval" if ok else "needs_human"
+            self._step("report", "ok", "Đã tạo báo cáo"); self._step("awaiting_approval", "wait" if ok else "error",
+                      f"Chờ admin phê duyệt hợp nhất {S['branch']} → {self.base}" + (" (review có lưu ý, xem báo cáo)" if final == "approve_with_notes" else "") if ok else
+                      ("Review từ chối" if final == "reject" else "Test chưa đạt") + ": cần người xử lý, không đề nghị hợp nhất")
             root.emit("stop", reason="end_turn", detail=S["status"], tokens_total=S["tokens"])
         except Exception as e:  # noqa
             return self._fail(S.get("stage", "?"), f"{type(e).__name__}: {str(e)[:300]}", "error")
         finally: S["wall_s"] = round(time.perf_counter() - t0, 1); self.store(S)
         return S
+
+    def _review_md(self) -> str:
+        S = self.state; chk = S.get("review_checks") or {"checks": []}; rv = (S.get("review") or {}).get("result") or {}
+        icon = {"pass": "✅", "warn": "⚠️", "fail": "❌"}
+        rows = "\n".join(f"- {icon[c['status']]} **{c['area']}** · {c['name']}: {c['detail']}" for c in chk["checks"])
+        asp = "\n".join(f"- {icon.get(a.get('verdict'), '?')} **{k}**: " + "; ".join(a.get("findings") or ["(không có nhận xét)"]) for k, a in (rv.get("aspects") or {}).items())
+        return f"Kiểm tra tất định:\n{rows}\n\nReviewer ({(S.get('llm') or {}).get('model')}, độ tin cậy {rv.get('confidence')}): {rv.get('summary') or '(không hợp lệ)'}\n{asp}"
 
     def _report(self) -> str:
         S, t = self.state, self.t; rc = (S.get("root_cause") or {}).get("result") or {}; fx = (S.get("fixer") or {}).get("result") or {}
@@ -124,6 +149,9 @@ File thay đổi: {', '.join(f'`{f}`' for f in S.get('changed_files', []))}
 - Test backend: **{'PASS' if S['tests']['passed'] else 'FAIL'}**; test hồi quy mới: **{'có' if S['has_regression_test'] else 'không'}**
 - Nhánh chính `{self.base}` không bị đụng: **{'đúng' if S['base_untouched'] else 'SAI'}** (HEAD {S['base_head_before'][:8]} → {S['base_head_after'][:8]})
 - Model: {S['llm'].get('model')} ({S['llm'].get('mode')}); tổng token ≈ {S['tokens']}
+
+## Review độc lập (kết luận: **{S.get('review_final')}**)
+{self._review_md()}
 
 ## Rủi ro / lưu ý
 - Sửa chỉ áp dụng cho mã; dữ liệu đã nạp trước đó có thể cần nạp lại để hưởng bản sửa.

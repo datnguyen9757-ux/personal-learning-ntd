@@ -75,8 +75,19 @@ async def _fixer(h):
            "tests_added": ["test_russia_and_russian_federation_are_one_country"], "confidence": "high", "notes": None}
 
 
+async def _reviewer(h):
+    yield _call(1, "get_diff", {}); diff = (await h["get_diff"]({}))["content"][0]["text"]
+    yield _call(2, "get_checks", {}); chk = _out(await h["get_checks"]({}))
+    bad = [c for c in chk["checks"] if c["status"] == "fail"]; warn = [c for c in chk["checks"] if c["status"] == "warn"]
+    line = next((l[1:].strip() for l in diff.splitlines() if l.startswith("+") and not l.startswith("+++")), "")
+    asp = lambda area: {"verdict": "fail" if any(c["area"] == area for c in bad) else "warn" if any(c["area"] == area for c in warn) else "pass",
+                        "findings": [c["name"] + ": " + c["detail"][:120] for c in chk["checks"] if c["area"] == area and c["status"] != "pass"] or ["không có vấn đề"]}
+    yield {"verdict": "reject" if bad else "approve_with_notes" if warn else "approve", "aspects": {"code_review": asp("code"), "security": asp("security"), "tests": asp("tests"), "deploy": asp("deploy")},
+           "summary": f"{len(chk['checks'])} kiểm tra: {len(bad)} fail, {len(warn)} cảnh báo.", "confidence": "high", "evidence": [{"source": "diff", "ref": "diff", "excerpt": line[:80]}]}
+
+
 async def _script(handlers):
-    names = set(handlers); gen = _fixer(handlers) if "replace_in_file" in names else _rootcause(handlers) if "read_file" in names else _log(handlers) if "error_report" in names else _issue(handlers) if "list_issues" in names else _dq(handlers)
+    names = set(handlers); gen = _reviewer(handlers) if "get_checks" in names else _fixer(handlers) if "replace_in_file" in names else _rootcause(handlers) if "read_file" in names else _log(handlers) if "error_report" in names else _issue(handlers) if "list_issues" in names else _dq(handlers)
     final = None
     async for x in gen:
         if isinstance(x, dict): final = x

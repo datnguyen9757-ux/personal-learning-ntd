@@ -56,6 +56,16 @@ def create_worktree(repo, wt_root, branch: str, base_ref: str) -> Path:
     return path
 
 
+def detached_checkout(repo, wt_root, ref: str, name: str) -> Path:
+    """Checkout tạm (detached, chỉ để chạy kiểm tra trên mã gốc). Không tạo nhánh, không thay đổi nhánh nào."""
+    path = Path(wt_root) / ("tmp__" + name); path.parent.mkdir(parents=True, exist_ok=True)
+    git(repo, "worktree", "add", "--detach", str(path), ref); return path
+
+
+def name_status(repo, base: str, branch: str) -> list[tuple[str, str]]:
+    return [tuple(l.split("\t", 1)) for l in git(repo, "diff", "--name-status", f"{base}...{branch}").splitlines() if l]
+
+
 def remove_worktree(repo, path):
     git(repo, "worktree", "remove", "--force", str(path), check=False)
     shutil.rmtree(path, ignore_errors=True); git(repo, "worktree", "prune", check=False)

@@ -36,7 +36,7 @@ def pipeline(repo, tmp_path, **kw):
 def test_agents_fix_on_another_branch_and_wait_for_admin(repo, tmp_path):
     before = sh(repo, "rev-parse", "mock-project"); src_before = (repo / NORM).read_text(encoding="utf-8")
     st = pipeline(repo, tmp_path).run()
-    assert st["status"] == "awaiting_approval", st["steps"][-3:]
+    assert st["status"] == "awaiting_approval", (st["steps"][-3:], st.get("review"))
     assert [s["stage"] for s in st["steps"] if s["status"] in ("ok", "wait")][:2] == ["intake", "triage"] and st["steps"][-1]["stage"] == "awaiting_approval"
     assert st["branch"].startswith("agent/fix-1-") and sh(repo, "rev-parse", "--verify", "refs/heads/" + st["branch"])
     # nhánh chính nguyên vẹn: cùng HEAD, cùng nội dung file, bằng chứng nằm trong báo cáo
@@ -147,3 +147,48 @@ def test_reject_via_api_keeps_base(api, repo):
     iid = api.post("/api/issues", json={"title": TICKET["title"], "kind": "issue"}).json()["id"]; wait_status(api, f"fix-{iid}", ("awaiting_approval",))
     r = api.post(f"/api/admin/fixes/fix-{iid}/reject", json={"reason": "chưa chốt tên chuẩn"}); assert r.status_code == 200 and r.json()["status"] == "rejected"
     assert sh(repo, "rev-parse", "mock-project") == before and api.post(f"/api/admin/fixes/fix-{iid}/approve", json={"confirm": True}).status_code == 409
+
+
+# ---- stage review: chạy TRƯỚC khi báo cáo hiện cho admin ----
+def test_review_stage_runs_before_report_and_covers_four_aspects(repo, tmp_path):
+    st = pipeline(repo, tmp_path).run()
+    stages = [s["stage"] for s in st["steps"]]
+    assert stages.index("review") < stages.index("report") < stages.index("awaiting_approval")
+    areas = {c["area"] for c in st["review_checks"]["checks"]}; assert areas == {"security", "code", "tests", "deploy"}
+    assert set(st["review"]["result"]["aspects"]) == {"code_review", "security", "tests", "deploy"}
+    names = {c["name"]: c["status"] for c in st["review_checks"]["checks"]}
+    assert names["test mới FAIL trên mã gốc (bắt đúng lỗi)"] == "pass"      # test hồi quy thật sự tái hiện lỗi
+    assert "## Review độc lập" in st["report_md"] and st["review_final"] in ("approve", "approve_with_notes")
+    assert not list((tmp_path / "wt").glob("tmp__*"))                       # checkout tạm đã dọn
+
+
+def test_review_rejects_secret_in_diff_and_blocks_approval(repo, tmp_path, monkeypatch):
+    from agents import reviewchecks
+    orig = reviewchecks.run_checks
+    def with_secret(*a, **k):   # bơm một dòng giống khóa API vào diff mà reviewer thấy
+        r = orig(*a, **k); r["checks"].append({"area": "security", "name": "quét dòng thêm vào", "status": "fail", "detail": "giống khóa API"}); r["overall"] = "fail"; return r
+    monkeypatch.setattr(reviewchecks, "run_checks", with_secret)
+    st = pipeline(repo, tmp_path).run()
+    assert st["status"] == "needs_human" and st["review_final"] == "reject"
+
+
+def test_security_scan_flags_secrets_and_unsafe_calls():
+    from agents.reviewchecks import added_lines, SEC
+    import re
+    diff = "+++ b/flight-ops-platform/backend/app/x.py\n@@ -1,1 +1,3 @@\n+API_KEY = 'abcd1234efgh5678'\n+eval(user)\n+requests.get(u, verify=False)\n"
+    hit = {why for _, _, t in added_lines(diff) for rx, sev, why in SEC if re.search(rx, t) and sev == "fail"}
+    assert {"hằng số giống bí mật", "eval/exec trên dữ liệu động", "tắt kiểm tra TLS"} <= hit
+
+
+def test_review_flags_regression_test_that_passes_on_buggy_code(repo, tmp_path, monkeypatch):
+    import evals.fake_claude as F
+    monkeypatch.setattr(F, "ALIAS_NEW", F.ALIAS_NEW)  # giữ sửa đúng, nhưng thay test bằng test luôn pass
+    async def weak(h):   # sửa đúng nhưng test hồi quy vô dụng (luôn pass, kể cả trên mã còn lỗi)
+        yield F._call(1, "replace_in_file", {}); await h["replace_in_file"]({"path": F.NORM, "old": F.ALIAS_OLD, "new": F.ALIAS_NEW})
+        await h["create_file"]({"path": "flight-ops-platform/backend/tests/test_country_alias_russia.py", "content": "def test_ok():\n    assert True\n"})
+        hit = next(x for x in json.loads((await h["search_code"]({"pattern": '"russia": "Russian Federation"'}))["content"][0]["text"])["hits"] if x["file"] == F.NORM)
+        yield {"evidence": [{"source": "code", "ref": f"{F.NORM}:{hit['line']}", "excerpt": hit["text"][:100]}], "summary": "sửa alias", "changed_files": [F.NORM], "tests_added": ["test_ok"], "confidence": "high", "notes": None}
+    monkeypatch.setattr(F, "_fixer", weak)
+    st = pipeline(repo, tmp_path).run()
+    c = {x["name"]: x for x in st["review_checks"]["checks"]}["test mới FAIL trên mã gốc (bắt đúng lỗi)"]
+    assert c["status"] == "fail" and st["review_final"] == "reject" and st["status"] == "needs_human"

@@ -7,6 +7,8 @@ user báo lỗi (nút "Báo lỗi")
          ├─ root-cause: đọc mã, tìm nguyên nhân gốc, bằng chứng file:dòng được kiểm với mã thật
          ├─ fixer: sửa tối thiểu + test hồi quy, trong WORKTREE riêng, nhánh agent/fix-<n>-…
          ├─ verify: pipeline TỰ chạy lại test, đọc diff thật, kiểm chứng HEAD nhánh chính không đổi
+         ├─ review (BẮT BUỘC, trước khi admin thấy báo cáo): kiểm tra tất định + agent reviewer độc lập
+         │     code change · bảo mật · test (test mới phải FAIL trên mã gốc) · triển khai
          └─ báo cáo + CHỜ ADMIN  ──(admin bấm Phê duyệt)──> merge --no-ff vào mock-project
                                   └(admin Từ chối)──> không gì đổi; nhánh agent được giữ lại
 ```
@@ -16,6 +18,11 @@ user báo lỗi (nút "Báo lỗi")
 2. Nhánh chính = nhánh đang checkout (ví dụ `mock-project`), đổi bằng `FIX_BASE_BRANCH`. Repo gốc: `FIX_REPO_DIR` (mặc định repo chứa dự án). Worktree của agent ở `.agent-worktrees/` (gitignored).
 3. Kịch bản: `python scripts/demo_autofix.py` (đóng vai user, theo dõi tiến trình). Hoặc tự báo lỗi trên UI. Khung bên phải hiện từng bước; tab **Quản trị → Ticket tự động** hiện tiến trình, báo cáo, diff và nút Phê duyệt / Từ chối.
 4. Lỗi dùng cho demo là lỗi **thật** trong dữ liệu nguồn: "Russia" (14 chuyến) và "Russian Federation" cùng là Nga nhưng báo cáo theo quốc gia tách hai dòng, do `COUNTRY_ALIASES` trong `backend/app/normalize.py` thiếu một ánh xạ. Việc chọn tên chuẩn là quyết định nghiệp vụ nên báo cáo nêu rõ cho admin.
+
+## Stage review (trước khi báo cáo tới admin)
+- Kiểm tra tất định (`agents/reviewchecks.py`, không LLM): quét dòng thêm vào tìm bí mật/eval/tắt TLS/shell/URL ngoài; phạm vi file; đổi phụ thuộc/Docker; biên dịch; kích thước diff; test hồi quy mới có **fail trên mã gốc** không (checkout tạm detached) và không xóa test cũ; yếu tố triển khai (restart, build, schema, nạp lại dữ liệu).
+- Agent `reviewer` (chỉ đọc) đọc diff + kết quả check, đánh giá 4 khía cạnh, bằng chứng được kiểm với diff/mã thật.
+- Kết luận `reject` nếu có check **fail** (agent không bỏ qua được), reviewer từ chối, hoặc reviewer trả kết quả không hợp lệ ⇒ ticket `needs_human`, không đề nghị merge. `approve_with_notes` nếu có cảnh báo (vẫn chờ admin, kèm lưu ý trong báo cáo).
 
 ## Các ràng buộc (cứng, ở code — không dựa vào prompt)
 | Ràng buộc | Nơi thực thi |

@@ -97,14 +97,12 @@ def make_tools(root: Path, writable: bool, app_subdir: str = "flight-ops-platfor
         return _j({"ok": True, "path": path})
 
     def run_tests(k: str = "") -> str:
-        cmd = list(test_cmd or [sys.executable, "-m", "pytest", "tests", "-q", "-x", "--no-header", "-p", "no:cacheprovider"])
+        extra = []
         if k:
             if not re.fullmatch(r"[A-Za-z0-9_ .\[\]-]{1,80}", k): raise ToolError("biểu thức -k không hợp lệ")
-            cmd += ["-k", k]
-        env = {kk: v for kk, v in os.environ.items() if kk in ("SYSTEMROOT", "PATH", "PATHEXT", "TEMP", "TMP", "USERPROFILE", "HOME")} | {"PYTHONIOENCODING": "utf-8", "PYTHONPATH": str(root / app_subdir)}
-        try: p = subprocess.run(cmd, cwd=root / app_subdir, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=TEST_TIMEOUT, env=env)
-        except subprocess.TimeoutExpired: raise ToolError(f"test chạy quá {TEST_TIMEOUT}s")
-        return _j({"passed": p.returncode == 0, "exit": p.returncode, "output": (p.stdout + p.stderr)[-2500:]})
+            extra = ["-k", k]
+        r = run_pytest(root, app_subdir, extra, test_cmd)
+        return _j({"passed": r["passed"], "exit": r["exit"], "output": r["output"]})
 
     tools |= {
         "replace_in_file": (replace_in_file, spec("Thay MỘT đoạn văn bản (phải khớp đúng 1 lần) trong file mã nguồn của worktree nhánh agent.", {"path": S, "old": S, "new": S}, ["path", "old", "new"])),
@@ -112,6 +110,17 @@ def make_tools(root: Path, writable: bool, app_subdir: str = "flight-ops-platfor
         "run_tests": (run_tests, spec("Chạy bộ test backend trong worktree. k = biểu thức -k tùy chọn để chạy một phần.", {"k": S}, [])),
     }
     return tools
+
+
+def run_pytest(root: Path, app_subdir: str, extra: list[str] | None = None, test_cmd: list[str] | None = None, targets: list[str] | None = None) -> dict:
+    """Chạy pytest trong <root>/<app_subdir> với môi trường tối giản. targets = các file test cụ thể (tương đối app_subdir)."""
+    cmd = list(test_cmd or [sys.executable, "-m", "pytest", "tests", "-q", "-x", "--no-header", "-p", "no:cacheprovider"])
+    if targets: cmd = [sys.executable, "-m", "pytest", *targets, "-q", "--no-header", "-p", "no:cacheprovider"]
+    cmd += extra or []
+    env = {kk: v for kk, v in os.environ.items() if kk in ("SYSTEMROOT", "PATH", "PATHEXT", "TEMP", "TMP", "USERPROFILE", "HOME")} | {"PYTHONIOENCODING": "utf-8", "PYTHONPATH": str(Path(root) / app_subdir)}
+    try: p = subprocess.run(cmd, cwd=Path(root) / app_subdir, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=TEST_TIMEOUT, env=env)
+    except subprocess.TimeoutExpired: raise ToolError(f"test chạy quá {TEST_TIMEOUT}s")
+    return {"passed": p.returncode == 0, "exit": p.returncode, "output": (p.stdout + p.stderr)[-2500:]}
 
 
 def _j(o) -> str:
