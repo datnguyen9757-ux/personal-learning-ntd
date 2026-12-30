@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "cam-ranh-flights": { "command": "backend/.venv/Scripts/python.exe", "args": ["mcp_server/flights_server.py"] },
+    "cam-ranh-knowledge": { "command": "backend/.venv/Scripts/python.exe", "args": ["mcp_server/knowledge_server.py"] },
+    "cam-ranh-ops": { "command": "backend/.venv/Scripts/python.exe", "args": ["mcp_server/ops_server.py"] },
+    "cam-ranh-agent-traces": { "command": "backend/.venv/Scripts/python.exe", "args": ["mcp_server/agent_traces_server.py"] }
+  }
+}

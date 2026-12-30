@@ -1,0 +1,7 @@
+[
+ {"FlightId":"VN 1234","Airline":"vietnam airline","Route":"SGN-CXR","City":"Ho Chi Minh City","ScheduledDatetime":"2026-01-10T08:00:00+07:00","EstimatedTime":"2026-01-10T08:00:00+07:00","StatusArr":"Scheduled"},
+ {"FlightId":"VJ 500","Airline":"VietJet Air","Route":"ICN-CXR","City":"Seoul","ScheduledDatetime":"2026-01-10T10:30:00+07:00","EstimatedTime":"2026-01-10T10:50:00+07:00","StatusArr":"Delayed"},
+ {"FlightId":"KE 463","Airline":"Korean Air","Route":"ICN-CXR","City":"Seoul","ScheduledDatetime":"2026-01-10T11:00:00+07:00","EstimatedTime":"2026-01-10T11:00:00+07:00","StatusArr":"Landed"},
+ {"FlightId":"ZZ 9","Airline":"Mystery Air","Route":"","City":"Atlantis","ScheduledDatetime":"2026-01-11T09:00:00+07:00","EstimatedTime":"","StatusArr":"Scheduled"},
+ {"FlightId":"","Airline":"X","ScheduledDatetime":"2026-01-11T09:00:00+07:00"}
+]

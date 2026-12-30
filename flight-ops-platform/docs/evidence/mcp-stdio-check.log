@@ -1,0 +1,8 @@
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+Processing request of type CallToolRequest
+flights_server -> ['compare_periods', 'describe_schema', 'get_breakdown', 'get_summary', 'get_timeseries', 'list_filter_options', 'query_sql']
+knowledge_server -> ['list_knowledge_sources', 'search_knowledge']
+ops_server -> ['get_activity_stats', 'get_collection_history', 'get_issue', 'get_server_status', 'list_issues', 'report_logs', 'search_logs', 'stop_sync_job']
+agent_traces_server -> ['agent_stats_summary', 'get_agent_run', 'list_agent_runs']
+   agent_stats_summary: {"empty": true}
