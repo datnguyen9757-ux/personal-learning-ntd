@@ -1,0 +1,8 @@
+{
+  "_comment": "Chính sách quyền do HOST áp dụng, không do model. Tool không nằm trong allow thì bị chặn (default deny).",
+  "server": "issue-readonly",
+  "default": "deny",
+  "allow": ["search_issues", "get_issue"],
+  "deny": ["delete_issue"],
+  "audit_log": "permission-log.md"
+}
